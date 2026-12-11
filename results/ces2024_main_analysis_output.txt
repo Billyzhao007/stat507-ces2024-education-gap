@@ -1,0 +1,475 @@
+# CES 2024 main analysis output
+
+- Certified Harris two-party share (MEDSL 2024): 0.4925
+- IPF vs survey::rake, max abs difference in normalized weights: 2.79e-06
+- Bootstrap: B = 500, 6 cores, 1433 seconds; percentile intervals; the Pew-calibrated scheme redraws the Pew shares (se 0.0099, 0.0118)
+- Primary model: trump ~ no_degree * race5 + splines::ns(age, 4) + female + urban
+
+## External estimates of the education gap (two-party Trump share)
+
+| source | trump_no_degree | trump_degree | gap | gap_se | gap_white | gap_white_se |
+|---|---|---|---|---|---|---|
+| Pew validated voters | 0.5714 | 0.4184 | 0.1531 | 0.0154 | 0.2077 | 0.0178 |
+| Edison/NEP exit poll | 0.5714 | 0.4330 | 0.1384 |     NA | 0.2096 |     NA |
+| AP VoteCast | 0.5612 | 0.4286 | 0.1327 |     NA |     NA |     NA |
+| ANES 2024 | 0.5479 | 0.3175 | 0.2304 | 0.0215 | 0.2825 | 0.0232 |
+| ANES 2024, raked to certified votes | 0.5979 | 0.3676 | 0.2303 | 0.0237 | 0.2743 | 0.0256 |
+| Catalist | 0.5500 | 0.4400 | 0.1100 |     NA | 0.1500 |     NA |
+- Pew se are approximations from the published margin of error; ANES se are design-based; the others publish none
+
+Pew 2024 validated voters by education and race (report p. 28; two-party Trump share computed here):
+
+| group | harris | trump | trump_2p |
+|---|---|---|---|
+| Total | 48 | 50 | 0.5102 |
+| College grad+ | 57 | 41 | 0.4184 |
+| No college degree | 42 | 56 | 0.5714 |
+| White, college grad+ | 55 | 43 | 0.4388 |
+| White, no college degree | 35 | 64 | 0.6465 |
+| Black, college grad+ | 82 | 16 | 0.1633 |
+| Black, no college degree | 83 | 14 | 0.1443 |
+| Hispanic, college grad+ | 56 | 42 | 0.4286 |
+| Hispanic, no college degree | 49 | 50 | 0.5051 |
+
+## Raw education gap within race groups: CES weightings vs Pew and ANES
+
+| race | pew | anes | unweighted | demo | demo_v20 | demo_v20_cal | demo_v20_pew | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | adult_pew20 | adult_catalist20 | adult_exit20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| White |  0.2077 | 0.2825 | 0.1470 | 0.1739 | 0.1642 | 0.1622 | 0.1809 |  0.1595 |  0.1441 |  0.1428 | 0.2716 | 0.2721 |  0.2135 |  0.2373 |  0.1945 |  0.1320 |  0.1521 |
+| Black | -0.0189 | 0.1019 | 0.0054 | 0.0034 | 0.0054 | 0.0063 | 0.0145 | -0.0454 | -0.0097 | -0.0101 | 0.0375 | 0.0127 | -0.0222 | -0.0236 | -0.0092 | -0.0099 | -0.0060 |
+| Hispanic |  0.0765 | 0.1727 | 0.0591 | 0.0855 | 0.0624 | 0.0641 | 0.0825 |  0.1024 |  0.0848 |  0.0852 | 0.2120 | 0.1654 |  0.0893 |  0.0820 |  0.0881 |  0.0860 |  0.0970 |
+
+| group | pew | anes | anes_raked | unweighted | demo | demo_v20 | demo_v20_cal | demo_v20_pew | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | adult_pew20 | adult_catalist20 | adult_exit20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| White, no degree | 0.6465 | 0.6502 | 0.6950 | 0.5386 | 0.5340 | 0.5923 | 0.6365 | 0.6391 | 0.6486 | 0.6301 | 0.6458 | 0.6970 | 0.7023 | 0.6978 | 0.7023 | 0.6754 | 0.6424 | 0.6789 |
+| White, degree | 0.4388 | 0.3677 | 0.4207 | 0.3916 | 0.3601 | 0.4281 | 0.4743 | 0.4582 | 0.4891 | 0.4860 | 0.5030 | 0.4254 | 0.4302 | 0.4842 | 0.4650 | 0.4808 | 0.5104 | 0.5268 |
+
+## Recalled 2020 vote within groups of the domain: CES weightings vs ANES raked to certified 2020 and 2024 votes
+
+Share of each recalled 2020 vote (se_ces: bootstrap se under vvweight_post):
+
+| group | vote20 | anes | anes_se | demo_v20_cal | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | se_ces |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All | Biden | 0.4382 | 0.0062 | 0.4084 | 0.4762 | 0.4060 | 0.4067 | 0.4532 | 0.4521 | 0.0045 |
+| All | Trump | 0.4079 | 0.0075 | 0.4317 | 0.4524 | 0.4304 | 0.4280 | 0.3989 | 0.3995 | 0.0045 |
+| All | Other | 0.0134 | 0.0018 | 0.0096 | 0.0167 | 0.0095 | 0.0094 | 0.0085 | 0.0083 | 0.0013 |
+| All | Did not vote | 0.1405 | 0.0091 | 0.1503 | 0.0547 | 0.1541 | 0.1559 | 0.1394 | 0.1400 | 0.0023 |
+| No degree | Biden | 0.3364 | 0.0102 | 0.3257 | 0.4252 | 0.3302 | 0.3392 | 0.3364 | 0.3390 | 0.0069 |
+| No degree | Trump | 0.4693 | 0.0124 | 0.4676 | 0.4866 | 0.4545 | 0.4461 | 0.4693 | 0.4641 | 0.0068 |
+| No degree | Other | 0.0101 | 0.0030 | 0.0075 | 0.0157 | 0.0083 | 0.0082 | 0.0073 | 0.0072 | 0.0017 |
+| No degree | Did not vote | 0.1842 | 0.0125 | 0.1992 | 0.0725 | 0.2070 | 0.2065 | 0.1870 | 0.1896 | 0.0036 |
+| Degree | Biden | 0.5966 | 0.0160 | 0.5076 | 0.5529 | 0.4947 | 0.4895 | 0.5966 | 0.5910 | 0.0057 |
+| Degree | Trump | 0.3124 | 0.0164 | 0.3888 | 0.4009 | 0.4021 | 0.4057 | 0.3124 | 0.3203 | 0.0057 |
+| Degree | Other | 0.0185 | 0.0046 | 0.0120 | 0.0183 | 0.0110 | 0.0109 | 0.0099 | 0.0096 | 0.0019 |
+| Degree | Did not vote | 0.0724 | 0.0109 | 0.0917 | 0.0279 | 0.0922 | 0.0938 | 0.0810 | 0.0792 | 0.0016 |
+| White, no degree | Biden | 0.2600 | 0.0119 | 0.2846 | 0.3325 | 0.2812 | 0.2698 | 0.2584 | 0.2600 | 0.0069 |
+| White, no degree | Trump | 0.5811 | 0.0156 | 0.5380 | 0.5830 | 0.5247 | 0.5370 | 0.5616 | 0.5811 | 0.0072 |
+| White, no degree | Other | 0.0087 | 0.0037 | 0.0077 | 0.0137 | 0.0085 | 0.0084 | 0.0077 | 0.0068 | 0.0015 |
+| White, no degree | Did not vote | 0.1501 | 0.0141 | 0.1697 | 0.0707 | 0.1857 | 0.1848 | 0.1723 | 0.1521 | 0.0039 |
+| White, degree | Biden | 0.5580 | 0.0188 | 0.4782 | 0.5060 | 0.4636 | 0.4489 | 0.5594 | 0.5580 | 0.0059 |
+| White, degree | Trump | 0.3701 | 0.0197 | 0.4354 | 0.4535 | 0.4494 | 0.4642 | 0.3606 | 0.3701 | 0.0060 |
+| White, degree | Other | 0.0200 | 0.0061 | 0.0116 | 0.0130 | 0.0104 | 0.0104 | 0.0096 | 0.0086 | 0.0012 |
+| White, degree | Did not vote | 0.0519 | 0.0115 | 0.0748 | 0.0275 | 0.0766 | 0.0765 | 0.0705 | 0.0634 | 0.0019 |
+
+2024 two-party Trump share within each recalled 2020 vote:
+
+| group | vote20 | anes | anes_se | demo_v20_cal | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | se_ces |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All | Biden | 0.0517 | 0.0074 | 0.0268 | 0.0530 | 0.0271 | 0.0295 | 0.0509 | 0.0517 | 0.0042 |
+| All | Trump | 0.9625 | 0.0068 | 0.9764 | 0.9835 | 0.9750 | 0.9759 | 0.9867 | 0.9872 | 0.0015 |
+| All | Other | 0.6844 | 0.1062 | 0.4805 | 0.5384 | 0.4865 | 0.4918 | 0.6340 | 0.6338 | 0.0380 |
+| All | Did not vote | 0.5933 | 0.0282 | 0.4685 | 0.5978 | 0.4691 | 0.4695 | 0.6133 | 0.6031 | 0.0203 |
+| No degree | Biden | 0.0676 | 0.0136 | 0.0324 | 0.0595 | 0.0327 | 0.0347 | 0.0610 | 0.0621 | 0.0060 |
+| No degree | Trump | 0.9688 | 0.0073 | 0.9785 | 0.9847 | 0.9782 | 0.9785 | 0.9878 | 0.9885 | 0.0020 |
+| No degree | Other | 0.4395 | 0.1800 | 0.4749 | 0.4907 | 0.4834 | 0.4820 | 0.6234 | 0.6169 | 0.0521 |
+| No degree | Did not vote | 0.6301 | 0.0322 | 0.4871 | 0.5990 | 0.4871 | 0.4865 | 0.6269 | 0.6145 | 0.0248 |
+| Degree | Biden | 0.0379 | 0.0088 | 0.0226 | 0.0455 | 0.0227 | 0.0251 | 0.0439 | 0.0444 | 0.0057 |
+| Degree | Trump | 0.9477 | 0.0150 | 0.9733 | 0.9814 | 0.9706 | 0.9724 | 0.9845 | 0.9848 | 0.0020 |
+| Degree | Other | 0.8932 | 0.0667 | 0.4847 | 0.5999 | 0.4893 | 0.5007 | 0.6437 | 0.6494 | 0.0528 |
+| Degree | Did not vote | 0.4474 | 0.0633 | 0.4199 | 0.5931 | 0.4217 | 0.4233 | 0.5749 | 0.5698 | 0.0284 |
+| White, no degree | Biden | 0.0545 | 0.0146 | 0.0286 | 0.0551 | 0.0290 | 0.0310 | 0.0546 | 0.0554 | 0.0066 |
+| White, no degree | Trump | 0.9719 | 0.0082 | 0.9809 | 0.9886 | 0.9811 | 0.9823 | 0.9901 | 0.9903 | 0.0012 |
+| White, no degree | Other | 0.4074 | 0.2193 | 0.5114 | 0.5501 | 0.5111 | 0.5280 | 0.6688 | 0.6723 | 0.0602 |
+| White, no degree | Did not vote | 0.7492 | 0.0421 | 0.5697 | 0.6554 | 0.5541 | 0.5708 | 0.7059 | 0.7092 | 0.0249 |
+| White, degree | Biden | 0.0282 | 0.0090 | 0.0203 | 0.0365 | 0.0184 | 0.0197 | 0.0350 | 0.0355 | 0.0050 |
+| White, degree | Trump | 0.9669 | 0.0101 | 0.9732 | 0.9823 | 0.9712 | 0.9730 | 0.9849 | 0.9851 | 0.0020 |
+| White, degree | Other | 0.8566 | 0.0867 | 0.4631 | 0.5862 | 0.4689 | 0.4859 | 0.6304 | 0.6341 | 0.0432 |
+| White, degree | Did not vote | 0.5764 | 0.0837 | 0.4742 | 0.6348 | 0.4725 | 0.4895 | 0.6338 | 0.6374 | 0.0311 |
+
+CES minus ANES in the group's Trump share = composition + within_vote20 (difference_se: CES bootstrap and ANES design se):
+
+| group | weighting | ces | anes | difference | difference_se | composition | within_vote20 |
+|---|---|---|---|---|---|---|---|
+| White, degree | demo_v20_cal | 0.4743 | 0.4207 |  0.0536 | 0.0193 |  0.0679 | -0.0143 |
+| White, degree | ces | 0.4891 | 0.4207 |  0.0684 | 0.0197 |  0.0598 |  0.0086 |
+| White, degree | pums_v20_cal | 0.4860 | 0.4207 |  0.0654 | 0.0193 |  0.0812 | -0.0158 |
+| White, degree | pums_cps | 0.5030 | 0.4207 |  0.0824 | 0.0194 |  0.0953 | -0.0130 |
+| White, degree | pums_cps_v20 | 0.4254 | 0.4207 |  0.0047 | 0.0230 | -0.0058 |  0.0105 |
+| White, degree | pums_cps_v20w | 0.4302 | 0.4207 |  0.0096 | 0.0233 | -0.0016 |  0.0111 |
+| White, no degree | demo_v20_cal | 0.6365 | 0.6950 | -0.0585 | 0.0129 | -0.0286 | -0.0298 |
+| White, no degree | ces | 0.6486 | 0.6950 | -0.0464 | 0.0141 | -0.0475 |  0.0011 |
+| White, no degree | pums_v20_cal | 0.6301 | 0.6950 | -0.0648 | 0.0130 | -0.0312 | -0.0337 |
+| White, no degree | pums_cps | 0.6458 | 0.6950 | -0.0492 | 0.0130 | -0.0199 | -0.0292 |
+| White, no degree | pums_cps_v20 | 0.6970 | 0.6950 |  0.0020 | 0.0160 | -0.0036 |  0.0056 |
+| White, no degree | pums_cps_v20w | 0.7023 | 0.6950 |  0.0073 | 0.0160 |  0.0004 |  0.0069 |
+| Degree | demo_v20_cal | 0.4342 | 0.3676 |  0.0666 | 0.0150 |  0.0745 | -0.0079 |
+| Degree | ces | 0.4462 | 0.3676 |  0.0786 | 0.0157 |  0.0602 |  0.0184 |
+| Degree | pums_v20_cal | 0.4458 | 0.3676 |  0.0782 | 0.0151 |  0.0863 | -0.0081 |
+| Degree | pums_cps | 0.4520 | 0.3676 |  0.0844 | 0.0151 |  0.0902 | -0.0058 |
+| Degree | pums_cps_v20 | 0.3867 | 0.3676 |  0.0191 | 0.0185 | -0.0022 |  0.0214 |
+| Degree | pums_cps_v20w | 0.3929 | 0.3676 |  0.0254 | 0.0182 |  0.0039 |  0.0215 |
+| No degree | demo_v20_cal | 0.5687 | 0.5979 | -0.0292 | 0.0101 |  0.0050 | -0.0342 |
+| No degree | ces | 0.5556 | 0.5979 | -0.0423 | 0.0118 | -0.0435 |  0.0012 |
+| No degree | pums_v20_cal | 0.5603 | 0.5979 | -0.0376 | 0.0101 | -0.0028 | -0.0348 |
+| No degree | pums_cps | 0.5527 | 0.5979 | -0.0451 | 0.0101 | -0.0108 | -0.0343 |
+| No degree | pums_cps_v20 | 0.6059 | 0.5979 |  0.0080 | 0.0133 |  0.0003 |  0.0077 |
+| No degree | pums_cps_v20w | 0.6008 | 0.5979 |  0.0029 | 0.0131 | -0.0030 |  0.0060 |
+
+## Sample flow
+
+| step | n |
+|---|---|
+| CES 2024 Common Content respondents | 60,000 |
+| completed the post-election wave (tookpost) | 49,432 |
+| + citizen, Man/Woman, answered 2020 vote recall (raking sample: adult citizens) | 48,578 |
+| + validated 2024 general-election voter (TS_g2024 1-6) | 33,103 |
+| + answered the presidential vote question (CC24_410) | 32,926 |
+| + reported Harris or Trump (analysis domain) | 31,646 |
+| + urbancity is City/Suburb/Town/Rural (model sample) | 31,488 |
+
+## Exclusions from the raking sample (post-wave respondents)
+
+| reason | n |
+|---|---|
+| gender4 Non-binary / Other (post-wave citizens) | 318 |
+| cit1 not Yes (post wave) | 513 |
+| presvote20post missing (post-wave citizens) |  23 |
+
+## Missingness among validated voters in the raking sample (%)
+
+| variable | pct_missing |
+|---|---|
+| CC24_410 (presidential vote) | 0.53 |
+| educ | 0.00 |
+| birthyr | 0.00 |
+| gender4 | 0.00 |
+| race / hispanic | 0.00 |
+| urbancity (Other or missing) | 0.51 |
+| vvweight_post | 0.00 |
+
+## Analysis domain: CES-weighted composition and Trump two-party share (%)
+
+| variable | level | n | pct_weighted | trump_2p_weighted |
+|---|---|---|---|---|
+| education | Four-year degree or more | 14,227 | 39.9 | 44.6 |
+| education | No four-year degree | 17,419 | 60.1 | 55.6 |
+| age | 18-29 |  1,281 | 13.4 | 37.3 |
+| age | 30-44 |  4,916 | 22.0 | 45.0 |
+| age | 45-64 | 13,036 | 36.2 | 54.5 |
+| age | 65+ | 12,413 | 28.4 | 58.3 |
+| sex | Female | 16,237 | 53.6 | 47.6 |
+| sex | Male | 15,409 | 46.4 | 55.3 |
+| race/ethnicity | White | 24,915 | 73.6 | 58.1 |
+| race/ethnicity | Black |  2,484 | 10.0 | 16.4 |
+| race/ethnicity | Hispanic |  2,271 | 10.0 | 42.4 |
+| race/ethnicity | Asian |    642 |  4.2 | 32.7 |
+| race/ethnicity | Other |  1,334 |  2.2 | 52.4 |
+| area type | City |  7,234 | 23.5 | 37.1 |
+| area type | Other / missing |    158 |  0.5 | 46.1 |
+| area type | Rural |  6,485 | 20.8 | 67.9 |
+| area type | Suburb | 13,357 | 41.4 | 49.0 |
+| area type | Town |  4,412 | 13.9 | 56.7 |
+
+## Weights within the analysis domain
+
+| weighting | kish_deff | max_over_mean |
+|---|---|---|
+| Unweighted | 1.000 |  1.000 |
+| Raked: ACS demographics + state | 1.377 | 17.074 |
+| Raked: + recalled 2020 vote | 1.485 | 21.775 |
+| Raked + 2020 vote, calibrated to certified result | 1.492 | 23.703 |
+| Raked + 2020 vote, calibrated to certified result and Pew education split | 1.526 | 25.445 |
+| CES vvweight_post (uses 2024 vote) | 2.685 | 15.080 |
+| Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result | 1.667 | 25.420 |
+| PUMS raking, domain raked to CPS voters' education x race and the certified result | 1.773 | 30.220 |
+| W7 + domain raked to ANES recalled 2020 vote within education | 1.767 | 32.548 |
+| W7 + domain raked to ANES recalled 2020 vote within education x White | 1.798 | 40.754 |
+| PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking | 1.792 | 33.635 |
+| PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking | 1.756 | 31.605 |
+| PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking | 1.768 | 30.032 |
+| PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking | 1.773 | 30.263 |
+| PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking | 1.778 | 30.182 |
+
+## Benchmarked quantities by weighting (bootstrap se)
+
+| weighting | topline_harris | no_degree_share | trump_no_degree | trump_degree | gap_raw | se_topline_harris | se_no_degree_share | se_trump_no_degree | se_trump_degree | se_gap_raw |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Unweighted | 0.5683 | 0.5504 | 0.4888 | 0.3618 | 0.1269 | 0.0027 | 0.0028 | 0.0035 | 0.0041 | 0.0054 |
+| Raked: ACS demographics + state | 0.5941 | 0.5643 | 0.4675 | 0.3261 | 0.1414 | 0.0031 | 0.0024 | 0.0043 | 0.0041 | 0.0059 |
+| Raked: + recalled 2020 vote | 0.5383 | 0.5451 | 0.5224 | 0.3890 | 0.1335 | 0.0028 | 0.0026 | 0.0044 | 0.0041 | 0.0064 |
+| Raked + 2020 vote, calibrated to certified result | 0.4925 | 0.5451 | 0.5687 | 0.4342 | 0.1345 | 0.0000 | 0.0026 | 0.0030 | 0.0035 | 0.0064 |
+| Raked + 2020 vote, calibrated to certified result and Pew education split | 0.4925 | 0.5823 | 0.5714 | 0.4184 | 0.1531 | 0.0000 | 0.0498 | 0.0097 | 0.0115 | 0.0148 |
+| CES vvweight_post (uses 2024 vote) | 0.4881 | 0.6008 | 0.5556 | 0.4462 | 0.1094 | 0.0046 | 0.0043 | 0.0069 | 0.0058 | 0.0093 |
+| Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result | 0.4925 | 0.5390 | 0.5603 | 0.4458 | 0.1145 | 0.0000 | 0.0027 | 0.0032 | 0.0037 | 0.0069 |
+| PUMS raking, domain raked to CPS voters' education x race and the certified result | 0.4925 | 0.5511 | 0.5527 | 0.4520 | 0.1007 | 0.0000 | 0.0000 | 0.0031 | 0.0038 | 0.0068 |
+| W7 + domain raked to ANES recalled 2020 vote within education | 0.4925 | 0.5511 | 0.6059 | 0.3867 | 0.2191 | 0.0000 | 0.0000 | 0.0092 | 0.0113 | 0.0205 |
+| W7 + domain raked to ANES recalled 2020 vote within education x White | 0.4925 | 0.5511 | 0.6008 | 0.3929 | 0.2079 | 0.0000 | 0.0000 | 0.0088 | 0.0109 | 0.0197 |
+| PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking | 0.4925 | 0.5511 | 0.5728 | 0.4273 | 0.1455 | 0.0000 | 0.0000 | 0.0099 | 0.0121 | 0.0220 |
+| PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking | 0.4925 | 0.5511 | 0.5804 | 0.4180 | 0.1623 | 0.0000 | 0.0000 | 0.0078 | 0.0096 | 0.0174 |
+| PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking | 0.4925 | 0.5511 | 0.5690 | 0.4320 | 0.1369 | 0.0000 | 0.0000 | 0.0052 | 0.0063 | 0.0115 |
+| PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking | 0.4925 | 0.5511 | 0.5492 | 0.4563 | 0.0929 | 0.0000 | 0.0000 | 0.0027 | 0.0033 | 0.0060 |
+| PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking | 0.4925 | 0.5511 | 0.5540 | 0.4504 | 0.1037 | 0.0000 | 0.0000 | 0.0026 | 0.0032 | 0.0059 |
+
+| weighting | gap_white | apc | apc_white | apc_black | apc_hispanic | se_gap_white | se_apc | se_apc_white | se_apc_black | se_apc_hispanic |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Unweighted | 0.1470 | 0.0993 | 0.1156 |  0.0043 | 0.0532 | 0.0063 | 0.0056 | 0.0064 | 0.0114 | 0.0203 |
+| Raked: ACS demographics + state | 0.1739 | 0.1113 | 0.1344 |  0.0010 | 0.0805 | 0.0066 | 0.0063 | 0.0069 | 0.0136 | 0.0245 |
+| Raked: + recalled 2020 vote | 0.1642 | 0.1098 | 0.1322 |  0.0041 | 0.0716 | 0.0070 | 0.0066 | 0.0071 | 0.0159 | 0.0271 |
+| Raked + 2020 vote, calibrated to certified result | 0.1622 | 0.1102 | 0.1309 |  0.0049 | 0.0744 | 0.0069 | 0.0067 | 0.0071 | 0.0183 | 0.0279 |
+| Raked + 2020 vote, calibrated to certified result and Pew education split | 0.1809 | 0.1272 | 0.1490 |  0.0131 | 0.0921 | 0.0153 | 0.0133 | 0.0148 | 0.0192 | 0.0278 |
+| CES vvweight_post (uses 2024 vote) | 0.1595 | 0.1046 | 0.1318 | -0.0496 | 0.0869 | 0.0095 | 0.0095 | 0.0097 | 0.0349 | 0.0343 |
+| Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result | 0.1441 | 0.1001 | 0.1174 | -0.0163 | 0.0736 | 0.0075 | 0.0068 | 0.0074 | 0.0210 | 0.0271 |
+| PUMS raking, domain raked to CPS voters' education x race and the certified result | 0.1428 | 0.0961 | 0.1175 | -0.0168 | 0.0748 | 0.0074 | 0.0069 | 0.0074 | 0.0220 | 0.0273 |
+| W7 + domain raked to ANES recalled 2020 vote within education | 0.2716 | 0.2091 | 0.2416 |  0.0314 | 0.1966 | 0.0229 | 0.0202 | 0.0225 | 0.0254 | 0.0316 |
+| W7 + domain raked to ANES recalled 2020 vote within education x White | 0.2721 | 0.1990 | 0.2413 |  0.0066 | 0.1557 | 0.0207 | 0.0192 | 0.0203 | 0.0317 | 0.0516 |
+| PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking | 0.2135 | 0.1439 | 0.1866 | -0.0275 | 0.0793 | 0.0257 | 0.0213 | 0.0252 | 0.0253 | 0.0446 |
+| PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking | 0.2373 | 0.1588 | 0.2100 | -0.0291 | 0.0714 | 0.0192 | 0.0173 | 0.0190 | 0.0255 | 0.0462 |
+| PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking | 0.1945 | 0.1326 | 0.1683 | -0.0155 | 0.0785 | 0.0154 | 0.0113 | 0.0152 | 0.0214 | 0.0274 |
+| PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking | 0.1320 | 0.0888 | 0.1070 | -0.0165 | 0.0755 | 0.0061 | 0.0063 | 0.0062 | 0.0218 | 0.0273 |
+| PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking | 0.1521 | 0.1051 | 0.1274 | -0.0118 | 0.0876 | 0.0062 | 0.0061 | 0.0063 | 0.0182 | 0.0268 |
+
+## Other comparisons: two-party Trump share, against Pew validated voters (report pp. 23, 25, 32)
+
+| comparison | pew | unweighted | demo | demo_v20 | demo_v20_cal | demo_v20_pew | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | adult_pew20 | adult_catalist20 | adult_exit20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gap_men_women | 0.0966 | 0.0504 | 0.0482 | 0.0496 | 0.0499 | 0.0483 | 0.0765 | 0.0449 | 0.0512 | 0.0558 | 0.0550 | 0.0494 | 0.0518 | 0.0516 | 0.0510 | 0.0495 |
+| gap_age50 | 0.0815 | 0.1489 | 0.1588 | 0.1691 | 0.1716 | 0.1725 | 0.1390 | 0.1625 | 0.1499 | 0.1281 | 0.1290 | 0.1625 | 0.1609 | 0.1558 | 0.1494 | 0.1586 |
+| gap_white_black | 0.4082 | 0.3887 | 0.3673 | 0.4082 | 0.4339 | 0.4367 | 0.4178 | 0.4222 | 0.4315 | 0.3977 | 0.4126 | 0.4757 | 0.4599 | 0.4440 | 0.4356 | 0.4973 |
+| gap_white_hispanic | 0.0764 | 0.1183 | 0.1069 | 0.1107 | 0.1107 | 0.1142 | 0.1577 | 0.0998 | 0.0990 | 0.0613 | 0.0829 | 0.1813 | 0.1538 | 0.1208 | 0.1059 | 0.2196 |
+| gap_white_asian | 0.1489 | 0.2353 | 0.2326 | 0.2603 | 0.2685 | 0.2761 | 0.2543 | 0.2285 | 0.2320 | 0.2151 | 0.2216 | 0.2893 | 0.2663 | 0.2516 | 0.2383 | 0.3385 |
+| gap_rural_city | 0.3673 | 0.3160 | 0.3189 | 0.3242 | 0.3252 | 0.3258 | 0.3079 | 0.3124 | 0.3155 | 0.3158 | 0.3176 | 0.3372 | 0.3342 | 0.3244 | 0.3156 | 0.3364 |
+
+Bootstrap se:
+
+| comparison | unweighted | demo | demo_v20 | demo_v20_cal | demo_v20_pew | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | adult_pew20 | adult_catalist20 | adult_exit20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gap_men_women | 0.0055 | 0.0066 | 0.0071 | 0.0071 | 0.0075 | 0.0095 | 0.0074 | 0.0077 | 0.0078 | 0.0080 | 0.0079 | 0.0078 | 0.0077 | 0.0077 | 0.0076 |
+| gap_age50 | 0.0060 | 0.0067 | 0.0076 | 0.0079 | 0.0083 | 0.0100 | 0.0083 | 0.0085 | 0.0092 | 0.0098 | 0.0089 | 0.0087 | 0.0086 | 0.0085 | 0.0084 |
+| gap_white_black | 0.0070 | 0.0083 | 0.0092 | 0.0105 | 0.0111 | 0.0166 | 0.0112 | 0.0118 | 0.0144 | 0.0199 | 0.0240 | 0.0159 | 0.0173 | 0.0114 | 0.0100 |
+| gap_white_hispanic | 0.0108 | 0.0134 | 0.0146 | 0.0149 | 0.0157 | 0.0212 | 0.0156 | 0.0157 | 0.0154 | 0.0287 | 0.0452 | 0.0264 | 0.0274 | 0.0148 | 0.0155 |
+| gap_white_asian | 0.0167 | 0.0192 | 0.0212 | 0.0229 | 0.0242 | 0.0286 | 0.0230 | 0.0227 | 0.0239 | 0.0292 | 0.0415 | 0.0296 | 0.0299 | 0.0222 | 0.0204 |
+| gap_rural_city | 0.0081 | 0.0091 | 0.0098 | 0.0099 | 0.0105 | 0.0139 | 0.0104 | 0.0111 | 0.0111 | 0.0117 | 0.0129 | 0.0117 | 0.0118 | 0.0111 | 0.0109 |
+
+## 95% bootstrap percentile intervals
+
+| statistic | weighting | estimate | lo | hi |
+|---|---|---|---|---|
+| topline_harris | Unweighted |  0.5683 |  0.5630 | 0.5739 |
+| topline_harris | Raked: ACS demographics + state |  0.5941 |  0.5882 | 0.6003 |
+| topline_harris | Raked: + recalled 2020 vote |  0.5383 |  0.5331 | 0.5439 |
+| topline_harris | Raked + 2020 vote, calibrated to certified result |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | CES vvweight_post (uses 2024 vote) |  0.4881 |  0.4797 | 0.4971 |
+| topline_harris | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | W7 + domain raked to ANES recalled 2020 vote within education |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.4925 |  0.4925 | 0.4925 |
+| topline_harris | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.4925 |  0.4925 | 0.4925 |
+| gap_raw | Unweighted |  0.1269 |  0.1164 | 0.1368 |
+| gap_raw | Raked: ACS demographics + state |  0.1414 |  0.1299 | 0.1523 |
+| gap_raw | Raked: + recalled 2020 vote |  0.1335 |  0.1201 | 0.1454 |
+| gap_raw | Raked + 2020 vote, calibrated to certified result |  0.1345 |  0.1211 | 0.1466 |
+| gap_raw | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.1531 |  0.1241 | 0.1803 |
+| gap_raw | CES vvweight_post (uses 2024 vote) |  0.1094 |  0.0896 | 0.1262 |
+| gap_raw | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.1145 |  0.0998 | 0.1269 |
+| gap_raw | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.1007 |  0.0868 | 0.1133 |
+| gap_raw | W7 + domain raked to ANES recalled 2020 vote within education |  0.2191 |  0.1780 | 0.2585 |
+| gap_raw | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.2079 |  0.1683 | 0.2463 |
+| gap_raw | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.1455 |  0.1042 | 0.1889 |
+| gap_raw | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.1623 |  0.1288 | 0.1978 |
+| gap_raw | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.1369 |  0.1160 | 0.1612 |
+| gap_raw | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.0929 |  0.0810 | 0.1046 |
+| gap_raw | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.1037 |  0.0926 | 0.1150 |
+| gap_white | Unweighted |  0.1470 |  0.1338 | 0.1585 |
+| gap_white | Raked: ACS demographics + state |  0.1739 |  0.1603 | 0.1855 |
+| gap_white | Raked: + recalled 2020 vote |  0.1642 |  0.1498 | 0.1771 |
+| gap_white | Raked + 2020 vote, calibrated to certified result |  0.1622 |  0.1479 | 0.1750 |
+| gap_white | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.1809 |  0.1505 | 0.2096 |
+| gap_white | CES vvweight_post (uses 2024 vote) |  0.1595 |  0.1401 | 0.1772 |
+| gap_white | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.1441 |  0.1290 | 0.1574 |
+| gap_white | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.1428 |  0.1278 | 0.1561 |
+| gap_white | W7 + domain raked to ANES recalled 2020 vote within education |  0.2716 |  0.2242 | 0.3149 |
+| gap_white | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.2721 |  0.2315 | 0.3080 |
+| gap_white | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.2135 |  0.1668 | 0.2687 |
+| gap_white | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.2373 |  0.2001 | 0.2757 |
+| gap_white | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.1945 |  0.1668 | 0.2265 |
+| gap_white | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.1320 |  0.1191 | 0.1434 |
+| gap_white | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.1521 |  0.1397 | 0.1640 |
+| apc | Unweighted |  0.0993 |  0.0879 | 0.1094 |
+| apc | Raked: ACS demographics + state |  0.1113 |  0.0990 | 0.1233 |
+| apc | Raked: + recalled 2020 vote |  0.1098 |  0.0964 | 0.1221 |
+| apc | Raked + 2020 vote, calibrated to certified result |  0.1102 |  0.0967 | 0.1228 |
+| apc | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.1272 |  0.1009 | 0.1513 |
+| apc | CES vvweight_post (uses 2024 vote) |  0.1046 |  0.0853 | 0.1225 |
+| apc | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.1001 |  0.0866 | 0.1129 |
+| apc | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.0961 |  0.0814 | 0.1093 |
+| apc | W7 + domain raked to ANES recalled 2020 vote within education |  0.2091 |  0.1678 | 0.2488 |
+| apc | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.1990 |  0.1610 | 0.2351 |
+| apc | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.1439 |  0.1054 | 0.1862 |
+| apc | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.1588 |  0.1267 | 0.1959 |
+| apc | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.1326 |  0.1124 | 0.1555 |
+| apc | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.0888 |  0.0761 | 0.1008 |
+| apc | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.1051 |  0.0935 | 0.1168 |
+| apc_white | Unweighted |  0.1156 |  0.1015 | 0.1274 |
+| apc_white | Raked: ACS demographics + state |  0.1344 |  0.1206 | 0.1470 |
+| apc_white | Raked: + recalled 2020 vote |  0.1322 |  0.1184 | 0.1445 |
+| apc_white | Raked + 2020 vote, calibrated to certified result |  0.1309 |  0.1171 | 0.1431 |
+| apc_white | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.1490 |  0.1180 | 0.1750 |
+| apc_white | CES vvweight_post (uses 2024 vote) |  0.1318 |  0.1120 | 0.1502 |
+| apc_white | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.1174 |  0.1029 | 0.1298 |
+| apc_white | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.1175 |  0.1029 | 0.1298 |
+| apc_white | W7 + domain raked to ANES recalled 2020 vote within education |  0.2416 |  0.1953 | 0.2831 |
+| apc_white | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.2413 |  0.2019 | 0.2774 |
+| apc_white | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.1866 |  0.1410 | 0.2391 |
+| apc_white | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.2100 |  0.1725 | 0.2491 |
+| apc_white | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.1683 |  0.1416 | 0.2011 |
+| apc_white | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.1070 |  0.0943 | 0.1184 |
+| apc_white | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.1274 |  0.1144 | 0.1389 |
+| apc_black | Unweighted |  0.0043 | -0.0189 | 0.0264 |
+| apc_black | Raked: ACS demographics + state |  0.0010 | -0.0271 | 0.0273 |
+| apc_black | Raked: + recalled 2020 vote |  0.0041 | -0.0299 | 0.0355 |
+| apc_black | Raked + 2020 vote, calibrated to certified result |  0.0049 | -0.0341 | 0.0410 |
+| apc_black | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.0131 | -0.0276 | 0.0490 |
+| apc_black | CES vvweight_post (uses 2024 vote) | -0.0496 | -0.1257 | 0.0195 |
+| apc_black | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result | -0.0163 | -0.0618 | 0.0251 |
+| apc_black | PUMS raking, domain raked to CPS voters' education x race and the certified result | -0.0168 | -0.0644 | 0.0267 |
+| apc_black | W7 + domain raked to ANES recalled 2020 vote within education |  0.0314 | -0.0228 | 0.0796 |
+| apc_black | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.0066 | -0.0562 | 0.0686 |
+| apc_black | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking | -0.0275 | -0.0764 | 0.0210 |
+| apc_black | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking | -0.0291 | -0.0789 | 0.0156 |
+| apc_black | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking | -0.0155 | -0.0632 | 0.0264 |
+| apc_black | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking | -0.0165 | -0.0636 | 0.0263 |
+| apc_black | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking | -0.0118 | -0.0506 | 0.0233 |
+| apc_hispanic | Unweighted |  0.0532 |  0.0136 | 0.0949 |
+| apc_hispanic | Raked: ACS demographics + state |  0.0805 |  0.0317 | 0.1284 |
+| apc_hispanic | Raked: + recalled 2020 vote |  0.0716 |  0.0205 | 0.1264 |
+| apc_hispanic | Raked + 2020 vote, calibrated to certified result |  0.0744 |  0.0204 | 0.1316 |
+| apc_hispanic | Raked + 2020 vote, calibrated to certified result and Pew education split |  0.0921 |  0.0416 | 0.1469 |
+| apc_hispanic | CES vvweight_post (uses 2024 vote) |  0.0869 |  0.0242 | 0.1512 |
+| apc_hispanic | Raked: PUMS education x race x age x sex + state + 2020 vote, calibrated to certified result |  0.0736 |  0.0227 | 0.1312 |
+| apc_hispanic | PUMS raking, domain raked to CPS voters' education x race and the certified result |  0.0748 |  0.0240 | 0.1327 |
+| apc_hispanic | W7 + domain raked to ANES recalled 2020 vote within education |  0.1966 |  0.1379 | 0.2648 |
+| apc_hispanic | W7 + domain raked to ANES recalled 2020 vote within education x White |  0.1557 |  0.0533 | 0.2521 |
+| apc_hispanic | PUMS raking with GSS recalled 2020 vote within education x White, then W7's domain raking |  0.0793 |  0.0072 | 0.1738 |
+| apc_hispanic | PUMS raking with ANES recalled 2020 vote within education x White, then W7's domain raking |  0.0714 | -0.0081 | 0.1667 |
+| apc_hispanic | PUMS raking with Pew's 2020 vote of White voters by education, then W7's domain raking |  0.0785 |  0.0278 | 0.1357 |
+| apc_hispanic | PUMS raking with Catalist's 2020 vote of White voters by education, then W7's domain raking |  0.0755 |  0.0248 | 0.1332 |
+| apc_hispanic | PUMS raking with the exit poll's 2020 vote of White voters by education, then W7's domain raking |  0.0876 |  0.0393 | 0.1437 |
+
+## The other official CES weight (commonpostweight: adults, both waves)
+
+| statistic | estimate |
+|---|---|
+| topline_harris |  0.4914 |
+| gap_raw |  0.1038 |
+| gap_white |  0.1450 |
+| apc |  0.0955 |
+| apc_white |  0.1158 |
+| apc_black | -0.0196 |
+| apc_hispanic |  0.0617 |
+
+## Primary model: svyglm, CES vvweight_post (logit scale)
+
+- n = 31,488
+
+| term | estimate | se_svyglm | se_bootstrap | odds_ratio |
+|---|---|---|---|---|
+| (Intercept) | -0.6672 | 0.1367 | 0.1357 | 0.5131 |
+| no_degree |  0.5684 | 0.0396 | 0.0420 | 1.7654 |
+| race5Black | -1.2202 | 0.1939 | 0.2057 | 0.2952 |
+| race5Hispanic | -0.4004 | 0.1032 | 0.1045 | 0.6700 |
+| race5Asian | -0.6343 | 0.1415 | 0.1502 | 0.5303 |
+| race5Other |  0.0118 | 0.1427 | 0.1469 | 1.0119 |
+| splines::ns(age, 4)1 |  0.9880 | 0.1265 | 0.1264 | 2.6860 |
+| splines::ns(age, 4)2 |  0.3957 | 0.1109 | 0.1128 | 1.4854 |
+| splines::ns(age, 4)3 |  2.0201 | 0.3181 | 0.3200 | 7.5389 |
+| splines::ns(age, 4)4 |  1.6306 | 0.2281 | 0.2383 | 5.1068 |
+| female | -0.3137 | 0.0408 | 0.0420 | 0.7308 |
+| urbanCity | -0.3355 | 0.0550 | 0.0537 | 0.7150 |
+| urbanTown |  0.1887 | 0.0610 | 0.0626 | 1.2077 |
+| urbanRural |  0.5823 | 0.0525 | 0.0510 | 1.7901 |
+| no_degree:race5Black | -0.9226 | 0.2425 | 0.2422 | 0.3975 |
+| no_degree:race5Hispanic | -0.1874 | 0.1506 | 0.1573 | 0.8291 |
+| no_degree:race5Asian | -0.3183 | 0.3040 | 0.3148 | 0.7273 |
+| no_degree:race5Other | -0.2659 | 0.2111 | 0.2106 | 0.7665 |
+
+Log-odds difference (no degree minus degree) by race, from the primary model:
+
+| race | n | raw_gap | log_odds_difference | se |
+|---|---|---|---|---|
+| White | 24,795 |  0.1594 |  0.5684 | 0.0396 |
+| Black |  2,474 | -0.0445 | -0.3542 | 0.2399 |
+| Hispanic |  2,258 |  0.1018 |  0.3810 | 0.1448 |
+| Asian |    640 |  0.0469 |  0.2500 | 0.3014 |
+| Other |  1,321 |  0.1013 |  0.3024 | 0.2076 |
+
+## Coefficients by weighting (logit scale)
+
+| term | unweighted | demo | demo_v20 | demo_v20_cal | demo_v20_pew | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | adult_pew20 | adult_catalist20 | adult_exit20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| (Intercept) | -1.219 | -1.231 | -1.143 | -0.954 | -1.030 | -0.667 | -0.880 | -0.782 | -0.801 | -0.751 | -0.916 | -1.008 | -0.921 | -0.744 | -0.716 |
+| no_degree |  0.490 |  0.577 |  0.563 |  0.565 |  0.642 |  0.568 |  0.506 |  0.509 |  1.043 |  1.044 |  0.827 |  0.928 |  0.736 |  0.464 |  0.565 |
+| race5Black | -1.858 | -1.647 | -1.731 | -1.727 | -1.726 | -1.220 | -1.605 | -1.604 | -1.351 | -1.318 | -1.675 | -1.513 | -1.577 | -1.654 | -2.049 |
+| race5Hispanic | -0.149 | -0.082 | -0.054 | -0.051 | -0.053 | -0.400 | -0.132 | -0.138 | -0.091 | -0.048 | -0.339 | -0.149 | -0.125 | -0.192 | -0.669 |
+| race5Asian | -0.609 | -0.547 | -0.627 | -0.624 | -0.625 | -0.634 | -0.677 | -0.681 | -0.483 | -0.457 | -0.799 | -0.621 | -0.660 | -0.733 | -1.171 |
+| race5Other |  0.337 |  0.305 |  0.312 |  0.304 |  0.306 |  0.012 |  0.074 |  0.067 |  0.114 |  0.149 | -0.069 |  0.111 |  0.085 |  0.014 | -0.444 |
+| splines::ns(age, 4)1 |  1.311 |  1.205 |  1.367 |  1.366 |  1.362 |  0.988 |  1.407 |  1.368 |  1.062 |  1.028 |  1.422 |  1.432 |  1.408 |  1.360 |  1.382 |
+| splines::ns(age, 4)2 |  0.301 |  0.317 |  0.436 |  0.429 |  0.438 |  0.396 |  0.326 |  0.277 | -0.024 | -0.051 |  0.319 |  0.331 |  0.303 |  0.273 |  0.299 |
+| splines::ns(age, 4)3 |  1.913 |  1.820 |  2.257 |  2.252 |  2.287 |  2.020 |  2.177 |  2.137 |  1.483 |  1.408 |  2.247 |  2.291 |  2.248 |  2.118 |  2.196 |
+| splines::ns(age, 4)4 |  1.895 |  1.786 |  1.812 |  1.818 |  1.800 |  1.631 |  1.893 |  1.876 |  1.715 |  1.710 |  1.845 |  1.834 |  1.880 |  1.875 |  1.878 |
+| female | -0.208 | -0.205 | -0.193 | -0.194 | -0.200 | -0.314 | -0.171 | -0.183 | -0.175 | -0.170 | -0.168 | -0.177 | -0.178 | -0.183 | -0.167 |
+| urbanCity | -0.522 | -0.474 | -0.491 | -0.493 | -0.481 | -0.335 | -0.478 | -0.457 | -0.430 | -0.429 | -0.473 | -0.468 | -0.456 | -0.457 | -0.457 |
+| urbanTown |  0.044 |  0.100 |  0.075 |  0.075 |  0.082 |  0.189 |  0.058 |  0.067 |  0.067 |  0.067 |  0.055 |  0.054 |  0.065 |  0.066 |  0.059 |
+| urbanRural |  0.546 |  0.561 |  0.530 |  0.528 |  0.531 |  0.582 |  0.507 |  0.495 |  0.491 |  0.491 |  0.489 |  0.487 |  0.493 |  0.496 |  0.496 |
+| no_degree:race5Black | -0.434 | -0.564 | -0.520 | -0.520 | -0.521 | -0.923 | -0.644 | -0.645 | -0.812 | -0.994 | -1.084 | -1.184 | -0.867 | -0.599 | -0.687 |
+| no_degree:race5Hispanic | -0.244 | -0.200 | -0.246 | -0.244 | -0.243 | -0.187 | -0.189 | -0.190 | -0.210 | -0.387 | -0.476 | -0.617 | -0.399 | -0.141 | -0.168 |
+| no_degree:race5Asian | -0.193 | -0.145 | -0.062 | -0.069 | -0.069 | -0.318 | -0.036 | -0.037 | -0.232 | -0.354 | -0.305 | -0.477 | -0.253 |  0.011 | -0.041 |
+| no_degree:race5Other | -0.179 | -0.273 | -0.324 | -0.321 | -0.325 | -0.266 | -0.135 | -0.135 | -0.156 | -0.401 | -0.539 | -0.644 | -0.353 | -0.087 | -0.157 |
+
+## Diagnostics
+
+- Binned residuals of the primary model (177 bins): share outside +/-2 se, against fitted probability 0.068; against age 0.119
+
+Specification comparison (CES weights):
+
+| specification | parameters | apc | binned_outside_fitted | binned_outside_age | aic_unweighted | cv_log_score |
+|---|---|---|---|---|---|---|
+| age linear | 11 | 0.1033 | 0.0621 | 0.1412 | 39,456.75 | -0.6266 |
+| age in 4 groups | 13 | 0.1083 | 0.2486 | 0.1356 | 39,317.79 | -0.6265 |
+| age spline | 14 | 0.1071 | 0.0791 | 0.1130 | 39,263.83 | -0.6259 |
+| age in 4 groups, education x race | 17 | 0.1058 | 0.2486 | 0.1356 | 39,308.59 | -0.6262 |
+| age spline, education x race (primary) | 18 | 0.1046 | 0.0678 | 0.1186 | 39,255.69 | -0.6256 |
+
+Topline accuracy as an equivalent simple random sample (Meng 2018):
+
+- domain n = 31,646; sampling fraction f = 2.08e-04
+
+| scheme | error | srs_equivalent_n | data_defect_correlation |
+|---|---|---|---|
+| Unweighted | 0.0758 |  43.5162 | 0.0022 |
+| Raked: ACS demographics + state | 0.1016 |  24.2074 | 0.0029 |
+| Raked: + recalled 2020 vote | 0.0458 | 119.2359 | 0.0013 |
+
+CES Guide p. 25 check (vvweight_post, % of validated voters who reported a vote):
+
+| group | harris | trump | guide_harris | guide_trump |
+|---|---|---|---|---|
+| College graduate | 50.9 | 47.2 | 51 | 47 |
+| High school or less | 40.9 | 57.7 | 41 | 57 |
+| Postgraduate study | 60.7 | 37.2 | 60 | 37 |
+| Some college/assoc. degree | 47.5 | 50.4 | 47 | 50 |
+

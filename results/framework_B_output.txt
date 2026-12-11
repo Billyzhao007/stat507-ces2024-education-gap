@@ -1,0 +1,428 @@
+# Framework B: certified results in small areas against the CES, and an ecological estimate of the gap
+
+- Runtime 26.1 min; bootstrap B = 500 (respondents for B1/B2, counties within states for B3), 2 cores
+- Coverage (precinct polygons cover >= 95% of an area's land, CVAP-weighted): 0.9921 of certified two-party votes, 0.9994 of NYT precinct votes, 0.9929 of adult citizens; 0.9926 of CES domain respondents fall in a covered ZCTA (0.9832 in a covered county)
+- CES lookupzip equals lookupzip_post for 0.9961 of domain respondents
+
+CES ZIP to ZCTA (domain respondents):
+
+| zip_match | n | share |
+|---|---|---|
+| crosswalk, ZIP -> other ZCTA |     46 | 0.0015 |
+| crosswalk, ZIP = ZCTA | 31,600 | 0.9985 |
+
+NYT precinct votes against certified state returns (MEDSL); states with |ratio - 1| > 0.01 or |share error| > 0.002:
+
+| state_po | precincts | ratio_2p | trump_2p_nyt | trump_2p_cert | share_error | generated_share | unplaced_share | point_fallback_share |
+|---|---|---|---|---|---|---|---|---|
+| NJ | 6,384 | 0.9857 | 0.4707 | 0.4699 |  0.0008 | 0.0000 |  0 |  0 |
+| OK | 1,439 | 0.6525 | 0.7458 | 0.6747 |  0.0711 | 0.0000 |  0 |  0 |
+| SD |   626 | 0.8315 | 0.6493 | 0.6495 | -0.0001 | 0.4388 |  0 |  0 |
+| VT |   237 | 0.8866 | 0.3314 | 0.3361 | -0.0048 | 0.0000 |  0 |  0 |
+| AK |    NA |     NA |     NA | 0.5685 |      NA |     NA | NA | NA |
+
+- Nationally: NYT two-party votes / certified 0.9928; Trump share NYT 0.5073 vs certified 0.5075; generated-boundary precincts hold 0.1092 of NYT two-party votes
+
+## Groups (certified side)
+
+zcta_state: ZCTAs within each state, fifths of covered adult citizens by degree share (primary); _votes: fifths of two-party votes; _official: only ZCTAs with <= 5% of votes from NYT-generated precinct boundaries; national: fifths of the nation; county_*: counties instead of ZCTAs. trump_2p uses the dasymetric allocation, trump_2p_areal the areal one.
+
+| grouping | group | units | degree_share | cvap_share | vote_share | turnout_2p | trump_2p | trump_2p_areal | generated_share |
+|---|---|---|---|---|---|---|---|---|---|
+| zcta_state | 1 |  9,088 | 0.1469 | 0.1978 | 0.1661 | 0.5353 | 0.5770 | 0.5781 | 0.1292 |
+| zcta_state | 2 |  5,744 | 0.2261 | 0.2001 | 0.1879 | 0.5989 | 0.5687 | 0.5684 | 0.1002 |
+| zcta_state | 3 |  4,375 | 0.2997 | 0.2002 | 0.1987 | 0.6327 | 0.5254 | 0.5253 | 0.0794 |
+| zcta_state | 4 |  3,497 | 0.3955 | 0.1993 | 0.2131 | 0.6818 | 0.4900 | 0.4896 | 0.0596 |
+| zcta_state | 5 |  3,219 | 0.5697 | 0.2026 | 0.2342 | 0.7373 | 0.4085 | 0.4082 | 0.0496 |
+| zcta_state_votes | 1 | 10,118 | 0.1554 | 0.2340 | 0.1987 | 0.5415 | 0.5761 | 0.5770 | 0.1215 |
+| zcta_state_votes | 2 |  5,758 | 0.2408 | 0.2096 | 0.1995 | 0.6067 | 0.5616 | 0.5616 | 0.0971 |
+| zcta_state_votes | 3 |  4,149 | 0.3182 | 0.1985 | 0.1996 | 0.6414 | 0.5174 | 0.5169 | 0.0741 |
+| zcta_state_votes | 4 |  3,111 | 0.4161 | 0.1833 | 0.1992 | 0.6930 | 0.4830 | 0.4824 | 0.0624 |
+| zcta_state_votes | 5 |  2,787 | 0.5858 | 0.1746 | 0.2029 | 0.7412 | 0.4001 | 0.3998 | 0.0476 |
+| zcta_state_official | 1 |  7,413 | 0.1493 | 0.1980 | 0.1647 | 0.5276 | 0.5535 | 0.5545 | 0.0000 |
+| zcta_state_official | 2 |  4,921 | 0.2295 | 0.1998 | 0.1872 | 0.5942 | 0.5563 | 0.5561 | 0.0001 |
+| zcta_state_official | 3 |  3,764 | 0.3048 | 0.2002 | 0.1992 | 0.6310 | 0.5206 | 0.5206 | 0.0001 |
+| zcta_state_official | 4 |  3,114 | 0.4014 | 0.1994 | 0.2141 | 0.6807 | 0.4868 | 0.4864 | 0.0001 |
+| zcta_state_official | 5 |  2,878 | 0.5743 | 0.2026 | 0.2348 | 0.7351 | 0.4059 | 0.4056 | 0.0000 |
+| zcta_national | 1 |  9,338 | 0.1389 | 0.2000 | 0.1669 | 0.5322 | 0.6054 | 0.6062 | 0.1086 |
+| zcta_national | 2 |  5,834 | 0.2197 | 0.2000 | 0.1868 | 0.5958 | 0.5800 | 0.5801 | 0.1160 |
+| zcta_national | 3 |  4,166 | 0.2968 | 0.2001 | 0.1987 | 0.6333 | 0.5229 | 0.5224 | 0.0851 |
+| zcta_national | 4 |  3,354 | 0.3996 | 0.2000 | 0.2147 | 0.6847 | 0.4885 | 0.4878 | 0.0628 |
+| zcta_national | 5 |  3,231 | 0.5877 | 0.2001 | 0.2329 | 0.7422 | 0.3823 | 0.3823 | 0.0438 |
+| county_state | 1 |  1,615 | 0.1924 | 0.1877 | 0.1773 | 0.6027 | 0.6544 | 0.6544 | 0.1510 |
+| county_state | 2 |    758 | 0.2669 | 0.1857 | 0.1827 | 0.6280 | 0.5752 | 0.5752 | 0.0984 |
+| county_state | 3 |    328 | 0.3112 | 0.1523 | 0.1544 | 0.6467 | 0.5350 | 0.5350 | 0.0873 |
+| county_state | 4 |    223 | 0.3684 | 0.2017 | 0.2012 | 0.6363 | 0.4421 | 0.4421 | 0.0541 |
+| county_state | 5 |    172 | 0.4444 | 0.2727 | 0.2844 | 0.6654 | 0.4028 | 0.4028 | 0.0396 |
+| county_national | 1 |  1,857 | 0.1796 | 0.2000 | 0.1853 | 0.5913 | 0.6820 | 0.6820 | 0.1372 |
+| county_national | 2 |    682 | 0.2620 | 0.1995 | 0.1975 | 0.6315 | 0.5781 | 0.5781 | 0.1159 |
+| county_national | 3 |    256 | 0.3291 | 0.2002 | 0.2021 | 0.6439 | 0.5026 | 0.5026 | 0.0563 |
+| county_national | 4 |    147 | 0.3793 | 0.1965 | 0.1947 | 0.6322 | 0.4284 | 0.4284 | 0.0636 |
+| county_national | 5 |    154 | 0.4903 | 0.2038 | 0.2203 | 0.6897 | 0.3707 | 0.3707 | 0.0377 |
+
+## B1: how much the gradient moves with the individual gap
+
+slope: change in the statistic per unit change of the CES raw individual gap when phi moves (curve over phi in [0.5, 2]; interval: per-replicate slope between phi = 0.8 and 1.25). gap_halfwidth = 1.96 se / |slope|: half-width of the individual gap a perfectly unbiased area comparison could pin down. County script reference: slope 0.234, half-width 0.091 (gradient, counties nationally, raking-forced gaps).
+
+| grouping | statistic | weight | estimate | se | slope | slope_lo | slope_hi | gap_halfwidth | gap_halfwidth_lo | gap_halfwidth_hi |
+|---|---|---|---|---|---|---|---|---|---|---|
+| zcta_state | gradient | primary |  0.1706 | 0.0154 |  0.3359 |  0.3024 |  0.3700 | 0.0897 | 0.0815 | 0.0997 |
+| zcta_state | gradient | alternative |  0.1763 | 0.0109 |  0.3416 |  0.3167 |  0.3719 | 0.0623 | 0.0572 | 0.0672 |
+| zcta_state | logit_gradient | primary |  0.6895 | 0.0633 |  1.3858 |  1.2457 |  1.5309 | 0.0895 | 0.0810 | 0.0996 |
+| zcta_state | logit_gradient | alternative |  0.7216 | 0.0451 |  1.4368 |  1.3316 |  1.5614 | 0.0615 | 0.0566 | 0.0664 |
+| zcta_state | fe_slope | primary | -0.4403 | 0.0301 | -0.8207 | -0.9021 | -0.7450 | 0.0720 | 0.0655 | 0.0793 |
+| zcta_state | fe_slope | alternative | -0.4471 | 0.0209 | -0.7914 | -0.8592 | -0.7359 | 0.0518 | 0.0477 | 0.0557 |
+| zcta_state_votes | gradient | primary |  0.1746 | 0.0153 |  0.3375 |  0.3028 |  0.3748 | 0.0887 | 0.0799 | 0.0989 |
+| zcta_state_votes | gradient | alternative |  0.1877 | 0.0108 |  0.3447 |  0.3190 |  0.3771 | 0.0612 | 0.0559 | 0.0661 |
+| zcta_state_votes | logit_gradient | primary |  0.7063 | 0.0631 |  1.3961 |  1.2518 |  1.5591 | 0.0886 | 0.0793 | 0.0988 |
+| zcta_state_votes | logit_gradient | alternative |  0.7702 | 0.0453 |  1.4636 |  1.3569 |  1.6006 | 0.0606 | 0.0554 | 0.0654 |
+| zcta_state_votes | fe_slope | primary | -0.4403 | 0.0301 | -0.8207 | -0.9021 | -0.7450 | 0.0720 | 0.0655 | 0.0793 |
+| zcta_state_votes | fe_slope | alternative | -0.4471 | 0.0209 | -0.7914 | -0.8592 | -0.7359 | 0.0518 | 0.0477 | 0.0557 |
+| zcta_state_official | gradient | primary |  0.1608 | 0.0165 |  0.3264 |  0.2895 |  0.3648 | 0.0993 | 0.0888 | 0.1119 |
+| zcta_state_official | gradient | alternative |  0.1654 | 0.0118 |  0.3332 |  0.3057 |  0.3654 | 0.0694 | 0.0633 | 0.0756 |
+| zcta_state_official | logit_gradient | primary |  0.6498 | 0.0678 |  1.3462 |  1.1938 |  1.5026 | 0.0987 | 0.0884 | 0.1113 |
+| zcta_state_official | logit_gradient | alternative |  0.6791 | 0.0489 |  1.4044 |  1.2884 |  1.5406 | 0.0683 | 0.0623 | 0.0745 |
+| zcta_state_official | fe_slope | primary | -0.4157 | 0.0323 | -0.8123 | -0.8958 | -0.7247 | 0.0781 | 0.0708 | 0.0875 |
+| zcta_state_official | fe_slope | alternative | -0.4167 | 0.0220 | -0.7861 | -0.8574 | -0.7255 | 0.0548 | 0.0502 | 0.0593 |
+| zcta_national | gradient | primary |  0.2385 | 0.0151 |  0.3585 |  0.3264 |  0.3981 | 0.0828 | 0.0745 | 0.0909 |
+| zcta_national | gradient | alternative |  0.2266 | 0.0105 |  0.3556 |  0.3293 |  0.3848 | 0.0580 | 0.0536 | 0.0626 |
+| zcta_national | logit_gradient | primary |  0.9727 | 0.0641 |  1.5222 |  1.3814 |  1.6956 | 0.0826 | 0.0741 | 0.0910 |
+| zcta_national | logit_gradient | alternative |  0.9347 | 0.0446 |  1.5314 |  1.4201 |  1.6594 | 0.0571 | 0.0527 | 0.0616 |
+| zcta_national | fe_slope | primary | -0.4403 | 0.0301 | -0.8207 | -0.9021 | -0.7450 | 0.0720 | 0.0655 | 0.0793 |
+| zcta_national | fe_slope | alternative | -0.4471 | 0.0209 | -0.7914 | -0.8592 | -0.7359 | 0.0518 | 0.0477 | 0.0557 |
+| county_state | gradient | primary |  0.2278 | 0.0131 |  0.2295 |  0.1971 |  0.2605 | 0.1120 | 0.0986 | 0.1304 |
+| county_state | gradient | alternative |  0.2321 | 0.0096 |  0.2298 |  0.2020 |  0.2568 | 0.0821 | 0.0735 | 0.0934 |
+| county_state | logit_gradient | primary |  0.9293 | 0.0556 |  0.9675 |  0.8350 |  1.0980 | 0.1127 | 0.0993 | 0.1306 |
+| county_state | logit_gradient | alternative |  0.9474 | 0.0406 |  0.9727 |  0.8559 |  1.0886 | 0.0817 | 0.0730 | 0.0929 |
+| county_state | fe_slope | primary | -0.8975 | 0.0443 | -0.8874 | -1.0068 | -0.7602 | 0.0978 | 0.0862 | 0.1142 |
+| county_state | fe_slope | alternative | -0.8941 | 0.0295 | -0.8290 | -0.9232 | -0.7363 | 0.0698 | 0.0627 | 0.0786 |
+| county_national | gradient | primary |  0.3115 | 0.0133 |  0.2545 |  0.2223 |  0.2868 | 0.1025 | 0.0910 | 0.1173 |
+| county_national | gradient | alternative |  0.2885 | 0.0100 |  0.2397 |  0.2122 |  0.2692 | 0.0821 | 0.0731 | 0.0927 |
+| county_national | logit_gradient | primary |  1.2901 | 0.0591 |  1.1236 |  0.9756 |  1.2706 | 0.1031 | 0.0912 | 0.1188 |
+| county_national | logit_gradient | alternative |  1.1930 | 0.0437 |  1.0522 |  0.9330 |  1.1877 | 0.0815 | 0.0722 | 0.0919 |
+| county_national | fe_slope | primary | -0.8975 | 0.0443 | -0.8874 | -1.0068 | -0.7602 | 0.0978 | 0.0862 | 0.1142 |
+| county_national | fe_slope | alternative | -0.8941 | 0.0295 | -0.8290 | -0.9232 | -0.7363 | 0.0698 | 0.0627 | 0.0786 |
+
+Raw gap and APC along phi (primary weight):
+
+| phi | gap_raw | apc |
+|---|---|---|
+| 0.5000 | -0.0633 | -0.0497 |
+| 0.5520 | -0.0386 | -0.0276 |
+| 0.6095 | -0.0139 | -0.0056 |
+| 0.6730 |  0.0108 |  0.0165 |
+| 0.7430 |  0.0356 |  0.0385 |
+| 0.8203 |  0.0603 |  0.0606 |
+| 0.9057 |  0.0849 |  0.0826 |
+| 1.0000 |  0.1094 |  0.1046 |
+| 1.1041 |  0.1338 |  0.1265 |
+| 1.2190 |  0.1580 |  0.1483 |
+| 1.3459 |  0.1820 |  0.1700 |
+| 1.4860 |  0.2056 |  0.1915 |
+| 1.6407 |  0.2290 |  0.2128 |
+| 1.8114 |  0.2519 |  0.2339 |
+| 2.0000 |  0.2744 |  0.2546 |
+
+## B2: CES against certified (difference = CES - certified; interval from the respondent bootstrap, certified fixed)
+
+| grouping | statistic | certified | weighting | ces | difference | se | lo | hi | z |
+|---|---|---|---|---|---|---|---|---|---|
+| zcta_state | gradient |  0.1685 | primary |  0.1706 |  0.0021 | 0.0154 | -0.0266 |  0.0330 |   0.1351 |
+| zcta_state | gradient |  0.1685 | alternative |  0.1763 |  0.0077 | 0.0109 | -0.0119 |  0.0290 |   0.7101 |
+| zcta_state | gradient |  0.1685 | primary_phi0.625 |  0.1293 | -0.0392 | 0.0154 | -0.0677 | -0.0088 |  -2.5453 |
+| zcta_state | gradient |  0.1685 | primary_phi0.8 |  0.1514 | -0.0171 | 0.0154 | -0.0454 |  0.0141 |  -1.1137 |
+| zcta_state | gradient |  0.1685 | primary_phi1.2 |  0.1855 |  0.0169 | 0.0154 | -0.0119 |  0.0474 |   1.0975 |
+| zcta_state | gradient |  0.1685 | primary_phi1.65 |  0.2091 |  0.0406 | 0.0156 |  0.0111 |  0.0713 |   2.6079 |
+| zcta_state | logit_gradient |  0.6808 | primary |  0.6895 |  0.0087 | 0.0633 | -0.1102 |  0.1351 |   0.1375 |
+| zcta_state | logit_gradient |  0.6808 | alternative |  0.7216 |  0.0407 | 0.0451 | -0.0414 |  0.1303 |   0.9035 |
+| zcta_state | logit_gradient |  0.6808 | primary_phi0.625 |  0.5203 | -0.1605 | 0.0627 | -0.2768 | -0.0372 |  -2.5613 |
+| zcta_state | logit_gradient |  0.6808 | primary_phi0.8 |  0.6106 | -0.0702 | 0.0629 | -0.1869 |  0.0570 |  -1.1168 |
+| zcta_state | logit_gradient |  0.6808 | primary_phi1.2 |  0.7510 |  0.0702 | 0.0638 | -0.0497 |  0.1962 |   1.0996 |
+| zcta_state | logit_gradient |  0.6808 | primary_phi1.65 |  0.8499 |  0.1690 | 0.0650 |  0.0453 |  0.2974 |   2.5985 |
+| zcta_state | fe_slope | -0.4152 | primary | -0.4403 | -0.0251 | 0.0301 | -0.0827 |  0.0379 |  -0.8328 |
+| zcta_state | fe_slope | -0.4152 | alternative | -0.4471 | -0.0319 | 0.0209 | -0.0768 |  0.0082 |  -1.5241 |
+| zcta_state | fe_slope | -0.4152 | primary_phi0.625 | -0.3403 |  0.0749 | 0.0304 |  0.0149 |  0.1370 |   2.4621 |
+| zcta_state | fe_slope | -0.4152 | primary_phi0.8 | -0.3936 |  0.0217 | 0.0302 | -0.0365 |  0.0833 |   0.7167 |
+| zcta_state | fe_slope | -0.4152 | primary_phi1.2 | -0.4768 | -0.0616 | 0.0302 | -0.1187 |  0.0004 |  -2.0420 |
+| zcta_state | fe_slope | -0.4152 | primary_phi1.65 | -0.5356 | -0.1204 | 0.0304 | -0.1771 | -0.0571 |  -3.9595 |
+| zcta_state | topline |  0.5072 | primary |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9530 |
+| zcta_state | topline |  0.5072 | alternative |  0.4619 | -0.0453 | 0.0028 | -0.0506 | -0.0397 | -16.1706 |
+| zcta_state | topline |  0.5072 | primary_phi0.625 |  0.5117 |  0.0045 | 0.0046 | -0.0042 |  0.0132 |   0.9621 |
+| zcta_state | topline |  0.5072 | primary_phi0.8 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9572 |
+| zcta_state | topline |  0.5072 | primary_phi1.2 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9497 |
+| zcta_state | topline |  0.5072 | primary_phi1.65 |  0.5116 |  0.0044 | 0.0046 | -0.0044 |  0.0131 |   0.9445 |
+| zcta_state_votes | gradient |  0.1760 | primary |  0.1746 | -0.0014 | 0.0153 | -0.0311 |  0.0285 |  -0.0904 |
+| zcta_state_votes | gradient |  0.1760 | alternative |  0.1877 |  0.0117 | 0.0108 | -0.0081 |  0.0321 |   1.0836 |
+| zcta_state_votes | gradient |  0.1760 | primary_phi0.625 |  0.1333 | -0.0427 | 0.0152 | -0.0724 | -0.0117 |  -2.8061 |
+| zcta_state_votes | gradient |  0.1760 | primary_phi0.8 |  0.1554 | -0.0206 | 0.0152 | -0.0507 |  0.0099 |  -1.3558 |
+| zcta_state_votes | gradient |  0.1760 | primary_phi1.2 |  0.1896 |  0.0136 | 0.0154 | -0.0157 |  0.0438 |   0.8838 |
+| zcta_state_votes | gradient |  0.1760 | primary_phi1.65 |  0.2135 |  0.0375 | 0.0156 |  0.0083 |  0.0689 |   2.4080 |
+| zcta_state_votes | logit_gradient |  0.7120 | primary |  0.7063 | -0.0056 | 0.0631 | -0.1294 |  0.1172 |  -0.0895 |
+| zcta_state_votes | logit_gradient |  0.7120 | alternative |  0.7702 |  0.0583 | 0.0453 | -0.0263 |  0.1434 |   1.2874 |
+| zcta_state_votes | logit_gradient |  0.7120 | primary_phi0.625 |  0.5365 | -0.1755 | 0.0621 | -0.2973 | -0.0494 |  -2.8266 |
+| zcta_state_votes | logit_gradient |  0.7120 | primary_phi0.8 |  0.6269 | -0.0850 | 0.0625 | -0.2097 |  0.0400 |  -1.3615 |
+| zcta_state_votes | logit_gradient |  0.7120 | primary_phi1.2 |  0.7684 |  0.0564 | 0.0638 | -0.0657 |  0.1809 |   0.8845 |
+| zcta_state_votes | logit_gradient |  0.7120 | primary_phi1.65 |  0.8687 |  0.1567 | 0.0654 |  0.0331 |  0.2867 |   2.3955 |
+| zcta_state_votes | fe_slope | -0.4152 | primary | -0.4403 | -0.0251 | 0.0301 | -0.0827 |  0.0379 |  -0.8328 |
+| zcta_state_votes | fe_slope | -0.4152 | alternative | -0.4471 | -0.0319 | 0.0209 | -0.0768 |  0.0082 |  -1.5241 |
+| zcta_state_votes | fe_slope | -0.4152 | primary_phi0.625 | -0.3403 |  0.0749 | 0.0304 |  0.0149 |  0.1370 |   2.4621 |
+| zcta_state_votes | fe_slope | -0.4152 | primary_phi0.8 | -0.3936 |  0.0217 | 0.0302 | -0.0365 |  0.0833 |   0.7167 |
+| zcta_state_votes | fe_slope | -0.4152 | primary_phi1.2 | -0.4768 | -0.0616 | 0.0302 | -0.1187 |  0.0004 |  -2.0420 |
+| zcta_state_votes | fe_slope | -0.4152 | primary_phi1.65 | -0.5356 | -0.1204 | 0.0304 | -0.1771 | -0.0571 |  -3.9595 |
+| zcta_state_votes | topline |  0.5072 | primary |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9530 |
+| zcta_state_votes | topline |  0.5072 | alternative |  0.4619 | -0.0453 | 0.0028 | -0.0506 | -0.0397 | -16.1706 |
+| zcta_state_votes | topline |  0.5072 | primary_phi0.625 |  0.5117 |  0.0045 | 0.0046 | -0.0042 |  0.0132 |   0.9621 |
+| zcta_state_votes | topline |  0.5072 | primary_phi0.8 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9572 |
+| zcta_state_votes | topline |  0.5072 | primary_phi1.2 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9497 |
+| zcta_state_votes | topline |  0.5072 | primary_phi1.65 |  0.5116 |  0.0044 | 0.0046 | -0.0044 |  0.0131 |   0.9445 |
+| zcta_state_official | gradient |  0.1476 | primary |  0.1608 |  0.0132 | 0.0165 | -0.0186 |  0.0462 |   0.7957 |
+| zcta_state_official | gradient |  0.1476 | alternative |  0.1654 |  0.0178 | 0.0118 | -0.0035 |  0.0422 |   1.5072 |
+| zcta_state_official | gradient |  0.1476 | primary_phi0.625 |  0.1207 | -0.0269 | 0.0165 | -0.0589 |  0.0061 |  -1.6350 |
+| zcta_state_official | gradient |  0.1476 | primary_phi0.8 |  0.1421 | -0.0055 | 0.0165 | -0.0368 |  0.0272 |  -0.3332 |
+| zcta_state_official | gradient |  0.1476 | primary_phi1.2 |  0.1752 |  0.0276 | 0.0166 | -0.0041 |  0.0608 |   1.6614 |
+| zcta_state_official | gradient |  0.1476 | primary_phi1.65 |  0.1983 |  0.0507 | 0.0168 |  0.0184 |  0.0846 |   3.0125 |
+| zcta_state_official | logit_gradient |  0.5958 | primary |  0.6498 |  0.0540 | 0.0678 | -0.0764 |  0.1892 |   0.7972 |
+| zcta_state_official | logit_gradient |  0.5958 | alternative |  0.6791 |  0.0833 | 0.0489 | -0.0056 |  0.1852 |   1.7022 |
+| zcta_state_official | logit_gradient |  0.5958 | primary_phi0.625 |  0.4857 | -0.1100 | 0.0668 | -0.2407 |  0.0233 |  -1.6478 |
+| zcta_state_official | logit_gradient |  0.5958 | primary_phi0.8 |  0.5732 | -0.0226 | 0.0672 | -0.1513 |  0.1107 |  -0.3363 |
+| zcta_state_official | logit_gradient |  0.5958 | primary_phi1.2 |  0.7096 |  0.1138 | 0.0685 | -0.0179 |  0.2504 |   1.6628 |
+| zcta_state_official | logit_gradient |  0.5958 | primary_phi1.65 |  0.8060 |  0.2102 | 0.0699 |  0.0745 |  0.3509 |   3.0055 |
+| zcta_state_official | fe_slope | -0.3719 | primary | -0.4157 | -0.0438 | 0.0323 | -0.1073 |  0.0218 |  -1.3533 |
+| zcta_state_official | fe_slope | -0.3719 | alternative | -0.4167 | -0.0448 | 0.0220 | -0.0897 | -0.0040 |  -2.0392 |
+| zcta_state_official | fe_slope | -0.3719 | primary_phi0.625 | -0.3168 |  0.0551 | 0.0323 | -0.0112 |  0.1211 |   1.7082 |
+| zcta_state_official | fe_slope | -0.3719 | primary_phi0.8 | -0.3694 |  0.0025 | 0.0322 | -0.0622 |  0.0673 |   0.0772 |
+| zcta_state_official | fe_slope | -0.3719 | primary_phi1.2 | -0.4519 | -0.0800 | 0.0325 | -0.1433 | -0.0147 |  -2.4590 |
+| zcta_state_official | fe_slope | -0.3719 | primary_phi1.65 | -0.5102 | -0.1382 | 0.0330 | -0.2022 | -0.0732 |  -4.1950 |
+| zcta_state_official | topline |  0.4985 | primary |  0.5034 |  0.0049 | 0.0049 | -0.0049 |  0.0143 |   0.9873 |
+| zcta_state_official | topline |  0.4985 | alternative |  0.4564 | -0.0422 | 0.0030 | -0.0482 | -0.0360 | -14.1716 |
+| zcta_state_official | topline |  0.4985 | primary_phi0.625 |  0.5039 |  0.0054 | 0.0049 | -0.0045 |  0.0148 |   1.0879 |
+| zcta_state_official | topline |  0.4985 | primary_phi0.8 |  0.5037 |  0.0051 | 0.0049 | -0.0048 |  0.0146 |   1.0344 |
+| zcta_state_official | topline |  0.4985 | primary_phi1.2 |  0.5033 |  0.0047 | 0.0050 | -0.0049 |  0.0142 |   0.9506 |
+| zcta_state_official | topline |  0.4985 | primary_phi1.65 |  0.5030 |  0.0044 | 0.0050 | -0.0052 |  0.0140 |   0.8920 |
+| zcta_national | gradient |  0.2232 | primary |  0.2385 |  0.0153 | 0.0151 | -0.0131 |  0.0444 |   1.0089 |
+| zcta_national | gradient |  0.2232 | alternative |  0.2266 |  0.0034 | 0.0105 | -0.0164 |  0.0244 |   0.3254 |
+| zcta_national | gradient |  0.2232 | primary_phi0.625 |  0.1944 | -0.0287 | 0.0152 | -0.0580 |  0.0012 |  -1.8866 |
+| zcta_national | gradient |  0.2232 | primary_phi0.8 |  0.2180 | -0.0052 | 0.0151 | -0.0339 |  0.0242 |  -0.3427 |
+| zcta_national | gradient |  0.2232 | primary_phi1.2 |  0.2543 |  0.0311 | 0.0152 |  0.0020 |  0.0598 |   2.0519 |
+| zcta_national | gradient |  0.2232 | primary_phi1.65 |  0.2797 |  0.0565 | 0.0153 |  0.0263 |  0.0855 |   3.6870 |
+| zcta_national | logit_gradient |  0.9081 | primary |  0.9727 |  0.0645 | 0.0641 | -0.0568 |  0.1870 |   1.0064 |
+| zcta_national | logit_gradient |  0.9081 | alternative |  0.9347 |  0.0265 | 0.0446 | -0.0564 |  0.1156 |   0.5947 |
+| zcta_national | logit_gradient |  0.9081 | primary_phi0.625 |  0.7878 | -0.1203 | 0.0633 | -0.2429 |  0.0034 |  -1.9011 |
+| zcta_national | logit_gradient |  0.9081 | primary_phi0.8 |  0.8862 | -0.0219 | 0.0636 | -0.1438 |  0.1004 |  -0.3449 |
+| zcta_national | logit_gradient |  0.9081 | primary_phi1.2 |  1.0404 |  0.1323 | 0.0648 |  0.0065 |  0.2537 |   2.0405 |
+| zcta_national | logit_gradient |  0.9081 | primary_phi1.65 |  1.1500 |  0.2419 | 0.0664 |  0.1098 |  0.3669 |   3.6423 |
+| zcta_national | fe_slope | -0.4152 | primary | -0.4403 | -0.0251 | 0.0301 | -0.0827 |  0.0379 |  -0.8328 |
+| zcta_national | fe_slope | -0.4152 | alternative | -0.4471 | -0.0319 | 0.0209 | -0.0768 |  0.0082 |  -1.5241 |
+| zcta_national | fe_slope | -0.4152 | primary_phi0.625 | -0.3403 |  0.0749 | 0.0304 |  0.0149 |  0.1370 |   2.4621 |
+| zcta_national | fe_slope | -0.4152 | primary_phi0.8 | -0.3936 |  0.0217 | 0.0302 | -0.0365 |  0.0833 |   0.7167 |
+| zcta_national | fe_slope | -0.4152 | primary_phi1.2 | -0.4768 | -0.0616 | 0.0302 | -0.1187 |  0.0004 |  -2.0420 |
+| zcta_national | fe_slope | -0.4152 | primary_phi1.65 | -0.5356 | -0.1204 | 0.0304 | -0.1771 | -0.0571 |  -3.9595 |
+| zcta_national | topline |  0.5072 | primary |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9530 |
+| zcta_national | topline |  0.5072 | alternative |  0.4619 | -0.0453 | 0.0028 | -0.0506 | -0.0397 | -16.1706 |
+| zcta_national | topline |  0.5072 | primary_phi0.625 |  0.5117 |  0.0045 | 0.0046 | -0.0042 |  0.0132 |   0.9621 |
+| zcta_national | topline |  0.5072 | primary_phi0.8 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9572 |
+| zcta_national | topline |  0.5072 | primary_phi1.2 |  0.5116 |  0.0044 | 0.0046 | -0.0043 |  0.0132 |   0.9497 |
+| zcta_national | topline |  0.5072 | primary_phi1.65 |  0.5116 |  0.0044 | 0.0046 | -0.0044 |  0.0131 |   0.9445 |
+| county_national | gradient |  0.3113 | primary |  0.3115 |  0.0002 | 0.0133 | -0.0269 |  0.0263 |   0.0173 |
+| county_national | gradient |  0.3113 | alternative |  0.2885 | -0.0228 | 0.0100 | -0.0427 | -0.0033 |  -2.2759 |
+| county_national | gradient |  0.3113 | primary_phi0.625 |  0.2801 | -0.0312 | 0.0132 | -0.0583 | -0.0069 |  -2.3610 |
+| county_national | gradient |  0.3113 | primary_phi0.8 |  0.2970 | -0.0143 | 0.0132 | -0.0410 |  0.0101 |  -1.0838 |
+| county_national | gradient |  0.3113 | primary_phi1.2 |  0.3228 |  0.0114 | 0.0134 | -0.0155 |  0.0382 |   0.8539 |
+| county_national | gradient |  0.3113 | primary_phi1.65 |  0.3405 |  0.0292 | 0.0136 |  0.0020 |  0.0568 |   2.1407 |
+| county_national | logit_gradient |  1.2923 | primary |  1.2901 | -0.0021 | 0.0591 | -0.1231 |  0.1129 |  -0.0363 |
+| county_national | logit_gradient |  1.2923 | alternative |  1.1930 | -0.0993 | 0.0437 | -0.1866 | -0.0143 |  -2.2689 |
+| county_national | logit_gradient |  1.2923 | primary_phi0.625 |  1.1524 | -0.1399 | 0.0576 | -0.2582 | -0.0340 |  -2.4272 |
+| county_national | logit_gradient |  1.2923 | primary_phi0.8 |  1.2260 | -0.0663 | 0.0583 | -0.1835 |  0.0407 |  -1.1376 |
+| county_national | logit_gradient |  1.2923 | primary_phi1.2 |  1.3399 |  0.0476 | 0.0600 | -0.0736 |  0.1657 |   0.7939 |
+| county_national | logit_gradient |  1.2923 | primary_phi1.65 |  1.4195 |  0.1273 | 0.0618 |  0.0031 |  0.2495 |   2.0579 |
+| county_national | fe_slope | -0.8949 | primary | -0.8975 | -0.0026 | 0.0443 | -0.0861 |  0.0814 |  -0.0583 |
+| county_national | fe_slope | -0.8949 | alternative | -0.8941 |  0.0008 | 0.0295 | -0.0554 |  0.0581 |   0.0258 |
+| county_national | fe_slope | -0.8949 | primary_phi0.625 | -0.7882 |  0.1067 | 0.0437 |  0.0255 |  0.1951 |   2.4424 |
+| county_national | fe_slope | -0.8949 | primary_phi0.8 | -0.8467 |  0.0482 | 0.0439 | -0.0334 |  0.1331 |   1.0982 |
+| county_national | fe_slope | -0.8949 | primary_phi1.2 | -0.9367 | -0.0418 | 0.0448 | -0.1263 |  0.0429 |  -0.9335 |
+| county_national | fe_slope | -0.8949 | primary_phi1.65 | -0.9991 | -0.1042 | 0.0459 | -0.1901 | -0.0158 |  -2.2701 |
+| county_national | topline |  0.5072 | primary |  0.5120 |  0.0047 | 0.0047 | -0.0041 |  0.0137 |   1.0123 |
+| county_national | topline |  0.5072 | alternative |  0.4625 | -0.0447 | 0.0028 | -0.0501 | -0.0393 | -16.0336 |
+| county_national | topline |  0.5072 | primary_phi0.625 |  0.5120 |  0.0047 | 0.0047 | -0.0041 |  0.0137 |   1.0162 |
+| county_national | topline |  0.5072 | primary_phi0.8 |  0.5120 |  0.0047 | 0.0047 | -0.0041 |  0.0137 |   1.0142 |
+| county_national | topline |  0.5072 | primary_phi1.2 |  0.5120 |  0.0047 | 0.0047 | -0.0041 |  0.0137 |   1.0109 |
+| county_national | topline |  0.5072 | primary_phi1.65 |  0.5119 |  0.0047 | 0.0047 | -0.0041 |  0.0136 |   1.0086 |
+
+By group (zcta_state):
+
+| grouping | statistic | certified | weighting | ces | difference | se | lo | hi | z |
+|---|---|---|---|---|---|---|---|---|---|
+| zcta_state | group_1 | 0.5770 | primary | 0.5751 | -0.0019 | 0.0118 | -0.0244 |  0.0217 | -0.1625 |
+| zcta_state | group_1 | 0.5770 | alternative | 0.5334 | -0.0437 | 0.0082 | -0.0589 | -0.0275 | -5.3257 |
+| zcta_state | group_1 | 0.5770 | primary_phi0.625 | 0.5572 | -0.0198 | 0.0119 | -0.0427 |  0.0034 | -1.6647 |
+| zcta_state | group_1 | 0.5770 | primary_phi0.8 | 0.5670 | -0.0100 | 0.0118 | -0.0325 |  0.0135 | -0.8458 |
+| zcta_state | group_1 | 0.5770 | primary_phi1.2 | 0.5811 |  0.0041 | 0.0118 | -0.0185 |  0.0281 |  0.3474 |
+| zcta_state | group_1 | 0.5770 | primary_phi1.65 | 0.5903 |  0.0133 | 0.0118 | -0.0098 |  0.0379 |  1.1250 |
+| zcta_state | group_2 | 0.5687 | primary | 0.5670 | -0.0018 | 0.0103 | -0.0231 |  0.0180 | -0.1704 |
+| zcta_state | group_2 | 0.5687 | alternative | 0.5295 | -0.0392 | 0.0079 | -0.0541 | -0.0237 | -4.9722 |
+| zcta_state | group_2 | 0.5687 | primary_phi0.625 | 0.5565 | -0.0122 | 0.0103 | -0.0338 |  0.0076 | -1.1787 |
+| zcta_state | group_2 | 0.5687 | primary_phi0.8 | 0.5622 | -0.0065 | 0.0103 | -0.0282 |  0.0129 | -0.6337 |
+| zcta_state | group_2 | 0.5687 | primary_phi1.2 | 0.5706 |  0.0018 | 0.0103 | -0.0193 |  0.0219 |  0.1787 |
+| zcta_state | group_2 | 0.5687 | primary_phi1.65 | 0.5761 |  0.0074 | 0.0104 | -0.0138 |  0.0272 |  0.7139 |
+| zcta_state | group_3 | 0.5254 | primary | 0.5344 |  0.0090 | 0.0106 | -0.0118 |  0.0296 |  0.8494 |
+| zcta_state | group_3 | 0.5254 | alternative | 0.4715 | -0.0539 | 0.0075 | -0.0681 | -0.0396 | -7.2214 |
+| zcta_state | group_3 | 0.5254 | primary_phi0.625 | 0.5320 |  0.0065 | 0.0106 | -0.0137 |  0.0272 |  0.6172 |
+| zcta_state | group_3 | 0.5254 | primary_phi0.8 | 0.5333 |  0.0078 | 0.0106 | -0.0126 |  0.0284 |  0.7432 |
+| zcta_state | group_3 | 0.5254 | primary_phi1.2 | 0.5352 |  0.0098 | 0.0106 | -0.0108 |  0.0307 |  0.9287 |
+| zcta_state | group_3 | 0.5254 | primary_phi1.65 | 0.5366 |  0.0112 | 0.0106 | -0.0094 |  0.0323 |  1.0490 |
+| zcta_state | group_4 | 0.4900 | primary | 0.4775 | -0.0125 | 0.0097 | -0.0327 |  0.0064 | -1.2896 |
+| zcta_state | group_4 | 0.4900 | alternative | 0.4390 | -0.0510 | 0.0069 | -0.0647 | -0.0390 | -7.4407 |
+| zcta_state | group_4 | 0.4900 | primary_phi0.625 | 0.4913 |  0.0013 | 0.0096 | -0.0188 |  0.0200 |  0.1360 |
+| zcta_state | group_4 | 0.4900 | primary_phi0.8 | 0.4840 | -0.0060 | 0.0096 | -0.0260 |  0.0129 | -0.6243 |
+| zcta_state | group_4 | 0.4900 | primary_phi1.2 | 0.4724 | -0.0176 | 0.0098 | -0.0379 |  0.0016 | -1.8007 |
+| zcta_state | group_4 | 0.4900 | primary_phi1.65 | 0.4642 | -0.0259 | 0.0100 | -0.0461 | -0.0070 | -2.5942 |
+| zcta_state | group_5 | 0.4085 | primary | 0.4045 | -0.0040 | 0.0097 | -0.0235 |  0.0139 | -0.4128 |
+| zcta_state | group_5 | 0.4085 | alternative | 0.3571 | -0.0514 | 0.0066 | -0.0639 | -0.0381 | -7.7617 |
+| zcta_state | group_5 | 0.4085 | primary_phi0.625 | 0.4279 |  0.0194 | 0.0097 | -0.0004 |  0.0374 |  1.9950 |
+| zcta_state | group_5 | 0.4085 | primary_phi0.8 | 0.4156 |  0.0071 | 0.0097 | -0.0123 |  0.0254 |  0.7322 |
+| zcta_state | group_5 | 0.4085 | primary_phi1.2 | 0.3957 | -0.0128 | 0.0097 | -0.0320 |  0.0048 | -1.3183 |
+| zcta_state | group_5 | 0.4085 | primary_phi1.65 | 0.3812 | -0.0273 | 0.0099 | -0.0473 | -0.0088 | -2.7660 |
+
+Allocation sensitivity of the certified values (dasymetric vs areal):
+
+| grouping | statistic | dasymetric | areal |
+|---|---|---|---|
+| zcta_state | gradient |  0.1685 |  0.1699 |
+| zcta_state | logit_gradient |  0.6808 |  0.6864 |
+| zcta_state | fe_slope | -0.4152 | -0.4167 |
+| zcta_state_votes | gradient |  0.1760 |  0.1772 |
+| zcta_state_votes | logit_gradient |  0.7120 |  0.7167 |
+| zcta_state_votes | fe_slope | -0.4152 | -0.4167 |
+| zcta_state_official | gradient |  0.1476 |  0.1489 |
+| zcta_state_official | logit_gradient |  0.5958 |  0.6011 |
+| zcta_state_official | fe_slope | -0.3719 | -0.3732 |
+| zcta_national | gradient |  0.2232 |  0.2239 |
+| zcta_national | logit_gradient |  0.9081 |  0.9113 |
+| zcta_national | fe_slope | -0.4152 | -0.4167 |
+| county_state | gradient |  0.2516 |  0.2516 |
+| county_state | logit_gradient |  1.0323 |  1.0323 |
+| county_state | fe_slope | -0.8949 | -0.8949 |
+| county_national | gradient |  0.3113 |  0.3113 |
+| county_national | logit_gradient |  1.2923 |  1.2923 |
+| county_national | fe_slope | -0.8949 | -0.8949 |
+
+Paired bootstrap differences between weightings:
+
+| grouping | statistic | first | second | difference | se | lo | hi |
+|---|---|---|---|---|---|---|---|
+| zcta_state | gradient | alternative | primary |  0.0056 | 0.0113 | -0.0156 |  0.0289 |
+| zcta_state | gradient | primary_phi0.8 | primary | -0.0192 | 0.0010 | -0.0210 | -0.0171 |
+| zcta_state | gradient | primary_phi1.65 | primary |  0.0385 | 0.0021 |  0.0344 |  0.0423 |
+| zcta_state | gradient | primary_phi0.625 | primary | -0.0413 | 0.0021 | -0.0452 | -0.0370 |
+| zcta_state | logit_gradient | alternative | primary |  0.0320 | 0.0467 | -0.0548 |  0.1299 |
+| zcta_state | logit_gradient | primary_phi0.8 | primary | -0.0789 | 0.0041 | -0.0863 | -0.0705 |
+| zcta_state | logit_gradient | primary_phi1.65 | primary |  0.1603 | 0.0089 |  0.1425 |  0.1764 |
+| zcta_state | logit_gradient | primary_phi0.625 | primary | -0.1692 | 0.0088 | -0.1850 | -0.1518 |
+| zcta_state | fe_slope | alternative | primary | -0.0068 | 0.0220 | -0.0517 |  0.0370 |
+| zcta_state | fe_slope | primary_phi0.8 | primary |  0.0468 | 0.0022 |  0.0420 |  0.0509 |
+| zcta_state | fe_slope | primary_phi1.65 | primary | -0.0953 | 0.0048 | -0.1040 | -0.0852 |
+| zcta_state | fe_slope | primary_phi0.625 | primary |  0.1000 | 0.0047 |  0.0899 |  0.1085 |
+
+phi values consistent with the certified value (CES within 1.96 se of it; phi searched in [0.5, 2]; open_below/above = range reaches the end of the search):
+
+| grouping | statistic | weight | certified | ces_phi1 | phi_match | phi_lo | phi_hi | range_open_below | range_open_above | allocation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| zcta_state | gradient | primary |  0.1685 |  0.1706 | 0.9772 | 0.6942 | 1.4208 | FALSE | FALSE | dasymetric |
+| zcta_state | gradient | primary |  0.1699 |  0.1706 | 0.9908 | 0.7038 | 1.4473 | FALSE | FALSE | areal |
+| zcta_state | gradient | alternative |  0.1685 |  0.1763 | 0.9117 | 0.7170 | 1.1755 | FALSE | FALSE | dasymetric |
+| zcta_state | logit_gradient | primary |  0.6808 |  0.6895 | 0.9772 | 0.6910 | 1.4208 | FALSE | FALSE | dasymetric |
+| zcta_state | logit_gradient | primary |  0.6864 |  0.6895 | 0.9908 | 0.7038 | 1.4406 | FALSE | FALSE | areal |
+| zcta_state | logit_gradient | alternative |  0.6808 |  0.7216 | 0.8909 | 0.7006 | 1.1434 | FALSE | FALSE | dasymetric |
+| zcta_state | fe_slope | primary | -0.4152 | -0.4403 | 0.8868 | 0.6752 | 1.1810 | FALSE | FALSE | dasymetric |
+| zcta_state | fe_slope | primary | -0.4167 | -0.4403 | 0.8909 | 0.6783 | 1.1920 | FALSE | FALSE | areal |
+| zcta_state | fe_slope | alternative | -0.4152 | -0.4471 | 0.8507 | 0.6942 | 1.0473 | FALSE | FALSE | dasymetric |
+| zcta_state_official | gradient | primary |  0.1476 |  0.1608 | 0.8546 | 0.5878 | 1.2775 | FALSE | FALSE | dasymetric |
+| zcta_state_official | gradient | primary |  0.1489 |  0.1608 | 0.8665 | 0.5987 | 1.2953 | FALSE | FALSE | areal |
+| zcta_state_official | gradient | alternative |  0.1476 |  0.1654 | 0.8085 | 0.6184 | 1.0668 | FALSE | FALSE | dasymetric |
+| zcta_state_official | logit_gradient | primary |  0.5958 |  0.6498 | 0.8546 | 0.5878 | 1.2716 | FALSE | FALSE | dasymetric |
+| zcta_state_official | logit_gradient | primary |  0.6011 |  0.6498 | 0.8665 | 0.5960 | 1.2953 | FALSE | FALSE | areal |
+| zcta_state_official | logit_gradient | alternative |  0.5958 |  0.6791 | 0.7864 | 0.6015 | 1.0377 | FALSE | FALSE | dasymetric |
+| zcta_state_official | fe_slope | primary | -0.3719 | -0.4157 | 0.8085 | 0.6015 | 1.1019 | FALSE | FALSE | dasymetric |
+| zcta_state_official | fe_slope | primary | -0.3732 | -0.4157 | 0.8160 | 0.6071 | 1.1070 | FALSE | FALSE | areal |
+| zcta_state_official | fe_slope | alternative | -0.3719 | -0.4167 | 0.7937 | 0.6417 | 0.9908 | FALSE | FALSE | dasymetric |
+| zcta_national | gradient | primary |  0.2232 |  0.2385 | 0.8467 | 0.6213 | 1.1755 | FALSE | FALSE | dasymetric |
+| zcta_national | gradient | primary |  0.2239 |  0.2385 | 0.8546 | 0.6242 | 1.1865 | FALSE | FALSE | areal |
+| zcta_national | gradient | alternative |  0.2232 |  0.2266 | 0.9637 | 0.7649 | 1.2255 | FALSE | FALSE | dasymetric |
+| zcta_national | logit_gradient | primary |  0.9081 |  0.9727 | 0.8467 | 0.6184 | 1.1755 | FALSE | FALSE | dasymetric |
+| zcta_national | logit_gradient | primary |  0.9113 |  0.9727 | 0.8546 | 0.6242 | 1.1865 | FALSE | FALSE | areal |
+| zcta_national | logit_gradient | alternative |  0.9081 |  0.9347 | 0.9330 | 0.7440 | 1.1755 | FALSE | FALSE | dasymetric |
+| zcta_national | fe_slope | primary | -0.4152 | -0.4403 | 0.8868 | 0.6752 | 1.1810 | FALSE | FALSE | dasymetric |
+| zcta_national | fe_slope | primary | -0.4167 | -0.4403 | 0.8909 | 0.6783 | 1.1920 | FALSE | FALSE | areal |
+| zcta_national | fe_slope | alternative | -0.4152 | -0.4471 | 0.8507 | 0.6942 | 1.0473 | FALSE | FALSE | dasymetric |
+| county_national | gradient | primary |  0.3113 |  0.3115 | 0.9954 | 0.6752 | 1.5511 | FALSE | FALSE | dasymetric |
+| county_national | gradient | primary |  0.3113 |  0.3115 | 0.9954 | 0.6752 | 1.5511 | FALSE | FALSE | areal |
+| county_national | gradient | alternative |  0.3113 |  0.2885 | 1.5157 | 1.0570 | 2.0000 | FALSE | TRUE | dasymetric |
+| county_national | logit_gradient | primary |  1.2923 |  1.2901 | 1.0093 | 0.6783 | 1.5728 | FALSE | FALSE | dasymetric |
+| county_national | logit_gradient | primary |  1.2923 |  1.2901 | 1.0093 | 0.6783 | 1.5728 | FALSE | FALSE | areal |
+| county_national | logit_gradient | alternative |  1.2923 |  1.1930 | 1.5018 | 1.0570 | 2.0000 | FALSE | TRUE | dasymetric |
+| county_national | fe_slope | primary | -0.8949 | -0.8975 | 0.9908 | 0.6814 | 1.5018 | FALSE | FALSE | dasymetric |
+| county_national | fe_slope | primary | -0.8949 | -0.8975 | 0.9908 | 0.6814 | 1.5018 | FALSE | FALSE | areal |
+| county_national | fe_slope | alternative | -0.8949 | -0.8941 | 1.0046 | 0.7614 | 1.3503 | FALSE | FALSE | dasymetric |
+
+## B3: ecological (Goodman) estimates of Trump's two-party share by education
+
+Units:
+
+| level | units | two_party_votes | share_of_certified | share_votes_over_cvap | counties |
+|---|---|---|---|---|---|
+| precinct | 158,890 | 150,628,930 | 0.9889 | 0.1429 | 3,097 |
+| block_group | 230,767 | 148,425,228 | 0.9744 | 0.0403 | 3,095 |
+| tract |  79,021 | 144,115,765 | 0.9461 | 0.0157 | 3,089 |
+
+Estimates (gap interval: county bootstrap within states; strata_negative = strata with a negative vote rate):
+
+| level | spec | trump_no_degree | trump_degree | gap | turnout_2p_no_degree | turnout_2p_degree | strata | strata_negative | strata_failed | gap_se | gap_lo | gap_hi |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| precinct | national | 0.6898 | 0.3274 | 0.3624 | 0.4717 | 0.9844 |   1 |  0 | 0 | 0.0234 | 0.3168 | 0.4077 |
+| precinct | state | 0.6607 | 0.3607 | 0.3000 | 0.4639 | 1.0004 |  50 |  3 | 0 | 0.0184 | 0.2516 | 0.3241 |
+| precinct | state_x_density | 0.6167 | 0.4074 | 0.2093 | 0.4527 | 1.0234 | 188 |  9 | 1 | 0.0153 | 0.1698 | 0.2315 |
+| precinct | state_x_race | 0.6924 | 0.3200 | 0.3724 | 0.4780 | 0.9715 | 188 | 21 | 0 | 0.0149 | 0.3328 | 0.3914 |
+| precinct | state_x_density_x_race | 0.6561 | 0.3626 | 0.2935 | 0.4681 | 0.9919 | 541 | 33 | 0 | 0.0131 | 0.2610 | 0.3121 |
+| precinct | state_contextual | 0.6655 | 0.3548 | 0.3107 | 0.4662 | 0.9957 |  50 |  1 | 0 | 0.0128 | 0.2803 | 0.3304 |
+| block_group | national | 0.6485 | 0.3488 | 0.2997 | 0.5053 | 0.9166 |   1 |  0 | 0 | 0.0206 | 0.2567 | 0.3414 |
+| block_group | state | 0.6251 | 0.3771 | 0.2479 | 0.5021 | 0.9231 |  50 |  0 | 0 | 0.0162 | 0.2078 | 0.2672 |
+| block_group | state_x_density | 0.6017 | 0.4046 | 0.1970 | 0.4989 | 0.9296 | 199 |  2 | 0 | 0.0132 | 0.1667 | 0.2167 |
+| block_group | state_x_race | 0.6520 | 0.3364 | 0.3155 | 0.5173 | 0.8920 | 198 |  4 | 0 | 0.0129 | 0.2801 | 0.3313 |
+| block_group | state_x_density_x_race | 0.6270 | 0.3689 | 0.2581 | 0.5127 | 0.9014 | 672 | 12 | 0 | 0.0108 | 0.2280 | 0.2712 |
+| block_group | state_contextual | 0.6308 | 0.3674 | 0.2634 | 0.5078 | 0.9115 |  50 |  0 | 0 | 0.0113 | 0.2382 | 0.2828 |
+| tract | national | 0.6853 | 0.3244 | 0.3609 | 0.4870 | 0.9532 |   1 |  0 | 0 | 0.0232 | 0.3167 | 0.4065 |
+| tract | state | 0.6575 | 0.3571 | 0.3004 | 0.4818 | 0.9640 |  50 |  1 | 0 | 0.0189 | 0.2499 | 0.3254 |
+| tract | state_x_density | 0.6216 | 0.4007 | 0.2210 | 0.4679 | 0.9926 | 193 |  4 | 0 | 0.0158 | 0.1853 | 0.2477 |
+| tract | state_x_race | 0.6895 | 0.3115 | 0.3779 | 0.4974 | 0.9318 | 191 | 14 | 0 | 0.0141 | 0.3386 | 0.3911 |
+| tract | state_x_density_x_race | 0.6587 | 0.3554 | 0.3034 | 0.4825 | 0.9625 | 482 | 14 | 0 | 0.0132 | 0.2719 | 0.3248 |
+| tract | state_contextual | 0.6664 | 0.3516 | 0.3147 | 0.4764 | 0.9752 |  50 |  0 | 0 | 0.0127 | 0.2866 | 0.3362 |
+
+Duncan-Davis bounds on the national gap:
+
+| level | gap_lower | gap_upper | units_rescaled |
+|---|---|---|---|
+| precinct | -0.6392 | 0.8173 | 0.1429 |
+| block_group | -0.6190 | 0.7970 | 0.0403 |
+| tract | -0.6484 | 0.8365 | 0.0157 |
+
+Synthetic check on the real block groups (expected counts; true_gap planted; columns = Goodman estimate by stratification):
+
+| kappa_x | kappa_w | b_nd | true_gap | state | state_x_race | state_contextual |
+|---|---|---|---|---|---|---|
+| 0.0 | 0 | 0.45 | 0.1106 |  0.1106 | 0.1106 | 0.1106 |
+| 0.0 | 0 | 0.90 | 0.2109 |  0.2109 | 0.2109 | 0.2109 |
+| 1.5 | 0 | 0.45 | 0.1766 |  0.4515 | 0.4514 | 0.4497 |
+| 3.0 | 0 | 0.45 | 0.2317 |  0.7518 | 0.7518 | 0.7501 |
+| 0.0 | 2 | 0.45 | 0.0765 | -0.0460 | 0.0421 | 0.0758 |
+| 1.5 | 2 | 0.45 | 0.1412 |  0.2822 | 0.3678 | 0.3986 |
+| 3.0 | 2 | 0.45 | 0.1988 |  0.5884 | 0.6694 | 0.6965 |
+
+Survey raw gaps for comparison:
+
+| source | gap_raw |
+|---|---|
+| CES_vvweight_post | 0.1094 |
+| Catalist | 0.1100 |
+| Pew_validated | 0.1531 |
+| ANES_raked | 0.2303 |
+

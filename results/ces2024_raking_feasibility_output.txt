@@ -1,0 +1,91 @@
+## ACS 2023 CVAP margins vs unweighted CES post-wave citizens
+
+- Raking sample: post-wave respondents (tookpost == 2) who are citizens (cit1 == 1), answered Man/Woman and presvote20post: n = 48,578
+
+| margin | level | acs_cvap | ces_unweighted |
+|---|---|---|---|
+| age4 | 18-29 | 0.2004 | 0.0831 |
+| age4 | 30-44 | 0.2492 | 0.1816 |
+| age4 | 45-64 | 0.3129 | 0.4013 |
+| age4 | 65+ | 0.2374 | 0.3341 |
+| sex | Female | 0.5124 | 0.5312 |
+| sex | Male | 0.4876 | 0.4688 |
+| educ6 | 2-year | 0.0884 | 0.1182 |
+| educ6 | 4-year | 0.2119 | 0.2349 |
+| educ6 | HS | 0.2739 | 0.2464 |
+| educ6 | No HS | 0.0846 | 0.0224 |
+| educ6 | Post-grad | 0.1282 | 0.1456 |
+| educ6 | Some college | 0.2130 | 0.2324 |
+| race5 | Asian | 0.0494 | 0.0269 |
+| race5 | Black | 0.1227 | 0.0957 |
+| race5 | Hispanic | 0.1408 | 0.0898 |
+| race5 | Other | 0.0457 | 0.0449 |
+| race5 | White | 0.6414 | 0.7427 |
+
+Recalled 2020 presidential vote (target = MEDSL 2020 votes / ACS 2023 CVAP):
+
+| vote20 | target | ces_unweighted |
+|---|---|---|
+| Biden | 0.3364 | 0.4655 |
+| Trump | 0.3072 | 0.3598 |
+| Other | 0.0126 | 0.0280 |
+| Did not vote | 0.3438 | 0.1467 |
+
+## Raked weights (scaled to mean 1, untrimmed)
+
+| weights | min | median | max | kish_deff |
+|---|---|---|---|---|
+| demo | 0.480 | 0.741 | 14.622 | 1.536 |
+| demo + state | 0.361 | 0.766 | 14.517 | 1.557 |
+| demo + state + vote2020 | 0.167 | 0.724 | 17.457 | 1.777 |
+| demo + state + vote2020 (voters x0.95) | 0.163 | 0.694 | 17.771 | 1.878 |
+| demo + state x vote2020 | 0.104 | 0.727 | 16.869 | 1.795 |
+
+## National: Harris two-party share among validated voters (certified = 0.4925)
+
+| weights | n | estimate | se | error |
+|---|---|---|---|---|
+| unweighted | 31,646 | 0.5683 | 0.0028 |  0.0758 |
+| demo raking (age, sex, educ, race) | 31,646 | 0.5938 | 0.0031 |  0.1013 |
+| demo + state raking | 31,646 | 0.5941 | 0.0032 |  0.1016 |
+| demo + state + vote2020 | 31,646 | 0.5383 | 0.0028 |  0.0458 |
+| demo + state + vote2020 (voters x0.95) | 31,646 | 0.5388 | 0.0029 |  0.0463 |
+| demo + state x vote2020 | 31,646 | 0.5381 | 0.0028 |  0.0456 |
+| CES vvweight_post (uses 2020/2024 vote) | 31,646 | 0.4881 | 0.0046 | -0.0044 |
+
+## All 51 states (TS_state)
+
+| weights | states | mean_abs_error | mean_signed_error | covered_95 |
+|---|---|---|---|---|
+| unweighted | 51 | 0.0896 |  0.0894 | 10 |
+| demo raking (age, sex, educ, race) | 51 | 0.1119 |  0.1100 |  6 |
+| demo + state raking | 51 | 0.1110 |  0.1092 |  6 |
+| demo + state + vote2020 | 51 | 0.0610 |  0.0524 | 23 |
+| demo + state + vote2020 (voters x0.95) | 51 | 0.0615 |  0.0525 | 24 |
+| demo + state x vote2020 | 51 | 0.0528 |  0.0419 | 25 |
+| CES vvweight_post (uses 2020/2024 vote) | 51 | 0.0182 | -0.0001 | 51 |
+
+## Swing states: estimates by weighting variant
+
+| state | certified | unweighted | demo raking (age, sex, educ, race) | demo + state raking | demo + state + vote2020 | demo + state + vote2020 (voters x0.95) | demo + state x vote2020 | CES vvweight_post (uses 2020/2024 vote) |
+|---|---|---|---|---|---|---|---|---|
+| PA | 0.491 | 0.543 | 0.573 | 0.571 | 0.517 | 0.519 | 0.551 | 0.498 |
+| MI | 0.493 | 0.597 | 0.622 | 0.622 | 0.569 | 0.570 | 0.545 | 0.476 |
+| WI | 0.496 | 0.591 | 0.610 | 0.609 | 0.547 | 0.545 | 0.526 | 0.505 |
+| GA | 0.489 | 0.564 | 0.596 | 0.595 | 0.537 | 0.536 | 0.521 | 0.448 |
+| AZ | 0.472 | 0.489 | 0.479 | 0.478 | 0.423 | 0.426 | 0.463 | 0.458 |
+| NC | 0.484 | 0.545 | 0.580 | 0.579 | 0.527 | 0.529 | 0.518 | 0.476 |
+| NV | 0.484 | 0.603 | 0.624 | 0.623 | 0.567 | 0.567 | 0.552 | 0.518 |
+
+## Diagnostic: 2024 validated two-party voters by recalled 2020 vote (demo + state + vote2020 weights)
+
+| vote20 | harris_share | share_of_2024_voters |
+|---|---|---|
+| Biden | 0.978 | 0.444 |
+| Trump | 0.028 | 0.394 |
+| Other | 0.566 | 0.010 |
+| Did not vote | 0.577 | 0.152 |
+
+- Weighted share of adult citizens who are validated 2024 voters: 0.551
+- Actual 2024 presidential ballots / ACS 2023 CVAP: 155,410,204 / 241,601,029 = 0.643
+

@@ -1,0 +1,104 @@
+## Check 2: units
+- Columns: sex, yob, g2000, g2002, g2004, p2000, p2002, p2004, treatment, cluster, voted, hh_id, hh_size, numberofnames, p2004_mean, g2004_mean
+- Rows (registered voters): 344,084
+- Households (unique hh_id): 180,002
+- Randomization cells (unique cluster): 10,000
+- Share who voted in the 2004 general (g2004), expected 1 by the documented exclusion: 1.0000
+
+Households and individuals by arm:
+
+| arm | households | individuals |
+|---|---|---|
+| Control | 99,999 | 191,243 |
+| Hawthorne | 20,002 |  38,204 |
+| Civic Duty | 20,001 |  38,218 |
+| Neighbors | 20,000 |  38,201 |
+| Self | 20,000 |  38,218 |
+
+## Check 3: missingness (% of rows)
+
+| variable | pct_missing |
+|---|---|
+| voted | 0 |
+| treatment | 0 |
+| g2000 | 0 |
+| g2002 | 0 |
+| p2000 | 0 |
+| p2002 | 0 |
+| p2004 | 0 |
+| yob | 0 |
+| hh_size | 0 |
+| sex | 0 |
+| hh_id | 0 |
+| cluster | 0 |
+
+- Variables over 20% missing: none
+
+## Balance table: individual-level means by arm
+
+| covariate | Control | Hawthorne | Civic Duty | Neighbors | Self | joint p (cluster-robust Wald) |
+|---|---|---|---|---|---|---|
+| g2000 |  0.8434 |  0.8444 |  0.8417 |  0.8417 |  0.8404 | 0.5483 |
+| g2002 |  0.8109 |  0.8130 |  0.8111 |  0.8113 |  0.8115 | 0.9418 |
+| p2000 |  0.2519 |  0.2504 |  0.2536 |  0.2512 |  0.2511 | 0.9327 |
+| p2002 |  0.3894 |  0.3943 |  0.3888 |  0.3866 |  0.3919 | 0.3893 |
+| p2004 |  0.4003 |  0.4032 |  0.3994 |  0.4067 |  0.4025 | 0.3734 |
+| age | 49.8135 | 49.7048 | 49.6590 | 49.8529 | 49.7925 | 0.4239 |
+| hh_size |  2.1837 |  2.1801 |  2.1891 |  2.1878 |  2.1808 | 0.8593 |
+| sex |  0.4989 |  0.4990 |  0.5002 |  0.5001 |  0.4996 | 0.8743 |
+
+## Check 4: models (LPM, SEs clustered by hh_id, sandwich::vcovCL HC1)
+
+### Model 1: voted ~ arm
+
+```
+
+t test of coefficients:
+
+               Estimate Std. Error  t value  Pr(>|t|)    
+(Intercept)   0.2966383  0.0013096 226.5172 < 2.2e-16 ***
+armHawthorne  0.0257363  0.0032579   7.8997 2.804e-15 ***
+armCivic Duty 0.0178993  0.0032366   5.5302 3.200e-08 ***
+armNeighbors  0.0813099  0.0033696  24.1308 < 2.2e-16 ***
+armSelf       0.0485132  0.0033000  14.7009 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+```
+
+### Model 2: voted ~ arm + g2000 + g2002 + p2000 + p2002 + p2004 + age + hh_size
+
+```
+
+t test of coefficients:
+
+                 Estimate  Std. Error  t value  Pr(>|t|)    
+(Intercept)   -3.0813e-02  5.0191e-03  -6.1391 8.309e-10 ***
+armHawthorne   2.4943e-02  3.1261e-03   7.9791 1.479e-15 ***
+armCivic Duty  1.8236e-02  3.1112e-03   5.8614 4.593e-09 ***
+armNeighbors   8.0543e-02  3.2238e-03  24.9838 < 2.2e-16 ***
+armSelf        4.7874e-02  3.1678e-03  15.1127 < 2.2e-16 ***
+g2000         -2.6094e-02  2.5245e-03 -10.3364 < 2.2e-16 ***
+g2002          8.6060e-02  2.2350e-03  38.5058 < 2.2e-16 ***
+p2000          9.2858e-02  2.1547e-03  43.0952 < 2.2e-16 ***
+p2002          1.2963e-01  1.9099e-03  67.8740 < 2.2e-16 ***
+p2004          1.5433e-01  1.8669e-03  82.6636 < 2.2e-16 ***
+age            2.5420e-03  7.1523e-05  35.5408 < 2.2e-16 ***
+hh_size        7.9682e-03  1.2995e-03   6.1320 8.689e-10 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+```
+
+### Precision comparison (treatment coefficients)
+
+| term | est_m1 | se_m1 | est_m2 | se_m2 | se_ratio |
+|---|---|---|---|---|---|
+| armHawthorne | 0.02574 | 0.00326 | 0.02494 | 0.00313 | 0.95954 |
+| armCivic Duty | 0.01790 | 0.00324 | 0.01824 | 0.00311 | 0.96126 |
+| armNeighbors | 0.08131 | 0.00337 | 0.08054 | 0.00322 | 0.95674 |
+| armSelf | 0.04851 | 0.00330 | 0.04787 | 0.00317 | 0.95993 |
+
+- R^2: model 1 = 0.0034, model 2 = 0.0799
+- Control-group turnout: 0.2966
+

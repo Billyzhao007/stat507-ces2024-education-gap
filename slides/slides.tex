@@ -1,0 +1,213 @@
+% Build from the project root:
+%   Rscript R/export_slides_data.R && python3 slides/make_figures.py
+%   cd slides && latexmk -pdf slides.tex slides_light.tex
+% slides.tex is the dark deck; slides_light.tex sets \slidetheme to light and inputs this file.
+\documentclass[10pt,t,aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[nolinks]{qrcode}
+\usefonttheme{serif}
+\input{numbers.tex}
+
+% 3Blue1Brown (Manim) palettes, matching THEMES in make_figures.py
+\providecommand{\slidetheme}{dark}
+\graphicspath{{figures/\slidetheme/}}
+\def\lighttheme{light}
+\ifx\slidetheme\lighttheme
+  \definecolor{Bg}{HTML}{FFFFFF}
+  \definecolor{Bar}{HTML}{F0F0F0}
+  \definecolor{Fg}{HTML}{1C1C1C}
+  \definecolor{Muted}{HTML}{858585}
+  \definecolor{Rule}{HTML}{9A9A9A}
+  \definecolor{BlueC}{HTML}{1C758A}
+  \definecolor{GoldC}{HTML}{C7782A}
+  \definecolor{RedC}{HTML}{CF5044}
+  \definecolor{GreenC}{HTML}{4F8A3C}
+\else
+  \definecolor{Bg}{HTML}{1C1C1C}
+  \definecolor{Bar}{HTML}{262626}
+  \definecolor{Fg}{HTML}{ECECEC}
+  \definecolor{Muted}{HTML}{A0A0A0}
+  \definecolor{Rule}{HTML}{6E6E6E}
+  \definecolor{BlueC}{HTML}{58C4DD}
+  \definecolor{GoldC}{HTML}{F0AC5F}
+  \definecolor{RedC}{HTML}{FC6255}
+  \definecolor{GreenC}{HTML}{83C167}
+\fi
+
+\setbeamercolor{background canvas}{bg=Bg}
+\setbeamercolor{normal text}{fg=Fg,bg=Bg}
+\setbeamercolor{structure}{fg=BlueC}
+\setbeamercolor{frametitle}{fg=BlueC}
+\setbeamercolor{title}{fg=Fg}
+\setbeamercolor{subtitle}{fg=BlueC}
+\setbeamercolor{author}{fg=Fg}
+\setbeamercolor{date}{fg=Muted}
+\setbeamercolor{navbar}{bg=Bar,fg=Rule}
+\setbeamercolor{block body}{bg=Bar,fg=Fg}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamerfont{itemize/enumerate body}{size=\small}
+\setbeamertemplate{itemize item}{\textcolor{BlueC}{\raisebox{0.15ex}{\scriptsize$\bullet$}}}
+% Highlight = "look here": the What-if question above the titles of slides 6-8, the education terms on slide 5.
+\newcommand{\hlbox}[1]{{\setlength{\fboxsep}{1.5pt}\colorbox{Bar}{#1}}}
+% A frame subtitle, if given, is a highlighted question set above the title (slides 6-8 ask \whatif{...}).
+\newcommand{\whatif}[1]{\textbf{What if} #1}
+\makeatletter
+\setbeamertemplate{frametitle}{\vspace*{0.4ex}%
+  \ifx\insertframesubtitle\@empty\else{\small\hlbox{\textcolor{Fg}{\insertframesubtitle}}\par}\fi
+  {\large\insertframetitle}\par\vspace*{0.2ex}}
+\makeatother
+
+% Outline bar: every section of the deck, the current one in blue and underlined.
+\setbeamertemplate{section in head/foot}{\hfill\tikz[baseline=(s.base)]{%
+  \node[inner sep=0pt,text=BlueC] (s) {\insertsectionhead};
+  \draw[BlueC,line width=0.5pt] ([yshift=-2.2pt]s.south west) -- ([yshift=-2.2pt]s.south east);}\hfill}
+\setbeamertemplate{section in head/foot shaded}{\hfill\textcolor{Rule}{\insertsectionhead}\hfill}
+\setbeamertemplate{headline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.4ex,dp=1.6ex]{navbar}%
+    \scriptsize\insertsectionnavigationhorizontal{\paperwidth}{\hskip3mm}{\hskip3mm}%
+  \end{beamercolorbox}}
+% Footer: progress line across the page and the frame number.
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{\hfill\scriptsize\textcolor{Muted}{\insertframenumber\,/\,\inserttotalframenumber}\hspace*{4mm}}%
+  \vspace*{1.2mm}%
+  \tikz{\fill[Bar] (0,0) rectangle (\paperwidth,0.6mm);
+        \fill[BlueC] (0,0) rectangle ({\paperwidth*\insertframenumber/\inserttotalframenumber},0.6mm);}}
+
+% Emphasis: the frame title states the slide's takeaway; bold = the point of each line; grey = supporting detail.
+% Colours carry meaning: blue = supplied weight / our estimate, gold = alternative weight, red = problem, green = check passed.
+\newcommand{\supweight}[1]{\textcolor{BlueC}{#1}}
+\newcommand{\altweight}[1]{\textcolor{GoldC}{#1}}
+\newcommand{\loss}[1]{\textcolor{RedC}{#1}}
+\newcommand{\pass}[1]{\textcolor{GreenC}{#1}}
+\newcommand{\lead}[1]{\textbf{#1}}
+\newcommand{\detail}[1]{\textcolor{Muted}{#1}}
+
+\title{The Education Gap in the 2024 Trump Vote}
+\author{Group 16: Billy Zhao, Zhekai Liu, Ives Xue}
+\date{December 11, 2026}
+\newcommand{\repourl}{https://github.com/Billyzhao007/stat507-ces2024-education-gap}
+
+\begin{document}
+
+{\setbeamertemplate{headline}{}
+\begin{frame}[plain]
+  \vfill
+  \begin{minipage}[c]{0.72\textwidth}
+    {\LARGE\inserttitle\par}
+    \vspace{1.2ex}
+    {\color{BlueC}\rule{0.5\linewidth}{0.6pt}\par}
+    \vspace{1.2ex}
+    {\insertauthor\par}
+    \vspace{0.6ex}
+    {\small\textcolor{Muted}{\insertdate}\par}
+    \vspace{2.4ex}
+    {\scriptsize\textcolor{Muted}{Code, results and reproduction steps:}\par
+     \href{\repourl}{\texttt{github.com/Billyzhao007/stat507-ces2024-education-gap}}\par}
+  \end{minipage}\hfill
+  % Black modules on a white quiet zone so the code scans on the dark deck too.
+  \begin{minipage}[c]{0.24\textwidth}\raggedleft
+    {\setlength{\fboxsep}{1.6mm}\colorbox{white}{\color{black}\qrcode[height=2.5cm]{\repourl}}}
+  \end{minipage}
+  \vfill
+\end{frame}}
+
+\section{Question}
+\begin{frame}{How much more did voters without a degree choose Trump?}
+\lead{Question.} Among 2024 Harris and Trump voters \detail{of the same age, gender, race/ethnicity and area type}, how much more likely were those \lead{without a four-year degree} to vote for Trump?
+
+\medskip
+\lead{Population.} The \lead{\PopulationMillions{} million} people who voted for Harris or Trump.
+
+\medskip
+\lead{Estimand.} The average predictive comparison
+\[\Delta = \frac{1}{N}\sum_{i \in U}\Bigl[\underbrace{p(1, x_i)}_{\textcolor{Muted}{\text{no degree}}} - \underbrace{p(0, x_i)}_{\textcolor{Muted}{\text{degree}}}\Bigr],\]
+\detail{with $p(e, x)$ Trump's share among voters with education $e$ and covariates $x$:} a \lead{descriptive difference between groups} of voters, in percentage points.
+
+\medskip
+\lead{Data.} Cooperative Election Study 2024, an \lead{online opt-in panel} survey of \Respondents{} adults.
+\end{frame}
+
+\section{Sample}
+\begin{frame}{An opt-in sample with turnout validated against the voter file}
+\noindent\includegraphics[width=\textwidth]{flow.pdf}\par
+\begin{itemize}
+  \item \lead{Matched to a Census (ACS) target:} \detail{YouGov matched each ACS target case to the closest of 78,247 opt-in interviews; selection probabilities are unknown. No strata or clusters; RR3 0.339.}
+  \item \lead{Turnout is validated, not self-reported.} \detail{The \UnmatchedPct\% of post-wave respondents without a voter-file match are the largest filter.}
+  \item \lead{In course terms: a non-probability sample}, \detail{so conclusions rest on the assumption on the next slide.}
+\end{itemize}
+\end{frame}
+
+\section{Weights}
+\begin{frame}{The supplied weight matches the certified vote by design}
+\lead{\supweight{Supplied weight} \texttt{vvweight\_post}:} \detail{entropy balancing to registered adults in the ACS-based frame, then post-stratification on demographics, registration, 2020 vote,} \lead{2024 vote} \detail{and state.}
+
+\medskip
+Weighting can recover $\Delta$ \detail{(given coverage and a model that fits)} if inclusion factors as
+\[P(R = 1 \mid X, Y) = g(X)\,h(Y).\]
+\begin{itemize}
+  \item \detail{(A2) is the case $h \equiv 1$. The supplied weight allows $h$, because it uses the vote itself.}
+  \item It reproduces the national result \lead{by design}: Harris \lead{\HarrisPrimary\%} in our sample, \lead{\CertifiedHarris\%} certified.
+  \item \lead{So the education gap needs checks of its own} \detail{(slides 6--8).}
+  \item Our \lead{\altweight{alternative weight}} uses \lead{no 2024 vote} \detail{(details on slide 7).}
+\end{itemize}
+\end{frame}
+
+\section{Model}
+\begin{frame}{Without a degree, Trump's share is \AdjustedGap{} points higher}
+\detail{Survey-weighted logit: education (shaded), race/ethnicity, interaction, age, gender, area type.}
+\[\operatorname{logit} P(\text{Trump}_i) = \beta_0 + \hlbox{$\beta_1 e_i$} + \gamma_{r(i)} + \hlbox{$\delta_{r(i)} e_i$} + f(\text{age}_i) + \beta_2\,\text{woman}_i + \eta_{a(i)}\]
+\noindent\includegraphics[width=\textwidth]{by_race.pdf}\par
+\smallskip
+
+{\color{BlueC}\vrule width 1.2pt}\hspace{2mm}%
+\begin{minipage}[c]{0.95\textwidth}\itshape
+Comparing 2024 Harris-or-Trump voters without a four-year degree with those who have one, at the same age, gender, race/ethnicity and area type, we estimate that Trump's share is \textcolor{BlueC}{\textbf{\AdjustedGap{} points higher}} among those without a degree (95\% bootstrap interval: \AdjustedLo{} to \AdjustedHi).
+\end{minipage}
+
+\smallskip
+\detail{Without holding area type fixed: \WithoutArea{} points. Unadjusted: \RawGap{} points.}
+\end{frame}
+
+\section{Diagnostics}
+\begin{frame}{No clear misfit, and $\hat\Delta$ is stable across age terms}{\whatif{the model is wrong?}}
+\noindent\includegraphics[width=\textwidth]{residuals.pdf}\par
+\begin{itemize}
+  \item \lead{Functional form:} \pass{\lead{\FittedOutside\%}} of bins outside $\pm 2$ se against the fitted probability, \pass{\lead{\AgeOutside\%}} against age \detail{(bins of whole years; a linear age term would give \LinearOutside\%, which the spline corrects).}
+  \item \lead{Independence:} resampling whole states, the 95\% interval for $\hat\Delta$ is \lead{\StateLo{} to \StateHi} \detail{(an upper-end check, as no state was sampled).}
+\end{itemize}
+\vfill
+\noindent\includegraphics[width=\textwidth]{tracker_6.pdf}\par
+\end{frame}
+
+\section{Sensitivity}
+\begin{frame}{Changing the weight moves the vote level \HarrisShift{} points, $\hat\Delta$ only \AdjustedShift}{\whatif{the weight did not use the 2024 vote?}}
+\lead{\altweight{Alternative weight}:} \detail{rake adult citizens to ACS demographics, state and certified} \lead{2020} \detail{vote.}
+
+\smallskip
+\noindent\includegraphics[width=\textwidth]{sensitivity.pdf}\par
+\begin{itemize}
+  \item \lead{Known-answer check:} Harris \lead{\HarrisAlternative\%} vs.\ \lead{\CertifiedHarris\%} certified, so \loss{\lead{selection on the vote}} remains.
+  \item \lead{The education gap is robust to the choice of weight:} $\hat\Delta$ moves only \lead{\AdjustedShift{} points}, and its 95\% interval includes zero \detail{(raking redone in all \Replicates{} bootstrap replicates).}
+\end{itemize}
+\vfill
+\noindent\includegraphics[width=\textwidth]{tracker_7.pdf}\par
+\end{frame}
+
+\section{Robustness}
+\begin{frame}{In the worst case any check allows, $\hat\Delta$ is still \WorstDelta{} points}{\whatif{selection is as bad as any of five checks allows?}}
+\noindent\includegraphics[width=\textwidth]{phi_evidence.pdf}\par
+\begin{itemize}
+  \item \lead{Worst case:} \detail{the low end of the ZIP-area row,} \altweight{\lead{$\varphi = \WorstPhi$}}, gives $\hat\Delta = $ \lead{\WorstDelta} \detail{($\hat\Delta = 0$ needs $\varphi = \PhiTip$).}
+  \item \lead{Relaxing $\varphi$ and sampling together:} \detail{prior $\log\varphi \sim N(0, \PriorSD^2)$ (blue band) gives} $\Delta$ about \supweight{\lead{\PriorLo{} to \PriorHi{} points}}. \detail{(Not covered: selection within areas unrelated to engagement.)}
+\end{itemize}
+\vfill
+\noindent\includegraphics[width=\textwidth]{tracker_8.pdf}\par
+\end{frame}
+
+\end{document}

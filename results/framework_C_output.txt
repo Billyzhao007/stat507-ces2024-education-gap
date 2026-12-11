@@ -1,0 +1,693 @@
+# Framework C: response timing and political engagement
+
+Bootstrap replicates B = 200 (C1 291 s, C2 2551 s on 4 cores); per-replicate seeds drawn once from set.seed(507).
+Certified Harris two-party share: 0.4925. Domain: 31646 validated two-party voters.
+
+## C1 Response-propensity gradient (primary weight vvweight_post fixed, respondents resampled)
+
+Pre-wave lateness = days from the first pre-wave interview (2024-10-01 19:59:59 UTC); post-wave lag = days from the first post-wave interview (2024-11-06 23:34:43 UTC). Spearman correlation between the two among domain voters: 0.167.
+
+### Estimates by quintile (95% percentile intervals)
+
+| timing | statistic | quintile | n | estimate | lo | hi |
+|---|---|---|---|---|---|---|
+| Pre-wave lateness | gap_raw | 1 | 6,330 |  0.1412 |  0.1041 |  0.1874 |
+| Pre-wave lateness | gap_raw | 2 | 6,329 |  0.1519 |  0.1185 |  0.1896 |
+| Pre-wave lateness | gap_raw | 3 | 6,329 |  0.1671 |  0.1298 |  0.2080 |
+| Pre-wave lateness | gap_raw | 4 | 6,329 | -0.0397 | -0.0801 | -0.0056 |
+| Pre-wave lateness | gap_raw | 5 | 6,329 |  0.1449 |  0.1092 |  0.1796 |
+| Pre-wave lateness | gap_white | 1 | 6,330 |  0.2200 |  0.1755 |  0.2591 |
+| Pre-wave lateness | gap_white | 2 | 6,329 |  0.2267 |  0.1941 |  0.2578 |
+| Pre-wave lateness | gap_white | 3 | 6,329 |  0.2334 |  0.1991 |  0.2762 |
+| Pre-wave lateness | gap_white | 4 | 6,329 |  0.0172 | -0.0140 |  0.0492 |
+| Pre-wave lateness | gap_white | 5 | 6,329 |  0.1280 |  0.0940 |  0.1630 |
+| Pre-wave lateness | apc | 1 | 6,330 |  0.1331 |  0.0921 |  0.1767 |
+| Pre-wave lateness | apc | 2 | 6,329 |  0.1306 |  0.0928 |  0.1574 |
+| Pre-wave lateness | apc | 3 | 6,329 |  0.1512 |  0.1113 |  0.1921 |
+| Pre-wave lateness | apc | 4 | 6,329 | -0.0214 | -0.0601 |  0.0177 |
+| Pre-wave lateness | apc | 5 | 6,329 |  0.0884 |  0.0330 |  0.1474 |
+| Pre-wave lateness | apc_std | 1 | 6,330 |  0.1386 |  0.0979 |  0.1786 |
+| Pre-wave lateness | apc_std | 2 | 6,329 |  0.1252 |  0.0819 |  0.1583 |
+| Pre-wave lateness | apc_std | 3 | 6,329 |  0.1569 |  0.1213 |  0.2016 |
+| Pre-wave lateness | apc_std | 4 | 6,329 | -0.0212 | -0.0621 |  0.0201 |
+| Pre-wave lateness | apc_std | 5 | 6,329 |  0.0918 |  0.0401 |  0.1470 |
+| Pre-wave lateness | log_odds_gap | 1 | 6,330 |  0.5687 |  0.4181 |  0.7597 |
+| Pre-wave lateness | log_odds_gap | 2 | 6,329 |  0.6125 |  0.4762 |  0.7677 |
+| Pre-wave lateness | log_odds_gap | 3 | 6,329 |  0.6791 |  0.5267 |  0.8480 |
+| Pre-wave lateness | log_odds_gap | 4 | 6,329 | -0.1632 | -0.3295 | -0.0230 |
+| Pre-wave lateness | log_odds_gap | 5 | 6,329 |  0.5883 |  0.4407 |  0.7347 |
+| Pre-wave lateness | trump | 1 | 6,330 |  0.5148 |  0.4949 |  0.5359 |
+| Pre-wave lateness | trump | 2 | 6,329 |  0.5055 |  0.4859 |  0.5227 |
+| Pre-wave lateness | trump | 3 | 6,329 |  0.4864 |  0.4668 |  0.5064 |
+| Pre-wave lateness | trump | 4 | 6,329 |  0.5787 |  0.5619 |  0.5977 |
+| Pre-wave lateness | trump | 5 | 6,329 |  0.4635 |  0.4481 |  0.4817 |
+| Post-wave response lag | gap_raw | 1 | 6,330 |  0.0981 |  0.0512 |  0.1424 |
+| Post-wave response lag | gap_raw | 2 | 6,329 |  0.1244 |  0.0894 |  0.1604 |
+| Post-wave response lag | gap_raw | 3 | 6,329 |  0.1425 |  0.1067 |  0.1768 |
+| Post-wave response lag | gap_raw | 4 | 6,329 |  0.0777 |  0.0430 |  0.1105 |
+| Post-wave response lag | gap_raw | 5 | 6,329 |  0.1300 |  0.0908 |  0.1707 |
+| Post-wave response lag | gap_white | 1 | 6,330 |  0.1650 |  0.1237 |  0.2091 |
+| Post-wave response lag | gap_white | 2 | 6,329 |  0.1566 |  0.1122 |  0.1906 |
+| Post-wave response lag | gap_white | 3 | 6,329 |  0.2064 |  0.1683 |  0.2407 |
+| Post-wave response lag | gap_white | 4 | 6,329 |  0.1213 |  0.0863 |  0.1583 |
+| Post-wave response lag | gap_white | 5 | 6,329 |  0.1716 |  0.1278 |  0.2059 |
+| Post-wave response lag | apc | 1 | 6,330 |  0.0763 |  0.0275 |  0.1225 |
+| Post-wave response lag | apc | 2 | 6,329 |  0.1186 |  0.0805 |  0.1486 |
+| Post-wave response lag | apc | 3 | 6,329 |  0.1361 |  0.0937 |  0.1749 |
+| Post-wave response lag | apc | 4 | 6,329 |  0.0924 |  0.0548 |  0.1311 |
+| Post-wave response lag | apc | 5 | 6,329 |  0.1258 |  0.0858 |  0.1656 |
+| Post-wave response lag | apc_std | 1 | 6,330 |  0.0881 |  0.0454 |  0.1326 |
+| Post-wave response lag | apc_std | 2 | 6,329 |  0.1179 |  0.0800 |  0.1477 |
+| Post-wave response lag | apc_std | 3 | 6,329 |  0.1278 |  0.0819 |  0.1667 |
+| Post-wave response lag | apc_std | 4 | 6,329 |  0.0902 |  0.0527 |  0.1269 |
+| Post-wave response lag | apc_std | 5 | 6,329 |  0.1276 |  0.0872 |  0.1676 |
+| Post-wave response lag | log_odds_gap | 1 | 6,330 |  0.3939 |  0.2051 |  0.5745 |
+| Post-wave response lag | log_odds_gap | 2 | 6,329 |  0.5004 |  0.3589 |  0.6471 |
+| Post-wave response lag | log_odds_gap | 3 | 6,329 |  0.5748 |  0.4291 |  0.7166 |
+| Post-wave response lag | log_odds_gap | 4 | 6,329 |  0.3162 |  0.1742 |  0.4516 |
+| Post-wave response lag | log_odds_gap | 5 | 6,329 |  0.5340 |  0.3717 |  0.7063 |
+| Post-wave response lag | trump | 1 | 6,330 |  0.5082 |  0.4865 |  0.5290 |
+| Post-wave response lag | trump | 2 | 6,329 |  0.5255 |  0.5029 |  0.5440 |
+| Post-wave response lag | trump | 3 | 6,329 |  0.5220 |  0.5032 |  0.5397 |
+| Post-wave response lag | trump | 4 | 6,329 |  0.5657 |  0.5517 |  0.5836 |
+| Post-wave response lag | trump | 5 | 6,329 |  0.4425 |  0.4222 |  0.4628 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | 1 | 6,301 |  0.1408 |  0.1036 |  0.1852 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | 2 | 6,315 |  0.1526 |  0.1192 |  0.1900 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | 3 | 6,303 |  0.1658 |  0.1284 |  0.2048 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | 4 | 6,120 | -0.0369 | -0.0782 | -0.0050 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | 5 | 6,129 |  0.1415 |  0.1060 |  0.1755 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | 1 | 6,301 |  0.2190 |  0.1762 |  0.2562 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | 2 | 6,315 |  0.2274 |  0.1949 |  0.2585 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | 3 | 6,303 |  0.2335 |  0.1994 |  0.2768 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | 4 | 6,120 |  0.0111 | -0.0201 |  0.0440 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | 5 | 6,129 |  0.1240 |  0.0918 |  0.1615 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | 1 | 6,301 |  0.5670 |  0.4158 |  0.7503 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | 2 | 6,315 |  0.6154 |  0.4795 |  0.7693 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | 3 | 6,303 |  0.6733 |  0.5216 |  0.8363 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | 4 | 6,120 | -0.1522 | -0.3244 | -0.0206 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | 5 | 6,129 |  0.5747 |  0.4301 |  0.7142 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | 1 | 6,301 |  0.5147 |  0.4956 |  0.5357 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | 2 | 6,315 |  0.5052 |  0.4858 |  0.5223 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | 3 | 6,303 |  0.4884 |  0.4689 |  0.5084 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | 4 | 6,120 |  0.5819 |  0.5633 |  0.6028 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | 5 | 6,129 |  0.4615 |  0.4457 |  0.4793 |
+
+### Linear trend across quintiles (OLS slope of the five quintile estimates; se, interval and p from the bootstrap; min_detectable_slope_80 = 2.8 se)
+
+| timing | statistic | slope_per_quintile | se | lo | hi | z | p_two_sided | q5_minus_q1 | min_detectable_slope_80 |
+|---|---|---|---|---|---|---|---|---|---|
+| Pre-wave lateness | gap_raw | -0.0184 | 0.0063 | -0.0294 | -0.0063 | -2.9026 | 0.0037 |  0.0037 | 0.0178 |
+| Pre-wave lateness | gap_white | -0.0393 | 0.0064 | -0.0532 | -0.0270 | -6.1946 | 0.0000 | -0.0920 | 0.0178 |
+| Pre-wave lateness | apc | -0.0241 | 0.0078 | -0.0376 | -0.0082 | -3.0850 | 0.0020 | -0.0447 | 0.0219 |
+| Pre-wave lateness | apc_std | -0.0240 | 0.0074 | -0.0373 | -0.0085 | -3.2278 | 0.0012 | -0.0468 | 0.0208 |
+| Pre-wave lateness | log_odds_gap | -0.0736 | 0.0260 | -0.1186 | -0.0246 | -2.8328 | 0.0046 |  0.0196 | 0.0728 |
+| Pre-wave lateness | trump | -0.0029 | 0.0031 | -0.0096 |  0.0034 | -0.9342 | 0.3502 | -0.0513 | 0.0088 |
+| Post-wave response lag | gap_raw |  0.0017 | 0.0066 | -0.0125 |  0.0164 |  0.2565 | 0.7975 |  0.0319 | 0.0185 |
+| Post-wave response lag | gap_white | -0.0022 | 0.0068 | -0.0153 |  0.0113 | -0.3247 | 0.7454 |  0.0065 | 0.0191 |
+| Post-wave response lag | apc |  0.0073 | 0.0067 | -0.0069 |  0.0217 |  1.0958 | 0.2732 |  0.0496 | 0.0186 |
+| Post-wave response lag | apc_std |  0.0051 | 0.0066 | -0.0083 |  0.0191 |  0.7814 | 0.4345 |  0.0395 | 0.0184 |
+| Post-wave response lag | log_odds_gap |  0.0096 | 0.0270 | -0.0484 |  0.0698 |  0.3552 | 0.7224 |  0.1401 | 0.0756 |
+| Post-wave response lag | trump | -0.0091 | 0.0034 | -0.0153 | -0.0027 | -2.6981 | 0.0070 | -0.0656 | 0.0094 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_raw | -0.0188 | 0.0063 | -0.0301 | -0.0072 | -2.9712 | 0.0030 |  0.0007 | 0.0177 |
+| Pre-wave lateness, YouGov-profile respondents only | gap_white | -0.0406 | 0.0063 | -0.0541 | -0.0288 | -6.4392 | 0.0000 | -0.0950 | 0.0177 |
+| Pre-wave lateness, YouGov-profile respondents only | log_odds_gap | -0.0752 | 0.0259 | -0.1216 | -0.0276 | -2.9027 | 0.0037 |  0.0077 | 0.0726 |
+| Pre-wave lateness, YouGov-profile respondents only | trump | -0.0030 | 0.0032 | -0.0095 |  0.0039 | -0.9372 | 0.3486 | -0.0533 | 0.0089 |
+
+### Who responds late (domain voters, unweighted means)
+
+Pre-wave lateness:
+
+| quintile | n | days_from | days_to | asked_2024 | no_degree | age | female | white | black | hispanic | rural | newsint_most | meet | active4 | trump_unweighted | mean_weight |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6,330 |  0.0000 | 10.8522 | 0.0046 | 0.6205 | 60.1134 | 0.5780 | 0.7333 | 0.0972 | 0.0866 | 0.2177 | 0.6114 | 0.0668 | 0.2310 | 0.4458 | 1.0670 |
+| 2 | 6,329 | 10.8530 | 14.1445 | 0.0022 | 0.4723 | 60.1155 | 0.5487 | 0.8159 | 0.0683 | 0.0615 | 0.2002 | 0.6919 | 0.0909 | 0.2651 | 0.4195 | 0.9331 |
+| 3 | 6,329 | 14.1448 | 19.0047 | 0.0041 | 0.5448 | 59.9596 | 0.4750 | 0.7404 | 0.1035 | 0.0950 | 0.2027 | 0.6522 | 0.0943 | 0.2525 | 0.4135 | 1.1716 |
+| 4 | 6,329 | 19.0056 | 23.7134 | 0.0330 | 0.5976 | 54.3694 | 0.4296 | 0.8139 | 0.0660 | 0.0653 | 0.1999 | 0.6218 | 0.0927 | 0.2523 | 0.5184 | 1.0663 |
+| 5 | 6,329 | 23.7137 | 33.2979 | 0.0316 | 0.5170 | 59.1828 | 0.5340 | 0.8330 | 0.0575 | 0.0506 | 0.2041 | 0.6534 | 0.1008 | 0.2714 | 0.3614 | 0.7944 |
+
+Post-wave lag:
+
+| quintile | n | days_from | days_to | asked_2024 | no_degree | age | female | white | black | hispanic | rural | newsint_most | meet | active4 | trump_unweighted | mean_weight |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 6,330 |  0.0000 |  4.8304 | 0.0125 | 0.6213 | 62.8964 | 0.5458 | 0.7400 | 0.0878 | 0.0850 | 0.2131 | 0.6332 | 0.0793 | 0.2330 | 0.4291 | 0.9817 |
+| 2 | 6,329 |  4.8308 |  8.8514 | 0.0171 | 0.6398 | 63.3049 | 0.5566 | 0.8106 | 0.0702 | 0.0597 | 0.2291 | 0.6515 | 0.0807 | 0.2501 | 0.4503 | 0.9064 |
+| 3 | 6,329 |  8.8566 | 12.8261 | 0.0063 | 0.5148 | 59.9491 | 0.5611 | 0.8175 | 0.0668 | 0.0596 | 0.2068 | 0.6707 | 0.0877 | 0.2556 | 0.4383 | 0.9284 |
+| 4 | 6,329 | 12.8262 | 17.6835 | 0.0149 | 0.4825 | 54.6895 | 0.5042 | 0.7865 | 0.0793 | 0.0736 | 0.1988 | 0.6254 | 0.0939 | 0.2533 | 0.5007 | 1.1021 |
+| 5 | 6,329 | 17.6835 | 32.8808 | 0.0248 | 0.4938 | 52.9003 | 0.3977 | 0.7820 | 0.0883 | 0.0809 | 0.1768 | 0.6500 | 0.1040 | 0.2803 | 0.3402 | 1.1139 |
+
+Pre-wave start day (domain voters; Trump shares and gap under the primary weight; other columns unweighted):
+
+| day | n | trump_no_degree | trump_degree | trump_all | no_degree | republican_id | asked_2024 | mean_weight | gap_raw |
+|---|---|---|---|---|---|---|---|---|---|
+| 2024-10-02 |   416 | 0.4702 | 0.4454 | 0.4627 | 0.6298 | 0.3984 | 0.0024 | 1.1765 |  0.0248 |
+| 2024-10-03 |   119 | 0.5377 | 0.2961 | 0.4541 | 0.5882 | 0.4245 | 0.0084 | 1.0979 |  0.2417 |
+| 2024-10-05 |   517 | 0.6482 | 0.4365 | 0.5892 | 0.7311 | 0.4758 | 0.0039 | 1.1289 |  0.2117 |
+| 2024-10-06 |   339 | 0.5539 | 0.4848 | 0.5363 | 0.7139 | 0.4696 | 0.0000 | 1.0821 |  0.0692 |
+| 2024-10-07 |   461 | 0.5834 | 0.4466 | 0.5536 | 0.7223 | 0.4656 | 0.0087 | 1.2259 |  0.1368 |
+| 2024-10-08 |   652 | 0.5514 | 0.3177 | 0.4992 | 0.6994 | 0.4250 | 0.0061 | 1.1212 |  0.2337 |
+| 2024-10-09 |   488 | 0.4345 | 0.4086 | 0.4266 | 0.6393 | 0.3770 | 0.0020 | 1.0503 |  0.0259 |
+| 2024-10-10 |   910 | 0.5420 | 0.4590 | 0.5099 | 0.6022 | 0.4419 | 0.0022 | 1.0862 |  0.0830 |
+| 2024-10-11 | 1,333 | 0.5727 | 0.4229 | 0.5070 | 0.5281 | 0.4308 | 0.0090 | 0.9785 |  0.1498 |
+| 2024-10-12 | 1,770 | 0.6161 | 0.4302 | 0.5392 | 0.5514 | 0.4522 | 0.0023 | 0.9931 |  0.1859 |
+| 2024-10-13 | 1,159 | 0.5592 | 0.5062 | 0.5359 | 0.5151 | 0.4602 | 0.0035 | 1.0352 |  0.0530 |
+| 2024-10-14 | 1,274 | 0.6269 | 0.4121 | 0.5312 | 0.4859 | 0.4242 | 0.0047 | 1.0015 |  0.2148 |
+| 2024-10-15 | 3,339 | 0.5537 | 0.3997 | 0.4711 | 0.4414 | 0.3862 | 0.0006 | 0.8478 |  0.1540 |
+| 2024-10-16 | 2,492 | 0.5110 | 0.3924 | 0.4602 | 0.4860 | 0.4009 | 0.0016 | 1.0041 |  0.1186 |
+| 2024-10-17 | 1,185 | 0.5080 | 0.3596 | 0.4629 | 0.5511 | 0.3730 | 0.0025 | 1.3571 |  0.1484 |
+| 2024-10-18 |   876 | 0.5209 | 0.3822 | 0.4700 | 0.5297 | 0.4229 | 0.0057 | 1.1844 |  0.1387 |
+| 2024-10-19 | 1,146 | 0.6106 | 0.3582 | 0.5479 | 0.6684 | 0.4412 | 0.0061 | 1.3206 |  0.2524 |
+| 2024-10-20 |   697 | 0.6084 | 0.4198 | 0.5397 | 0.5452 | 0.4992 | 0.0100 | 1.2160 |  0.1885 |
+| 2024-10-21 |   475 | 0.6261 | 0.4628 | 0.5567 | 0.5305 | 0.5252 | 0.0105 | 1.2585 |  0.1633 |
+| 2024-10-22 |   856 | 0.5510 | 0.4885 | 0.5248 | 0.5257 | 0.4936 | 0.0304 | 1.3134 |  0.0625 |
+| 2024-10-23 | 2,592 | 0.5532 | 0.6388 | 0.5787 | 0.7361 | 0.5150 | 0.0340 | 1.0103 | -0.0856 |
+| 2024-10-24 | 1,319 | 0.5909 | 0.7176 | 0.6516 | 0.5353 | 0.6054 | 0.0394 | 1.1108 | -0.1267 |
+| 2024-10-25 | 3,302 | 0.4945 | 0.4656 | 0.4791 | 0.4609 | 0.3783 | 0.0279 | 0.7420 |  0.0289 |
+| 2024-10-26 | 1,909 | 0.5485 | 0.4024 | 0.4860 | 0.5553 | 0.3701 | 0.0299 | 0.7663 |  0.1461 |
+| 2024-10-27 | 1,273 | 0.5645 | 0.3460 | 0.4669 | 0.5318 | 0.3733 | 0.0299 | 0.8030 |  0.2184 |
+| 2024-10-28 |   521 | 0.5305 | 0.3642 | 0.4536 | 0.4702 | 0.3868 | 0.0365 | 0.8855 |  0.1664 |
+| 2024-10-29 |   157 | 0.5613 | 0.1615 | 0.4527 | 0.6306 | 0.4110 | 0.1529 | 1.6610 |  0.3998 |
+
+### Lateness regressed on panel source and demographics (domain voters, OLS, days)
+
+| term | pre_lateness_days | se_pre | post_lag_days | se_post |
+|---|---|---|---|---|
+| (Intercept) | 17.7948 | 0.0851 | 14.6465 | 0.0871 |
+| asked2024TRUE |  5.3433 | 0.2930 |  1.4734 | 0.2999 |
+| no_degree | -0.1383 | 0.0741 | -0.9471 | 0.0758 |
+| race5Black | -1.0801 | 0.1363 |  0.1435 | 0.1395 |
+| race5Hispanic | -1.4413 | 0.1403 | -0.8769 | 0.1436 |
+| race5Asian | -1.2236 | 0.2554 | -1.5880 | 0.2615 |
+| race5Other | -1.2480 | 0.1788 | -2.1422 | 0.1830 |
+| age418-29 | -0.4125 | 0.1870 |  0.1982 | 0.1915 |
+| age430-44 |  0.4725 | 0.1069 |  1.2044 | 0.1094 |
+| age465+ | -1.2305 | 0.0799 | -3.8333 | 0.0817 |
+| female | -0.8641 | 0.0725 | -1.9288 | 0.0742 |
+| urbanCity | -0.0003 | 0.0932 |  0.0369 | 0.0954 |
+| urbanTown | -0.0995 | 0.1105 | -0.0018 | 0.1131 |
+| urbanRural | -0.1941 | 0.0973 | -0.2010 | 0.0996 |
+
+### Continuum-of-resistance extrapolation of the log-odds gap (illustration only)
+
+If non-respondents sat k quintile steps beyond the sample centre (quintile 3) on the same linear gradient, log phi = k x slope (positive slope: the gap is larger among late responders, so phi > 1). steps_to_tipping: k at which phi reaches 0.625 (only for a negative slope).
+
+| timing | slope_log_odds_gap | lo | hi | phi_k3 | phi_k3_lo | phi_k3_hi | phi_k5 | phi_k5_lo | phi_k5_hi | steps_to_tipping |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Pre-wave lateness | -0.0736 | -0.1186 | -0.0246 | 0.8018 | 0.7006 | 0.9287 | 0.6920 | 0.5526 | 0.8841 | 6.3821 |
+| Post-wave response lag |  0.0096 | -0.0484 |  0.0698 | 1.0292 | 0.8649 | 1.2331 | 1.0491 | 0.7852 | 1.4179 |     NA |
+| Pre-wave lateness, YouGov-profile respondents only | -0.0752 | -0.1216 | -0.0276 | 0.7980 | 0.6944 | 0.9205 | 0.6865 | 0.5445 | 0.8710 | 6.2487 |
+
+## C2 Item mapping
+
+| concept | ces | anes | cps | match |
+|---|---|---|---|---|
+| Local public meeting | CC24_430a_1: attend local political meetings (such as school board or city council), past year | V242034: attend a public meeting, such as a zoning or school board meeting, to discuss a local issue, past 12 months | PES12: same wording as ANES V242034 (Sept 2023, past 12 months) | good: same concept; CES 'political meetings' adds city council and is a check-all list |
+| Sign / sticker / button | CC24_430a_2: put up a political sign (such as a lawn sign or bumper sticker), past year | V242013: wear a campaign button, campaign sticker on car, or sign in window/front of house (this campaign) |  | good |
+| Work for campaign | CC24_430a_3: work for a candidate or campaign, past year | V242014: any (other) work for one of the parties or candidates (asked after the rally item) |  | fair: '(other)' in ANES follows the rally item |
+| Protest | CC24_430a_4: attend a political protest, march or demonstration, past year | V242029: joined a protest march, rally, or demonstration, past 12 months |  | good (ANES adds 'rally') |
+| Contact official | CC24_430a_5: contact a public official, past year | V242036: contacted a FEDERAL elected official or staff, past 12 months (narrower) | PES13: contact or visit a public official at any level of government | poor in ANES (federal only), good in CPS |
+| Donate | CC24_430a_6: donate money to a candidate, campaign, or political organization, past year | V242015 / V242020 / V242024: gave money to a candidate / party / other group (this election year) |  | fair: composite |
+| Donate blood | CC24_430a_7: donate blood, past year | none |  | no benchmark |
+| Political interest | newsint (pre): follow government and public affairs, 4 categories | V241004: pay attention to government and politics, 5 categories (not matched) | PES10 news frequency (not matched) | not matched |
+
+Format: the CES item is one check-all-that-apply list; the ANES and the CPS ask a separate yes/no question per activity. Check-all lists usually draw fewer endorsements than forced yes/no questions, so CES levels are biased down relative to the benchmarks; if that format effect is a common odds factor in both education groups, the education comparison (ratio of odds ratios) is unaffected. ANES fresh respondents were assigned to a web or a face-to-face arm (not randomized against the CES); the web arm is the closer mode match. The CPS refers to September 2022-September 2023, allows proxy answers (self-response variant shown) and had about 30% household and a further 30% person nonresponse.
+
+CPS September 2023 CEV: 42066 adult citizens with a supplement interview and a valid PES12 answer (32379 self-reports).
+ACS no-degree share of adult citizens 0.6600; under vvweight_post among matched respondents 0.6183.
+
+## Discriminating power of the checks (primary weight)
+
+tilt(phi): Trump voters' weights shift between education groups with the two-party split held fixed.
+
+| phi | topline_harris | gap_raw | apc | log_odds_gap | meet_degree | meet_no_degree | active4_degree | active4_no_degree |
+|---|---|---|---|---|---|---|---|---|
+| 0.625 | 0.4881 | -0.0076 | 0.0000 | -0.0305 | 0.1157 | 0.0539 | 0.2727 | 0.1967 |
+| 0.800 | 0.4881 |  0.0540 | 0.0550 |  0.2164 | 0.1161 | 0.0537 | 0.2751 | 0.1969 |
+| 1.000 | 0.4881 |  0.1094 | 0.1046 |  0.4395 | 0.1165 | 0.0536 | 0.2775 | 0.1970 |
+| 1.250 | 0.4881 |  0.1641 | 0.1538 |  0.6626 | 0.1169 | 0.0535 | 0.2800 | 0.1971 |
+| 1.600 | 0.4881 |  0.2231 | 0.2074 |  0.9095 | 0.1174 | 0.0533 | 0.2829 | 0.1972 |
+
+Common odds factor: every Trump voter's weight multiplied by the same factor.
+
+| trump_weight_factor | topline_harris | gap_raw | apc | log_odds_gap |
+|---|---|---|---|---|
+| 0.9 | 0.5144 | 0.1092 | 0.1049 | 0.4395 |
+| 1.0 | 0.4881 | 0.1094 | 0.1046 | 0.4395 |
+| 1.1 | 0.4643 | 0.1092 | 0.1039 | 0.4395 |
+
+## C2 Estimates under each weighting (bootstrap redoes all raking and draws benchmark targets; 95% percentile intervals)
+
+| weighting | statistic | estimate | se | lo | hi |
+|---|---|---|---|---|---|
+| Alternative (ACS demographics, state, certified 2020 vote) | topline_harris | 0.5383 | 0.0028 | 0.5333 | 0.5438 |
+| Alternative (ACS demographics, state, certified 2020 vote) | gap_raw | 0.1335 | 0.0065 | 0.1197 | 0.1444 |
+| Alternative (ACS demographics, state, certified 2020 vote) | gap_white | 0.1642 | 0.0070 | 0.1498 | 0.1769 |
+| Alternative (ACS demographics, state, certified 2020 vote) | apc | 0.1098 | 0.0068 | 0.0971 | 0.1221 |
+| Alternative (ACS demographics, state, certified 2020 vote) | apc_white | 0.1322 | 0.0073 | 0.1181 | 0.1445 |
+| Primary (vvweight_post, recalibrated in each replicate) | topline_harris | 0.4881 | 0.0011 | 0.4861 | 0.4901 |
+| Primary (vvweight_post, recalibrated in each replicate) | gap_raw | 0.1094 | 0.0090 | 0.0924 | 0.1278 |
+| Primary (vvweight_post, recalibrated in each replicate) | gap_white | 0.1595 | 0.0087 | 0.1432 | 0.1749 |
+| Primary (vvweight_post, recalibrated in each replicate) | apc | 0.1046 | 0.0094 | 0.0872 | 0.1226 |
+| Primary (vvweight_post, recalibrated in each replicate) | apc_white | 0.1318 | 0.0091 | 0.1143 | 0.1476 |
+| Alternative + Local meeting, ANES full sample | topline_harris | 0.5386 | 0.0028 | 0.5334 | 0.5439 |
+| Alternative + Local meeting, ANES full sample | gap_raw | 0.1328 | 0.0066 | 0.1193 | 0.1437 |
+| Alternative + Local meeting, ANES full sample | gap_white | 0.1635 | 0.0071 | 0.1492 | 0.1757 |
+| Alternative + Local meeting, ANES full sample | apc | 0.1095 | 0.0068 | 0.0970 | 0.1214 |
+| Alternative + Local meeting, ANES full sample | apc_white | 0.1319 | 0.0075 | 0.1178 | 0.1441 |
+| Alternative + Local meeting, ANES full sample | phi_w | 0.9974 | 0.0030 | 0.9912 | 1.0032 |
+| Primary + Local meeting, ANES full sample | topline_harris | 0.4883 | 0.0011 | 0.4862 | 0.4904 |
+| Primary + Local meeting, ANES full sample | gap_raw | 0.1091 | 0.0089 | 0.0927 | 0.1265 |
+| Primary + Local meeting, ANES full sample | gap_white | 0.1595 | 0.0087 | 0.1430 | 0.1743 |
+| Primary + Local meeting, ANES full sample | apc | 0.1043 | 0.0093 | 0.0885 | 0.1239 |
+| Primary + Local meeting, ANES full sample | apc_white | 0.1317 | 0.0091 | 0.1136 | 0.1485 |
+| Primary + Local meeting, ANES full sample | phi_w | 0.9988 | 0.0035 | 0.9931 | 1.0063 |
+| Alternative + Local meeting, ANES fresh web arm | topline_harris | 0.5386 | 0.0028 | 0.5333 | 0.5439 |
+| Alternative + Local meeting, ANES fresh web arm | gap_raw | 0.1329 | 0.0066 | 0.1191 | 0.1444 |
+| Alternative + Local meeting, ANES fresh web arm | gap_white | 0.1629 | 0.0072 | 0.1477 | 0.1761 |
+| Alternative + Local meeting, ANES fresh web arm | apc | 0.1089 | 0.0069 | 0.0962 | 0.1215 |
+| Alternative + Local meeting, ANES fresh web arm | apc_white | 0.1310 | 0.0075 | 0.1162 | 0.1440 |
+| Alternative + Local meeting, ANES fresh web arm | phi_w | 0.9976 | 0.0028 | 0.9919 | 1.0018 |
+| Primary + Local meeting, ANES fresh web arm | topline_harris | 0.4883 | 0.0011 | 0.4861 | 0.4904 |
+| Primary + Local meeting, ANES fresh web arm | gap_raw | 0.1089 | 0.0090 | 0.0919 | 0.1261 |
+| Primary + Local meeting, ANES fresh web arm | gap_white | 0.1586 | 0.0088 | 0.1415 | 0.1748 |
+| Primary + Local meeting, ANES fresh web arm | apc | 0.1035 | 0.0095 | 0.0874 | 0.1219 |
+| Primary + Local meeting, ANES fresh web arm | apc_white | 0.1306 | 0.0093 | 0.1127 | 0.1478 |
+| Primary + Local meeting, ANES fresh web arm | phi_w | 0.9977 | 0.0033 | 0.9901 | 1.0043 |
+| Alternative + Local meeting, CPS 2023 CEV | topline_harris | 0.5385 | 0.0028 | 0.5334 | 0.5440 |
+| Alternative + Local meeting, CPS 2023 CEV | gap_raw | 0.1331 | 0.0066 | 0.1200 | 0.1439 |
+| Alternative + Local meeting, CPS 2023 CEV | gap_white | 0.1646 | 0.0071 | 0.1502 | 0.1777 |
+| Alternative + Local meeting, CPS 2023 CEV | apc | 0.1105 | 0.0068 | 0.0980 | 0.1234 |
+| Alternative + Local meeting, CPS 2023 CEV | apc_white | 0.1331 | 0.0074 | 0.1191 | 0.1456 |
+| Alternative + Local meeting, CPS 2023 CEV | phi_w | 0.9985 | 0.0028 | 0.9930 | 1.0040 |
+| Primary + Local meeting, CPS 2023 CEV | topline_harris | 0.4882 | 0.0011 | 0.4861 | 0.4903 |
+| Primary + Local meeting, CPS 2023 CEV | gap_raw | 0.1097 | 0.0090 | 0.0930 | 0.1270 |
+| Primary + Local meeting, CPS 2023 CEV | gap_white | 0.1607 | 0.0087 | 0.1445 | 0.1760 |
+| Primary + Local meeting, CPS 2023 CEV | apc | 0.1056 | 0.0094 | 0.0893 | 0.1253 |
+| Primary + Local meeting, CPS 2023 CEV | apc_white | 0.1332 | 0.0091 | 0.1161 | 0.1497 |
+| Primary + Local meeting, CPS 2023 CEV | phi_w | 1.0010 | 0.0037 | 0.9945 | 1.0082 |
+| Alternative + Contact official, CPS 2023 CEV | topline_harris | 0.5357 | 0.0028 | 0.5305 | 0.5410 |
+| Alternative + Contact official, CPS 2023 CEV | gap_raw | 0.1330 | 0.0067 | 0.1187 | 0.1443 |
+| Alternative + Contact official, CPS 2023 CEV | gap_white | 0.1641 | 0.0073 | 0.1489 | 0.1776 |
+| Alternative + Contact official, CPS 2023 CEV | apc | 0.1090 | 0.0070 | 0.0949 | 0.1217 |
+| Alternative + Contact official, CPS 2023 CEV | apc_white | 0.1321 | 0.0076 | 0.1171 | 0.1447 |
+| Alternative + Contact official, CPS 2023 CEV | phi_w | 0.9977 | 0.0060 | 0.9847 | 1.0078 |
+| Primary + Contact official, CPS 2023 CEV | topline_harris | 0.4878 | 0.0011 | 0.4858 | 0.4899 |
+| Primary + Contact official, CPS 2023 CEV | gap_raw | 0.1052 | 0.0093 | 0.0863 | 0.1225 |
+| Primary + Contact official, CPS 2023 CEV | gap_white | 0.1574 | 0.0090 | 0.1398 | 0.1725 |
+| Primary + Contact official, CPS 2023 CEV | apc | 0.1022 | 0.0098 | 0.0834 | 0.1205 |
+| Primary + Contact official, CPS 2023 CEV | apc_white | 0.1298 | 0.0094 | 0.1107 | 0.1457 |
+| Primary + Contact official, CPS 2023 CEV | phi_w | 0.9831 | 0.0100 | 0.9647 | 0.9995 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | topline_harris | 0.5357 | 0.0028 | 0.5302 | 0.5411 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | gap_raw | 0.1320 | 0.0068 | 0.1189 | 0.1433 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | gap_white | 0.1638 | 0.0075 | 0.1498 | 0.1783 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | apc | 0.1095 | 0.0071 | 0.0963 | 0.1226 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | apc_white | 0.1330 | 0.0078 | 0.1179 | 0.1468 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | phi_w | 0.9935 | 0.0078 | 0.9781 | 1.0079 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | topline_harris | 0.4882 | 0.0011 | 0.4861 | 0.4904 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | gap_raw | 0.1034 | 0.0093 | 0.0854 | 0.1203 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | gap_white | 0.1574 | 0.0091 | 0.1404 | 0.1734 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | apc | 0.1019 | 0.0098 | 0.0836 | 0.1201 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | apc_white | 0.1299 | 0.0094 | 0.1124 | 0.1482 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | phi_w | 0.9760 | 0.0121 | 0.9524 | 0.9966 |
+| Alternative + Donate, ANES full sample | topline_harris | 0.5363 | 0.0029 | 0.5308 | 0.5422 |
+| Alternative + Donate, ANES full sample | gap_raw | 0.1289 | 0.0068 | 0.1140 | 0.1406 |
+| Alternative + Donate, ANES full sample | gap_white | 0.1593 | 0.0076 | 0.1426 | 0.1715 |
+| Alternative + Donate, ANES full sample | apc | 0.1045 | 0.0072 | 0.0898 | 0.1168 |
+| Alternative + Donate, ANES full sample | apc_white | 0.1267 | 0.0080 | 0.1104 | 0.1388 |
+| Alternative + Donate, ANES full sample | phi_w | 0.9812 | 0.0109 | 0.9588 | 1.0038 |
+| Primary + Donate, ANES full sample | topline_harris | 0.4878 | 0.0011 | 0.4858 | 0.4900 |
+| Primary + Donate, ANES full sample | gap_raw | 0.1030 | 0.0092 | 0.0858 | 0.1203 |
+| Primary + Donate, ANES full sample | gap_white | 0.1544 | 0.0091 | 0.1367 | 0.1709 |
+| Primary + Donate, ANES full sample | apc | 0.0996 | 0.0097 | 0.0791 | 0.1172 |
+| Primary + Donate, ANES full sample | apc_white | 0.1272 | 0.0095 | 0.1076 | 0.1446 |
+| Primary + Donate, ANES full sample | phi_w | 0.9742 | 0.0109 | 0.9523 | 0.9976 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | topline_harris | 0.5390 | 0.0028 | 0.5337 | 0.5442 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | gap_raw | 0.1351 | 0.0066 | 0.1216 | 0.1466 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | gap_white | 0.1643 | 0.0072 | 0.1498 | 0.1767 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | apc | 0.1100 | 0.0069 | 0.0971 | 0.1220 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | apc_white | 0.1320 | 0.0076 | 0.1176 | 0.1449 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | phi_w | 1.0070 | 0.0048 | 0.9986 | 1.0161 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | topline_harris | 0.4881 | 0.0011 | 0.4861 | 0.4901 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | gap_raw | 0.1107 | 0.0090 | 0.0938 | 0.1273 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | gap_white | 0.1598 | 0.0088 | 0.1434 | 0.1758 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | apc | 0.1047 | 0.0094 | 0.0877 | 0.1230 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | apc_white | 0.1316 | 0.0092 | 0.1137 | 0.1492 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | phi_w | 1.0052 | 0.0053 | 0.9965 | 1.0164 |
+
+### Paired differences against the base weighting
+
+| weighting | statistic | minus | difference | se | lo | hi |
+|---|---|---|---|---|---|---|
+| Alternative + Local meeting, ANES full sample | topline_harris | alternative |  0.0003 | 0.0003 | -0.0001 |  0.0010 |
+| Alternative + Local meeting, ANES full sample | gap_raw | alternative | -0.0007 | 0.0007 | -0.0022 |  0.0008 |
+| Alternative + Local meeting, ANES full sample | gap_white | alternative | -0.0008 | 0.0010 | -0.0027 |  0.0012 |
+| Alternative + Local meeting, ANES full sample | apc | alternative | -0.0003 | 0.0008 | -0.0017 |  0.0015 |
+| Alternative + Local meeting, ANES full sample | apc_white | alternative | -0.0003 | 0.0011 | -0.0021 |  0.0018 |
+| Alternative + Local meeting, ANES full sample | share of topline distance to certified closed | alternative | -0.0074 | 0.0064 | -0.0205 |  0.0029 |
+| Primary + Local meeting, ANES full sample | topline_harris | primary |  0.0002 | 0.0001 |  0.0000 |  0.0004 |
+| Primary + Local meeting, ANES full sample | gap_raw | primary | -0.0003 | 0.0009 | -0.0017 |  0.0016 |
+| Primary + Local meeting, ANES full sample | gap_white | primary |  0.0000 | 0.0011 | -0.0019 |  0.0023 |
+| Primary + Local meeting, ANES full sample | apc | primary | -0.0003 | 0.0010 | -0.0020 |  0.0020 |
+| Primary + Local meeting, ANES full sample | apc_white | primary | -0.0001 | 0.0012 | -0.0023 |  0.0025 |
+| Primary + Local meeting, ANES full sample | share of topline distance to certified closed | primary |  0.0425 | 0.0331 | -0.0037 |  0.1274 |
+| Alternative + Local meeting, ANES fresh web arm | topline_harris | alternative |  0.0003 | 0.0003 | -0.0001 |  0.0010 |
+| Alternative + Local meeting, ANES fresh web arm | gap_raw | alternative | -0.0006 | 0.0007 | -0.0020 |  0.0004 |
+| Alternative + Local meeting, ANES fresh web arm | gap_white | alternative | -0.0013 | 0.0012 | -0.0040 |  0.0006 |
+| Alternative + Local meeting, ANES fresh web arm | apc | alternative | -0.0009 | 0.0009 | -0.0030 |  0.0007 |
+| Alternative + Local meeting, ANES fresh web arm | apc_white | alternative | -0.0011 | 0.0012 | -0.0040 |  0.0009 |
+| Alternative + Local meeting, ANES fresh web arm | share of topline distance to certified closed | alternative | -0.0067 | 0.0064 | -0.0227 |  0.0012 |
+| Primary + Local meeting, ANES fresh web arm | topline_harris | primary |  0.0002 | 0.0002 |  0.0000 |  0.0005 |
+| Primary + Local meeting, ANES fresh web arm | gap_raw | primary | -0.0006 | 0.0008 | -0.0024 |  0.0011 |
+| Primary + Local meeting, ANES fresh web arm | gap_white | primary | -0.0009 | 0.0012 | -0.0032 |  0.0013 |
+| Primary + Local meeting, ANES fresh web arm | apc | primary | -0.0012 | 0.0012 | -0.0034 |  0.0012 |
+| Primary + Local meeting, ANES fresh web arm | apc_white | primary | -0.0012 | 0.0014 | -0.0039 |  0.0015 |
+| Primary + Local meeting, ANES fresh web arm | share of topline distance to certified closed | primary |  0.0364 | 0.0418 | -0.0084 |  0.1373 |
+| Alternative + Local meeting, CPS 2023 CEV | topline_harris | alternative |  0.0002 | 0.0002 | -0.0002 |  0.0007 |
+| Alternative + Local meeting, CPS 2023 CEV | gap_raw | alternative | -0.0004 | 0.0007 | -0.0017 |  0.0010 |
+| Alternative + Local meeting, CPS 2023 CEV | gap_white | alternative |  0.0004 | 0.0008 | -0.0013 |  0.0021 |
+| Alternative + Local meeting, CPS 2023 CEV | apc | alternative |  0.0007 | 0.0007 | -0.0005 |  0.0020 |
+| Alternative + Local meeting, CPS 2023 CEV | apc_white | alternative |  0.0009 | 0.0008 | -0.0005 |  0.0025 |
+| Alternative + Local meeting, CPS 2023 CEV | share of topline distance to certified closed | alternative | -0.0041 | 0.0051 | -0.0146 |  0.0049 |
+| Primary + Local meeting, CPS 2023 CEV | topline_harris | primary |  0.0001 | 0.0001 | -0.0001 |  0.0003 |
+| Primary + Local meeting, CPS 2023 CEV | gap_raw | primary |  0.0002 | 0.0009 | -0.0014 |  0.0020 |
+| Primary + Local meeting, CPS 2023 CEV | gap_white | primary |  0.0012 | 0.0010 | -0.0006 |  0.0031 |
+| Primary + Local meeting, CPS 2023 CEV | apc | primary |  0.0010 | 0.0009 | -0.0005 |  0.0029 |
+| Primary + Local meeting, CPS 2023 CEV | apc_white | primary |  0.0014 | 0.0010 | -0.0003 |  0.0034 |
+| Primary + Local meeting, CPS 2023 CEV | share of topline distance to certified closed | primary |  0.0269 | 0.0209 | -0.0107 |  0.0695 |
+| Alternative + Contact official, CPS 2023 CEV | topline_harris | alternative | -0.0026 | 0.0005 | -0.0036 | -0.0016 |
+| Alternative + Contact official, CPS 2023 CEV | gap_raw | alternative | -0.0004 | 0.0015 | -0.0036 |  0.0020 |
+| Alternative + Contact official, CPS 2023 CEV | gap_white | alternative | -0.0001 | 0.0019 | -0.0041 |  0.0027 |
+| Alternative + Contact official, CPS 2023 CEV | apc | alternative | -0.0007 | 0.0015 | -0.0034 |  0.0021 |
+| Alternative + Contact official, CPS 2023 CEV | apc_white | alternative | -0.0001 | 0.0019 | -0.0041 |  0.0033 |
+| Alternative + Contact official, CPS 2023 CEV | share of topline distance to certified closed | alternative |  0.0559 | 0.0121 |  0.0327 |  0.0801 |
+| Primary + Contact official, CPS 2023 CEV | topline_harris | primary | -0.0003 | 0.0003 | -0.0010 |  0.0003 |
+| Primary + Contact official, CPS 2023 CEV | gap_raw | primary | -0.0042 | 0.0025 | -0.0089 | -0.0001 |
+| Primary + Contact official, CPS 2023 CEV | gap_white | primary | -0.0021 | 0.0029 | -0.0075 |  0.0029 |
+| Primary + Contact official, CPS 2023 CEV | apc | primary | -0.0024 | 0.0027 | -0.0076 |  0.0021 |
+| Primary + Contact official, CPS 2023 CEV | apc_white | primary | -0.0020 | 0.0030 | -0.0077 |  0.0036 |
+| Primary + Contact official, CPS 2023 CEV | share of topline distance to certified closed | primary | -0.0574 | 0.0784 | -0.2505 |  0.0700 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | topline_harris | alternative | -0.0025 | 0.0007 | -0.0037 | -0.0012 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | gap_raw | alternative | -0.0015 | 0.0019 | -0.0053 |  0.0020 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | gap_white | alternative | -0.0004 | 0.0024 | -0.0049 |  0.0035 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | apc | alternative | -0.0003 | 0.0018 | -0.0039 |  0.0029 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | apc_white | alternative |  0.0008 | 0.0024 | -0.0038 |  0.0051 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | share of topline distance to certified closed | alternative |  0.0553 | 0.0148 |  0.0268 |  0.0825 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | topline_harris | primary |  0.0001 | 0.0004 | -0.0006 |  0.0008 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | gap_raw | primary | -0.0060 | 0.0031 | -0.0121 | -0.0009 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | gap_white | primary | -0.0021 | 0.0036 | -0.0097 |  0.0040 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | apc | primary | -0.0028 | 0.0032 | -0.0089 |  0.0032 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | apc_white | primary | -0.0020 | 0.0036 | -0.0092 |  0.0043 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | share of topline distance to certified closed | primary |  0.0223 | 0.0946 | -0.1676 |  0.1871 |
+| Alternative + Donate, ANES full sample | topline_harris | alternative | -0.0020 | 0.0005 | -0.0030 | -0.0009 |
+| Alternative + Donate, ANES full sample | gap_raw | alternative | -0.0045 | 0.0027 | -0.0101 |  0.0010 |
+| Alternative + Donate, ANES full sample | gap_white | alternative | -0.0050 | 0.0034 | -0.0118 |  0.0020 |
+| Alternative + Donate, ANES full sample | apc | alternative | -0.0053 | 0.0031 | -0.0117 |  0.0011 |
+| Alternative + Donate, ANES full sample | apc_white | alternative | -0.0055 | 0.0036 | -0.0127 |  0.0018 |
+| Alternative + Donate, ANES full sample | share of topline distance to certified closed | alternative |  0.0437 | 0.0120 |  0.0205 |  0.0664 |
+| Primary + Donate, ANES full sample | topline_harris | primary | -0.0003 | 0.0001 | -0.0005 |  0.0000 |
+| Primary + Donate, ANES full sample | gap_raw | primary | -0.0065 | 0.0028 | -0.0121 | -0.0006 |
+| Primary + Donate, ANES full sample | gap_white | primary | -0.0051 | 0.0031 | -0.0114 |  0.0006 |
+| Primary + Donate, ANES full sample | apc | primary | -0.0050 | 0.0031 | -0.0115 |  0.0008 |
+| Primary + Donate, ANES full sample | apc_white | primary | -0.0046 | 0.0033 | -0.0111 |  0.0011 |
+| Primary + Donate, ANES full sample | share of topline distance to certified closed | primary | -0.0577 | 0.0318 | -0.1275 | -0.0088 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | topline_harris | alternative |  0.0007 | 0.0004 |  0.0000 |  0.0015 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | gap_raw | alternative |  0.0017 | 0.0011 | -0.0004 |  0.0039 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | gap_white | alternative |  0.0001 | 0.0017 | -0.0027 |  0.0036 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | apc | alternative |  0.0003 | 0.0014 | -0.0021 |  0.0032 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | apc_white | alternative | -0.0002 | 0.0017 | -0.0032 |  0.0036 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | share of topline distance to certified closed | alternative | -0.0156 | 0.0082 | -0.0334 |  0.0003 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | topline_harris | primary |  0.0000 | 0.0001 | -0.0002 |  0.0002 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | gap_raw | primary |  0.0013 | 0.0013 | -0.0009 |  0.0040 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | gap_white | primary |  0.0003 | 0.0018 | -0.0028 |  0.0041 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | apc | primary |  0.0001 | 0.0016 | -0.0024 |  0.0034 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | apc_white | primary | -0.0002 | 0.0018 | -0.0034 |  0.0038 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | share of topline distance to certified closed | primary | -0.0001 | 0.0239 | -0.0456 |  0.0417 |
+
+### Topline against the certified result
+
+| weighting | topline_harris | certified | distance |
+|---|---|---|---|
+| Alternative (ACS demographics, state, certified 2020 vote) | 0.5383 | 0.4925 |  0.0458 |
+| Primary (vvweight_post, recalibrated in each replicate) | 0.4881 | 0.4925 | -0.0044 |
+| Alternative + Local meeting, ANES full sample | 0.5386 | 0.4925 |  0.0461 |
+| Primary + Local meeting, ANES full sample | 0.4883 | 0.4925 | -0.0042 |
+| Alternative + Local meeting, ANES fresh web arm | 0.5386 | 0.4925 |  0.0461 |
+| Primary + Local meeting, ANES fresh web arm | 0.4883 | 0.4925 | -0.0042 |
+| Alternative + Local meeting, CPS 2023 CEV | 0.5385 | 0.4925 |  0.0460 |
+| Primary + Local meeting, CPS 2023 CEV | 0.4882 | 0.4925 | -0.0043 |
+| Alternative + Contact official, CPS 2023 CEV | 0.5357 | 0.4925 |  0.0432 |
+| Primary + Contact official, CPS 2023 CEV | 0.4878 | 0.4925 | -0.0047 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | 0.5357 | 0.4925 |  0.0433 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | 0.4882 | 0.4925 | -0.0043 |
+| Alternative + Donate, ANES full sample | 0.5363 | 0.4925 |  0.0438 |
+| Primary + Donate, ANES full sample | 0.4878 | 0.4925 | -0.0047 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | 0.5390 | 0.4925 |  0.0465 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | 0.4881 | 0.4925 | -0.0044 |
+
+### On the phi scale
+
+phi_w: change in Trump's weighted odds among domain voters without a degree over the change among those with one (tilt(phi) has ratio phi). phi_same_apc_shift: the phi for which tilt() of the base weight moves apc as much as the engagement margin does.
+
+| weighting | phi_w | lo | hi | log_phi_w | phi_same_apc_shift |
+|---|---|---|---|---|---|
+| Alternative + Local meeting, ANES full sample | 0.9974 | 0.9912 | 1.0032 | -0.0026 | 0.9988 |
+| Primary + Local meeting, ANES full sample | 0.9988 | 0.9931 | 1.0063 | -0.0012 | 0.9985 |
+| Alternative + Local meeting, ANES fresh web arm | 0.9976 | 0.9919 | 1.0018 | -0.0024 | 0.9959 |
+| Primary + Local meeting, ANES fresh web arm | 0.9977 | 0.9901 | 1.0043 | -0.0023 | 0.9948 |
+| Alternative + Local meeting, CPS 2023 CEV | 0.9985 | 0.9930 | 1.0040 | -0.0015 | 1.0033 |
+| Primary + Local meeting, CPS 2023 CEV | 1.0010 | 0.9945 | 1.0082 |  0.0010 | 1.0043 |
+| Alternative + Contact official, CPS 2023 CEV | 0.9977 | 0.9847 | 1.0078 | -0.0023 | 0.9967 |
+| Primary + Contact official, CPS 2023 CEV | 0.9831 | 0.9647 | 0.9995 | -0.0170 | 0.9890 |
+| Alternative + Local meeting and contact official (two margins), CPS 2023 CEV | 0.9935 | 0.9781 | 1.0079 | -0.0066 | 0.9987 |
+| Primary + Local meeting and contact official (two margins), CPS 2023 CEV | 0.9760 | 0.9524 | 0.9966 | -0.0243 | 0.9876 |
+| Alternative + Donate, ANES full sample | 0.9812 | 0.9588 | 1.0038 | -0.0190 | 0.9761 |
+| Primary + Donate, ANES full sample | 0.9742 | 0.9523 | 0.9976 | -0.0262 | 0.9776 |
+| Alternative + Any of meeting, sign, campaign work, protest, ANES full sample | 1.0070 | 0.9986 | 1.0161 |  0.0070 | 1.0012 |
+| Primary + Any of meeting, sign, campaign work, protest, ANES full sample | 1.0052 | 0.9965 | 1.0164 |  0.0052 | 1.0004 |
+
+### Leverage of one engagement margin (alternative base, point estimates): CES rate odds scaled in one education group
+
+| item | odds_factor_no_degree | odds_factor_degree | target_degree | target_no_degree | topline_shift | gap_raw_shift | apc_shift | phi_w |
+|---|---|---|---|---|---|---|---|---|
+| meet | 0.5 | 1.0 | 0.1184 | 0.0272 | -0.0004 |  0.0008 |  0.0012 | 1.0033 |
+| meet | 2.0 | 1.0 | 0.1184 | 0.1006 |  0.0007 | -0.0014 | -0.0022 | 0.9942 |
+| meet | 1.0 | 0.5 | 0.0629 | 0.0529 |  0.0000 |  0.0000 | -0.0018 | 0.9998 |
+| meet | 1.0 | 2.0 | 0.2117 | 0.0529 |  0.0000 |  0.0000 |  0.0030 | 0.9999 |
+| contact | 0.5 | 1.0 | 0.2564 | 0.0654 | -0.0011 |  0.0038 |  0.0061 | 1.0153 |
+| contact | 2.0 | 1.0 | 0.2564 | 0.2186 |  0.0019 | -0.0058 | -0.0094 | 0.9768 |
+| contact | 1.0 | 0.5 | 0.1471 | 0.1227 | -0.0014 | -0.0047 | -0.0076 | 0.9807 |
+| contact | 1.0 | 2.0 | 0.4082 | 0.1227 |  0.0020 |  0.0061 |  0.0101 | 1.0257 |
+| donate | 0.5 | 1.0 | 0.2820 | 0.0669 | -0.0025 |  0.0111 |  0.0132 | 1.0463 |
+| donate | 2.0 | 1.0 | 0.2820 | 0.2228 |  0.0041 | -0.0169 | -0.0201 | 0.9341 |
+| donate | 1.0 | 0.5 | 0.1642 | 0.1253 | -0.0037 | -0.0188 | -0.0222 | 0.9253 |
+| donate | 1.0 | 2.0 | 0.4400 | 0.1253 |  0.0047 |  0.0231 |  0.0271 | 1.1009 |
+| active4 | 0.5 | 1.0 | 0.2668 | 0.0917 | -0.0008 | -0.0007 |  0.0019 | 0.9968 |
+| active4 | 2.0 | 1.0 | 0.2668 | 0.2878 |  0.0013 |  0.0014 | -0.0026 | 1.0059 |
+| active4 | 1.0 | 0.5 | 0.1539 | 0.1681 | -0.0011 | -0.0073 | -0.0093 | 0.9705 |
+| active4 | 1.0 | 2.0 | 0.4212 | 0.1681 |  0.0014 |  0.0094 |  0.0122 | 1.0396 |
+
+## C3 Engagement rates by education
+
+| source | population | item | education | rate | se |
+|---|---|---|---|---|---|
+| CES unweighted | adult citizens | meet | degree | 0.1245 |     NA |
+| CES unweighted | adult citizens | meet | no degree | 0.0558 |     NA |
+| CES alternative weight | adult citizens | meet | degree | 0.1184 | 0.0027 |
+| CES alternative weight | adult citizens | meet | no degree | 0.0529 | 0.0017 |
+| CES primary weight | adult citizens (matched) | meet | degree | 0.1158 | 0.0035 |
+| CES primary weight | adult citizens (matched) | meet | no degree | 0.0527 | 0.0029 |
+| CES primary weight | validated two-party voters | meet | degree | 0.1165 | 0.0036 |
+| CES primary weight | validated two-party voters | meet | no degree | 0.0536 | 0.0030 |
+| CES unweighted | adult citizens | sign | degree | 0.1847 |     NA |
+| CES unweighted | adult citizens | sign | no degree | 0.1410 |     NA |
+| CES alternative weight | adult citizens | sign | degree | 0.1621 | 0.0030 |
+| CES alternative weight | adult citizens | sign | no degree | 0.1145 | 0.0022 |
+| CES primary weight | adult citizens (matched) | sign | degree | 0.1778 | 0.0040 |
+| CES primary weight | adult citizens (matched) | sign | no degree | 0.1429 | 0.0042 |
+| CES primary weight | validated two-party voters | sign | degree | 0.1842 | 0.0042 |
+| CES primary weight | validated two-party voters | sign | no degree | 0.1535 | 0.0046 |
+| CES unweighted | adult citizens | work | degree | 0.0638 |     NA |
+| CES unweighted | adult citizens | work | no degree | 0.0249 |     NA |
+| CES alternative weight | adult citizens | work | degree | 0.0566 | 0.0019 |
+| CES alternative weight | adult citizens | work | no degree | 0.0243 | 0.0012 |
+| CES primary weight | adult citizens (matched) | work | degree | 0.0575 | 0.0024 |
+| CES primary weight | adult citizens (matched) | work | no degree | 0.0225 | 0.0019 |
+| CES primary weight | validated two-party voters | work | degree | 0.0583 | 0.0024 |
+| CES primary weight | validated two-party voters | work | no degree | 0.0243 | 0.0021 |
+| CES unweighted | adult citizens | protest | degree | 0.0630 |     NA |
+| CES unweighted | adult citizens | protest | no degree | 0.0299 |     NA |
+| CES alternative weight | adult citizens | protest | degree | 0.0675 | 0.0024 |
+| CES alternative weight | adult citizens | protest | no degree | 0.0365 | 0.0015 |
+| CES primary weight | adult citizens (matched) | protest | degree | 0.0560 | 0.0023 |
+| CES primary weight | adult citizens (matched) | protest | no degree | 0.0279 | 0.0025 |
+| CES primary weight | validated two-party voters | protest | degree | 0.0546 | 0.0023 |
+| CES primary weight | validated two-party voters | protest | no degree | 0.0286 | 0.0028 |
+| CES unweighted | adult citizens | contact | degree | 0.2859 |     NA |
+| CES unweighted | adult citizens | contact | no degree | 0.1589 |     NA |
+| CES alternative weight | adult citizens | contact | degree | 0.2564 | 0.0034 |
+| CES alternative weight | adult citizens | contact | no degree | 0.1227 | 0.0020 |
+| CES primary weight | adult citizens (matched) | contact | degree | 0.2764 | 0.0045 |
+| CES primary weight | adult citizens (matched) | contact | no degree | 0.1692 | 0.0044 |
+| CES primary weight | validated two-party voters | contact | degree | 0.2807 | 0.0047 |
+| CES primary weight | validated two-party voters | contact | no degree | 0.1780 | 0.0046 |
+| CES unweighted | adult citizens | donate | degree | 0.3268 |     NA |
+| CES unweighted | adult citizens | donate | no degree | 0.1735 |     NA |
+| CES alternative weight | adult citizens | donate | degree | 0.2820 | 0.0033 |
+| CES alternative weight | adult citizens | donate | no degree | 0.1253 | 0.0020 |
+| CES primary weight | adult citizens (matched) | donate | degree | 0.3100 | 0.0043 |
+| CES primary weight | adult citizens (matched) | donate | no degree | 0.1693 | 0.0038 |
+| CES primary weight | validated two-party voters | donate | degree | 0.3216 | 0.0046 |
+| CES primary weight | validated two-party voters | donate | no degree | 0.1843 | 0.0042 |
+| CES unweighted | adult citizens | active4 | degree | 0.2869 |     NA |
+| CES unweighted | adult citizens | active4 | no degree | 0.1893 |     NA |
+| CES alternative weight | adult citizens | active4 | degree | 0.2668 | 0.0039 |
+| CES alternative weight | adult citizens | active4 | no degree | 0.1681 | 0.0027 |
+| CES primary weight | adult citizens (matched) | active4 | degree | 0.2726 | 0.0048 |
+| CES primary weight | adult citizens (matched) | active4 | no degree | 0.1865 | 0.0050 |
+| CES primary weight | validated two-party voters | active4 | degree | 0.2775 | 0.0049 |
+| CES primary weight | validated two-party voters | active4 | no degree | 0.1970 | 0.0056 |
+| CES unweighted | adult citizens | blood | degree | 0.1290 |     NA |
+| CES unweighted | adult citizens | blood | no degree | 0.0891 |     NA |
+| CES alternative weight | adult citizens | blood | degree | 0.1295 | 0.0027 |
+| CES alternative weight | adult citizens | blood | no degree | 0.0919 | 0.0026 |
+| CES primary weight | adult citizens (matched) | blood | degree | 0.1219 | 0.0033 |
+| CES primary weight | adult citizens (matched) | blood | no degree | 0.0807 | 0.0035 |
+| CES primary weight | validated two-party voters | blood | degree | 0.1218 | 0.0035 |
+| CES primary weight | validated two-party voters | blood | no degree | 0.0774 | 0.0035 |
+| ANES full sample (V240107b) | adult citizens | meet | degree | 0.1421 | 0.0112 |
+| ANES full sample (V240107b) | adult citizens | meet | no degree | 0.0744 | 0.0068 |
+| ANES fresh web arm (V240102b) | adult citizens | meet | degree | 0.1186 | 0.0129 |
+| ANES fresh web arm (V240102b) | adult citizens | meet | no degree | 0.0723 | 0.0117 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | meet | degree | 0.1686 | 0.0240 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | meet | no degree | 0.0692 | 0.0093 |
+| ANES full sample (V240107b) | validated two-party voters | meet | degree | 0.1471 | 0.0132 |
+| ANES full sample (V240107b) | validated two-party voters | meet | no degree | 0.0874 | 0.0114 |
+| ANES full sample (V240107b) | adult citizens | sign | degree | 0.1379 | 0.0110 |
+| ANES full sample (V240107b) | adult citizens | sign | no degree | 0.1373 | 0.0106 |
+| ANES fresh web arm (V240102b) | adult citizens | sign | degree | 0.1288 | 0.0125 |
+| ANES fresh web arm (V240102b) | adult citizens | sign | no degree | 0.1837 | 0.0175 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | sign | degree | 0.1317 | 0.0294 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | sign | no degree | 0.0920 | 0.0228 |
+| ANES full sample (V240107b) | validated two-party voters | sign | degree | 0.1558 | 0.0138 |
+| ANES full sample (V240107b) | validated two-party voters | sign | no degree | 0.1824 | 0.0153 |
+| ANES full sample (V240107b) | adult citizens | work | degree | 0.0417 | 0.0055 |
+| ANES full sample (V240107b) | adult citizens | work | no degree | 0.0202 | 0.0036 |
+| ANES fresh web arm (V240102b) | adult citizens | work | degree | 0.0226 | 0.0060 |
+| ANES fresh web arm (V240102b) | adult citizens | work | no degree | 0.0214 | 0.0059 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | work | degree | 0.0515 | 0.0133 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | work | no degree | 0.0178 | 0.0072 |
+| ANES full sample (V240107b) | validated two-party voters | work | degree | 0.0450 | 0.0071 |
+| ANES full sample (V240107b) | validated two-party voters | work | no degree | 0.0229 | 0.0050 |
+| ANES full sample (V240107b) | adult citizens | protest | degree | 0.0496 | 0.0056 |
+| ANES full sample (V240107b) | adult citizens | protest | no degree | 0.0297 | 0.0045 |
+| ANES fresh web arm (V240102b) | adult citizens | protest | degree | 0.0474 | 0.0081 |
+| ANES fresh web arm (V240102b) | adult citizens | protest | no degree | 0.0352 | 0.0066 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | protest | degree | 0.0313 | 0.0101 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | protest | no degree | 0.0152 | 0.0071 |
+| ANES full sample (V240107b) | validated two-party voters | protest | degree | 0.0448 | 0.0072 |
+| ANES full sample (V240107b) | validated two-party voters | protest | no degree | 0.0279 | 0.0059 |
+| ANES full sample (V240107b) | adult citizens | contact | degree | 0.1321 | 0.0111 |
+| ANES full sample (V240107b) | adult citizens | contact | no degree | 0.0659 | 0.0061 |
+| ANES fresh web arm (V240102b) | adult citizens | contact | degree | 0.1250 | 0.0144 |
+| ANES fresh web arm (V240102b) | adult citizens | contact | no degree | 0.0675 | 0.0099 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | contact | degree | 0.1292 | 0.0200 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | contact | no degree | 0.0586 | 0.0159 |
+| ANES full sample (V240107b) | validated two-party voters | contact | degree | 0.1325 | 0.0129 |
+| ANES full sample (V240107b) | validated two-party voters | contact | no degree | 0.0775 | 0.0085 |
+| ANES full sample (V240107b) | adult citizens | donate | degree | 0.2369 | 0.0119 |
+| ANES full sample (V240107b) | adult citizens | donate | no degree | 0.1118 | 0.0084 |
+| ANES fresh web arm (V240102b) | adult citizens | donate | degree | 0.2254 | 0.0184 |
+| ANES fresh web arm (V240102b) | adult citizens | donate | no degree | 0.1260 | 0.0139 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | donate | degree | 0.2253 | 0.0258 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | donate | no degree | 0.0913 | 0.0194 |
+| ANES full sample (V240107b) | validated two-party voters | donate | degree | 0.2701 | 0.0154 |
+| ANES full sample (V240107b) | validated two-party voters | donate | no degree | 0.1498 | 0.0123 |
+| ANES full sample (V240107b) | adult citizens | active4 | degree | 0.2845 | 0.0145 |
+| ANES full sample (V240107b) | adult citizens | active4 | no degree | 0.2194 | 0.0114 |
+| ANES fresh web arm (V240102b) | adult citizens | active4 | degree | 0.2596 | 0.0171 |
+| ANES fresh web arm (V240102b) | adult citizens | active4 | no degree | 0.2619 | 0.0212 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | active4 | degree | 0.2853 | 0.0333 |
+| ANES fresh face-to-face arm (V240101b) | adult citizens | active4 | no degree | 0.1602 | 0.0202 |
+| ANES full sample (V240107b) | validated two-party voters | active4 | degree | 0.2929 | 0.0187 |
+| ANES full sample (V240107b) | validated two-party voters | active4 | no degree | 0.2593 | 0.0168 |
+| CPS Sep 2023 CEV (PWNRWGT) | adult citizens | meet | degree | 0.1586 | 0.0037 |
+| CPS Sep 2023 CEV (PWNRWGT) | adult citizens | meet | no degree | 0.0649 | 0.0019 |
+| CPS Sep 2023 CEV, self-response only | adult citizens | meet | degree | 0.1645 | 0.0042 |
+| CPS Sep 2023 CEV, self-response only | adult citizens | meet | no degree | 0.0724 | 0.0022 |
+| CPS Sep 2023 CEV (PWNRWGT) | adult citizens | contact | degree | 0.1525 | 0.0036 |
+| CPS Sep 2023 CEV (PWNRWGT) | adult citizens | contact | no degree | 0.0622 | 0.0020 |
+| CPS Sep 2023 CEV, self-response only | adult citizens | contact | degree | 0.1733 | 0.0043 |
+| CPS Sep 2023 CEV, self-response only | adult citizens | contact | no degree | 0.0738 | 0.0024 |
+
+### Over-engagement odds ratios, CES against benchmark, and their ratio (no degree over degree, 95% interval)
+
+| benchmark | ces_weight | population | item | or_degree | or_no_degree | ratio_nd_over_d | ratio_lo | ratio_hi |
+|---|---|---|---|---|---|---|---|---|
+| anes_full | alternative | adults | meet | 0.8108 | 0.6955 | 0.8578 | 0.6383 | 1.1531 |
+| anes_full | alternative | adults | sign | 1.2093 | 0.8127 | 0.6721 | 0.5417 | 0.8483 |
+| anes_full | alternative | adults | work | 1.3771 | 1.2045 | 0.8747 | 0.5331 | 1.3766 |
+| anes_full | alternative | adults | protest | 1.3846 | 1.2397 | 0.8953 | 0.6143 | 1.3449 |
+| anes_full | alternative | adults | contact | 2.2661 | 1.9818 | 0.8745 | 0.6572 | 1.1004 |
+| anes_full | alternative | adults | donate | 1.2656 | 1.1381 | 0.8993 | 0.7209 | 1.1273 |
+| anes_full | alternative | adults | active4 | 0.9150 | 0.7186 | 0.7853 | 0.6486 | 0.9524 |
+| anes_web | alternative | adults | meet | 0.9983 | 0.7170 | 0.7182 | 0.5057 | 1.0972 |
+| anes_web | alternative | adults | sign | 1.3082 | 0.5746 | 0.4392 | 0.3246 | 0.5866 |
+| anes_web | alternative | adults | work | 2.5937 | 1.1361 | 0.4380 | 0.2123 | 1.0637 |
+| anes_web | alternative | adults | protest | 1.4540 | 1.0397 | 0.7150 | 0.4303 | 1.2420 |
+| anes_web | alternative | adults | contact | 2.4144 | 1.9319 | 0.8001 | 0.5275 | 1.1901 |
+| anes_web | alternative | adults | donate | 1.3502 | 0.9938 | 0.7360 | 0.5675 | 1.0184 |
+| anes_web | alternative | adults | active4 | 1.0381 | 0.5693 | 0.5484 | 0.4266 | 0.7496 |
+| cps_all | alternative | adults | meet | 0.7121 | 0.8054 | 1.1310 | 1.0150 | 1.2757 |
+| cps_all | alternative | adults | contact | 1.9161 | 2.1106 | 1.1015 | 0.9840 | 1.1962 |
+| cps_self | alternative | adults | meet | 0.6821 | 0.7163 | 1.0501 | 0.9397 | 1.1763 |
+| cps_self | alternative | adults | contact | 1.6451 | 1.7563 | 1.0676 | 0.9424 | 1.1680 |
+| anes_full | primary | adults | meet | 0.7905 | 0.6915 | 0.8748 | 0.6646 | 1.1949 |
+| anes_full | primary | adults | sign | 1.3516 | 1.0473 | 0.7749 | 0.6222 | 0.9893 |
+| anes_full | primary | adults | work | 1.4001 | 1.1166 | 0.7975 | 0.4662 | 1.2990 |
+| anes_full | primary | adults | protest | 1.1355 | 0.9394 | 0.8273 | 0.4978 | 1.2483 |
+| anes_full | primary | adults | contact | 2.5109 | 2.8839 | 1.1486 | 0.8866 | 1.4608 |
+| anes_full | primary | adults | donate | 1.4473 | 1.6185 | 1.1183 | 0.8668 | 1.3735 |
+| anes_full | primary | adults | active4 | 0.9422 | 0.8153 | 0.8654 | 0.7149 | 1.0679 |
+| anes_voters | primary | domain | meet | 0.7645 | 0.5915 | 0.7737 | 0.5612 | 1.1465 |
+| anes_voters | primary | domain | sign | 1.2232 | 0.8127 | 0.6644 | 0.5068 | 0.8777 |
+| anes_voters | primary | domain | work | 1.3134 | 1.0631 | 0.8094 | 0.4485 | 1.4869 |
+| anes_voters | primary | domain | protest | 1.2299 | 1.0270 | 0.8351 | 0.4556 | 1.5312 |
+| anes_voters | primary | domain | contact | 2.5557 | 2.5768 | 1.0083 | 0.7924 | 1.3417 |
+| anes_voters | primary | domain | donate | 1.2812 | 1.2825 | 1.0011 | 0.7723 | 1.2539 |
+| anes_voters | primary | domain | active4 | 0.9269 | 0.7008 | 0.7561 | 0.5964 | 0.9808 |
+
+### Trump's share among domain voters by engagement and education (primary weight)
+
+| item | no_degree | engaged | n | trump |
+|---|---|---|---|---|
+| meet | 0 | 0 | 12,455 | 0.4492 |
+| meet | 0 | 1 |  1,772 | 0.4227 |
+| meet | 1 | 0 | 16,371 | 0.5574 |
+| meet | 1 | 1 |  1,048 | 0.5239 |
+| sign | 0 | 0 | 11,295 | 0.4553 |
+| sign | 0 | 1 |  2,932 | 0.4058 |
+| sign | 1 | 0 | 14,422 | 0.5437 |
+| sign | 1 | 1 |  2,997 | 0.6213 |
+| work | 0 | 0 | 13,252 | 0.4568 |
+| work | 0 | 1 |    975 | 0.2739 |
+| work | 1 | 0 | 16,921 | 0.5598 |
+| work | 1 | 1 |    498 | 0.3860 |
+| protest | 0 | 0 | 13,421 | 0.4584 |
+| protest | 0 | 1 |    806 | 0.2335 |
+| protest | 1 | 0 | 16,970 | 0.5649 |
+| protest | 1 | 1 |    449 | 0.2391 |
+| contact | 0 | 0 |  9,863 | 0.4685 |
+| contact | 0 | 1 |  4,364 | 0.3889 |
+| contact | 1 | 0 | 13,886 | 0.5619 |
+| contact | 1 | 1 |  3,533 | 0.5263 |
+| donate | 0 | 0 |  8,991 | 0.5048 |
+| donate | 0 | 1 |  5,236 | 0.3224 |
+| donate | 1 | 0 | 13,256 | 0.5732 |
+| donate | 1 | 1 |  4,163 | 0.4774 |
+| active4 | 0 | 0 |  9,944 | 0.4695 |
+| active4 | 0 | 1 |  4,283 | 0.3854 |
+| active4 | 1 | 0 | 13,649 | 0.5535 |
+| active4 | 1 | 1 |  3,770 | 0.5641 |
+| blood | 0 | 0 | 12,462 | 0.4466 |
+| blood | 0 | 1 |  1,765 | 0.4428 |
+| blood | 1 | 0 | 16,015 | 0.5582 |
+| blood | 1 | 1 |  1,404 | 0.5241 |

@@ -1,0 +1,241 @@
+educ6,race5,age4,sex,n,cvap
+No HS,Asian,18-29,Female,497,45429
+No HS,Asian,18-29,Male,590,57498
+No HS,Asian,30-44,Female,905,97232
+No HS,Asian,30-44,Male,764,86522
+No HS,Asian,45-64,Female,2588,234703
+No HS,Asian,45-64,Male,1851,179658
+No HS,Asian,65+,Female,3504,327397
+No HS,Asian,65+,Male,2009,187930
+No HS,Black,18-29,Female,1643,261106
+No HS,Black,18-29,Male,3460,402543
+No HS,Black,30-44,Female,1869,291872
+No HS,Black,30-44,Male,4029,407938
+No HS,Black,45-64,Female,3718,443296
+No HS,Black,45-64,Male,5201,526167
+No HS,Black,65+,Female,5347,502843
+No HS,Black,65+,Male,4499,402846
+No HS,Hispanic,18-29,Female,3665,455573
+No HS,Hispanic,18-29,Male,5701,663391
+No HS,Hispanic,30-44,Female,4030,517926
+No HS,Hispanic,30-44,Male,5674,661826
+No HS,Hispanic,45-64,Female,8112,903687
+No HS,Hispanic,45-64,Male,8882,1032534
+No HS,Hispanic,65+,Female,9009,883055
+No HS,Hispanic,65+,Male,6686,672744
+No HS,Other,18-29,Female,1393,137067
+No HS,Other,18-29,Male,1939,180148
+No HS,Other,30-44,Female,995,94900
+No HS,Other,30-44,Male,1581,129374
+No HS,Other,45-64,Female,1639,127900
+No HS,Other,45-64,Male,2107,161080
+No HS,Other,65+,Female,1785,114275
+No HS,Other,65+,Male,1441,92691
+No HS,White,18-29,Female,7979,795359
+No HS,White,18-29,Male,11599,1142422
+No HS,White,30-44,Female,6598,638268
+No HS,White,30-44,Male,10389,941713
+No HS,White,45-64,Female,13513,1135099
+No HS,White,45-64,Male,18953,1595053
+No HS,White,65+,Female,22031,1536472
+No HS,White,65+,Male,19860,1378166
+HS,Asian,18-29,Female,2245,199928
+HS,Asian,18-29,Male,2750,246672
+HS,Asian,30-44,Female,1637,188503
+HS,Asian,30-44,Male,1644,188326
+HS,Asian,45-64,Female,3278,300872
+HS,Asian,45-64,Male,2510,249976
+HS,Asian,65+,Female,3055,265885
+HS,Asian,65+,Male,1899,170759
+HS,Black,18-29,Female,6731,1094224
+HS,Black,18-29,Male,9202,1338787
+HS,Black,30-44,Female,5807,999869
+HS,Black,30-44,Male,9334,1326106
+HS,Black,45-64,Female,10691,1340901
+HS,Black,45-64,Male,13291,1540577
+HS,Black,65+,Female,10850,1003974
+HS,Black,65+,Male,8309,760962
+HS,Hispanic,18-29,Female,13784,1675614
+HS,Hispanic,18-29,Male,17891,2101271
+HS,Hispanic,30-44,Female,9637,1235726
+HS,Hispanic,30-44,Male,12223,1549597
+HS,Hispanic,45-64,Female,11564,1274697
+HS,Hispanic,45-64,Male,11598,1330607
+HS,Hispanic,65+,Female,8014,745192
+HS,Hispanic,65+,Male,5563,531184
+HS,Other,18-29,Female,4475,451135
+HS,Other,18-29,Male,6102,611084
+HS,Other,30-44,Female,3431,326317
+HS,Other,30-44,Male,5034,457168
+HS,Other,45-64,Female,5299,410692
+HS,Other,45-64,Male,5924,441132
+HS,Other,65+,Female,4051,271136
+HS,Other,65+,Male,3113,200045
+HS,White,18-29,Female,32244,3270508
+HS,White,18-29,Male,45658,4596317
+HS,White,30-44,Female,29479,2957187
+HS,White,30-44,Male,45684,4403103
+HS,White,45-64,Female,69844,5844166
+HS,White,45-64,Male,82121,7020483
+HS,White,65+,Female,111114,7710164
+HS,White,65+,Male,79601,5461588
+Some college,Asian,18-29,Female,3541,293482
+Some college,Asian,18-29,Male,3679,307550
+Some college,Asian,30-44,Female,1605,180247
+Some college,Asian,30-44,Male,1732,188712
+Some college,Asian,45-64,Female,2679,244473
+Some college,Asian,45-64,Male,2395,228255
+Some college,Asian,65+,Female,1859,165104
+Some college,Asian,65+,Male,1600,135315
+Some college,Black,18-29,Female,7146,992336
+Some college,Black,18-29,Male,6581,879205
+Some college,Black,30-44,Female,5478,1008274
+Some college,Black,30-44,Male,5679,900194
+Some college,Black,45-64,Female,8857,1116039
+Some college,Black,45-64,Male,7631,938493
+Some college,Black,65+,Female,7491,705159
+Some college,Black,65+,Male,5086,483870
+Some college,Hispanic,18-29,Female,13656,1557133
+Some college,Hispanic,18-29,Male,12793,1415620
+Some college,Hispanic,30-44,Female,8819,1097942
+Some college,Hispanic,30-44,Male,8671,1093491
+Some college,Hispanic,45-64,Female,9196,955612
+Some college,Hispanic,45-64,Male,7699,858665
+Some college,Hispanic,65+,Female,4673,412893
+Some college,Hispanic,65+,Male,3839,346390
+Some college,Other,18-29,Female,4714,462066
+Some college,Other,18-29,Male,4322,429479
+Some college,Other,30-44,Female,3865,392691
+Some college,Other,30-44,Male,3938,383931
+Some college,Other,45-64,Female,5160,412031
+Some college,Other,45-64,Male,4502,349139
+Some college,Other,65+,Female,3346,220390
+Some college,Other,65+,Male,2630,171876
+Some college,White,18-29,Female,37717,3575704
+Some college,White,18-29,Male,36785,3566316
+Some college,White,30-44,Female,30261,3095369
+Some college,White,30-44,Male,34370,3450132
+Some college,White,45-64,Female,56180,4845814
+Some college,White,45-64,Male,53122,4764178
+Some college,White,65+,Female,67525,4871848
+Some college,White,65+,Male,55298,3961813
+2-year,Asian,18-29,Female,744,72969
+2-year,Asian,18-29,Male,739,67027
+2-year,Asian,30-44,Female,1111,114636
+2-year,Asian,30-44,Male,1048,114577
+2-year,Asian,45-64,Female,1804,157397
+2-year,Asian,45-64,Male,1321,119832
+2-year,Asian,65+,Female,1237,102863
+2-year,Asian,65+,Male,862,70205
+2-year,Black,18-29,Female,1203,206616
+2-year,Black,18-29,Male,984,159195
+2-year,Black,30-44,Female,2727,481803
+2-year,Black,30-44,Male,1856,325893
+2-year,Black,45-64,Female,4227,540255
+2-year,Black,45-64,Male,2656,343422
+2-year,Black,65+,Female,2803,268998
+2-year,Black,65+,Male,1714,158033
+2-year,Hispanic,18-29,Female,3678,434367
+2-year,Hispanic,18-29,Male,2931,333798
+2-year,Hispanic,30-44,Female,4396,531393
+2-year,Hispanic,30-44,Male,3535,450280
+2-year,Hispanic,45-64,Female,4223,448707
+2-year,Hispanic,45-64,Male,3067,344974
+2-year,Hispanic,65+,Female,1900,171145
+2-year,Hispanic,65+,Male,1404,125726
+2-year,Other,18-29,Female,1011,104067
+2-year,Other,18-29,Male,904,101525
+2-year,Other,30-44,Female,1977,194956
+2-year,Other,30-44,Male,1586,156065
+2-year,Other,45-64,Female,2470,193245
+2-year,Other,45-64,Male,1820,151046
+2-year,Other,65+,Female,1346,86209
+2-year,Other,65+,Male,953,66201
+2-year,White,18-29,Female,9785,1015372
+2-year,White,18-29,Male,8788,916980
+2-year,White,30-44,Female,19653,1923805
+2-year,White,30-44,Male,17398,1700348
+2-year,White,45-64,Female,33922,2868296
+2-year,White,45-64,Male,24719,2170610
+2-year,White,65+,Female,28352,2066335
+2-year,White,65+,Male,20739,1494220
+4-year,Asian,18-29,Female,4062,387756
+4-year,Asian,18-29,Male,3702,333445
+4-year,Asian,30-44,Female,6213,603322
+4-year,Asian,30-44,Male,5013,515567
+4-year,Asian,45-64,Female,7900,676312
+4-year,Asian,45-64,Male,5957,538194
+4-year,Asian,65+,Female,4223,355805
+4-year,Asian,65+,Male,3066,256407
+4-year,Black,18-29,Female,2816,505899
+4-year,Black,18-29,Male,1890,353798
+4-year,Black,30-44,Female,4656,795723
+4-year,Black,30-44,Male,3496,622093
+4-year,Black,45-64,Female,6206,779672
+4-year,Black,45-64,Male,4306,553121
+4-year,Black,65+,Female,4025,374806
+4-year,Black,65+,Male,2652,253041
+4-year,Hispanic,18-29,Female,6836,772012
+4-year,Hispanic,18-29,Male,5005,550172
+4-year,Hispanic,30-44,Female,8825,980326
+4-year,Hispanic,30-44,Male,6967,832636
+4-year,Hispanic,45-64,Female,7117,719237
+4-year,Hispanic,45-64,Male,5490,616585
+4-year,Hispanic,65+,Female,2619,238221
+4-year,Hispanic,65+,Male,2301,210766
+4-year,Other,18-29,Female,2851,311944
+4-year,Other,18-29,Male,2264,242688
+4-year,Other,30-44,Female,4542,450476
+4-year,Other,30-44,Male,3841,402050
+4-year,Other,45-64,Female,4430,374790
+4-year,Other,45-64,Male,3623,313061
+4-year,Other,65+,Female,1974,134360
+4-year,Other,65+,Male,1755,123531
+4-year,White,18-29,Female,29987,3282354
+4-year,White,18-29,Male,24586,2762218
+4-year,White,30-44,Female,55019,5356834
+4-year,White,30-44,Male,49894,4987381
+4-year,White,45-64,Female,68936,6003256
+4-year,White,45-64,Male,61498,5676375
+4-year,White,65+,Female,55039,4003135
+4-year,White,65+,Male,55171,4022362
+Post-grad,Asian,18-29,Female,1200,110775
+Post-grad,Asian,18-29,Male,842,77203
+Post-grad,Asian,30-44,Female,5078,484341
+Post-grad,Asian,30-44,Male,3724,370351
+Post-grad,Asian,45-64,Female,5960,498872
+Post-grad,Asian,45-64,Male,6209,538556
+Post-grad,Asian,65+,Female,2087,173426
+Post-grad,Asian,65+,Male,3002,249312
+Post-grad,Black,18-29,Female,770,133574
+Post-grad,Black,18-29,Male,382,72596
+Post-grad,Black,30-44,Female,3805,622951
+Post-grad,Black,30-44,Male,1984,338712
+Post-grad,Black,45-64,Female,5376,663218
+Post-grad,Black,45-64,Male,2971,375629
+Post-grad,Black,65+,Female,3523,313938
+Post-grad,Black,65+,Male,2038,186877
+Post-grad,Hispanic,18-29,Female,1545,171749
+Post-grad,Hispanic,18-29,Male,888,93873
+Post-grad,Hispanic,30-44,Female,5075,542957
+Post-grad,Hispanic,30-44,Male,3210,368801
+Post-grad,Hispanic,45-64,Female,4964,472966
+Post-grad,Hispanic,45-64,Male,3722,377710
+Post-grad,Hispanic,65+,Female,1946,165105
+Post-grad,Hispanic,65+,Male,1895,166396
+Post-grad,Other,18-29,Female,795,86685
+Post-grad,Other,18-29,Male,442,43654
+Post-grad,Other,30-44,Female,3112,307502
+Post-grad,Other,30-44,Male,1989,202684
+Post-grad,Other,45-64,Female,3121,261307
+Post-grad,Other,45-64,Male,2514,212587
+Post-grad,Other,65+,Female,1626,115667
+Post-grad,Other,65+,Male,1659,119494
+Post-grad,White,18-29,Female,8919,946069
+Post-grad,White,18-29,Male,4814,524889
+Post-grad,White,30-44,Female,39023,3685124
+Post-grad,White,30-44,Male,26918,2622513
+Post-grad,White,45-64,Female,48506,4155229
+Post-grad,White,45-64,Male,40264,3603055
+Post-grad,White,65+,Female,43540,3140750
+Post-grad,White,65+,Male,48193,3479638

@@ -1,0 +1,72 @@
+# Framework E: benchmarking phi against the observed weighting variables (leave one margin out)
+
+Bootstrap: B = 100 (31.3 min, 2 cores). log phi_j = log OR(all margins) - log OR(without margin j), OR = odds of a Trump vote, no degree over degree, among validated two-party voters. Tipping point for the primary APC: log phi = -0.470.
+
+## Full weightings
+
+| statistic | alternative | primary_proxy | primary_vvweight_post |
+|---|---|---|---|
+| n_domain | 31,646.0000 | 31,646.0000 | 31,646.0000 |
+| topline_harris |      0.5383 |      0.4895 |      0.4881 |
+| no_degree_share |      0.5451 |      0.6055 |      0.6008 |
+| trump_no_degree |      0.5224 |      0.5740 |      0.5556 |
+| trump_degree |      0.3890 |      0.4130 |      0.4462 |
+| gap_raw |      0.1335 |      0.1610 |      0.1094 |
+| gap_white |      0.1642 |      0.1901 |      0.1595 |
+| apc |      0.1098 |      0.1224 |      0.1046 |
+| apc_white |      0.1322 |      0.1446 |      0.1318 |
+| apc_black |      0.0041 |     -0.0009 |     -0.0496 |
+| apc_hispanic |      0.0716 |      0.1054 |      0.0869 |
+| apc_asian |      0.0954 |      0.0880 |      0.0541 |
+| apc_other |      0.0556 |      0.1078 |      0.0713 |
+| kish_deff |      1.4852 |      1.8424 |      2.6855 |
+
+## Leave-one-out benchmarks (point, 95% bootstrap interval for log phi and for the change in APC)
+
+| setting | dropped | log_phi | d_gap_raw | d_apc | d_apc_white | d_topline_harris | phi | log_phi_lo | log_phi_hi | d_apc_lo | d_apc_hi |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| alternative | age4 |  0.0285 |  0.0067 |  0.0034 |  0.0018 |  0.0052 | 1.0289 |  0.0141 |  0.0421 | -0.0003 |  0.0071 |
+| alternative | sex |  0.0017 |  0.0005 |  0.0020 |  0.0024 | -0.0007 | 1.0017 | -0.0040 |  0.0089 |  0.0008 |  0.0038 |
+| alternative | educ6 |  0.0374 |  0.0091 |  0.0080 |  0.0093 | -0.0003 | 1.0381 |  0.0207 |  0.0492 |  0.0041 |  0.0111 |
+| alternative | race5 | -0.0234 | -0.0057 | -0.0033 |  0.0009 |  0.0008 | 0.9769 | -0.0310 | -0.0124 | -0.0055 | -0.0008 |
+| alternative | state |  0.0099 |  0.0024 |  0.0021 |  0.0016 |  0.0002 | 1.0099 |  0.0022 |  0.0175 |  0.0003 |  0.0039 |
+| alternative | vote20 | -0.0543 | -0.0079 | -0.0015 | -0.0022 | -0.0558 | 0.9472 | -0.0680 | -0.0385 | -0.0054 |  0.0017 |
+| alternative | all vote margins | -0.0543 | -0.0079 | -0.0015 | -0.0022 | -0.0558 | 0.9472 | -0.0680 | -0.0385 | -0.0054 |  0.0017 |
+| alternative | all demographic margins |  0.0324 |  0.0078 |  0.0060 |  0.0108 |  0.0057 | 1.0330 |  0.0062 |  0.0582 | -0.0006 |  0.0115 |
+| primary_proxy | age4 |  0.0796 |  0.0194 |  0.0092 |  0.0077 | -0.0001 | 1.0829 |  0.0442 |  0.1060 |  0.0013 |  0.0155 |
+| primary_proxy | sex |  0.0003 |  0.0001 |  0.0002 |  0.0003 |  0.0000 | 1.0003 | -0.0005 |  0.0014 |  0.0000 |  0.0006 |
+| primary_proxy | educ6 |  0.0689 |  0.0168 |  0.0146 |  0.0166 | -0.0001 | 1.0713 |  0.0497 |  0.0863 |  0.0090 |  0.0194 |
+| primary_proxy | race5 | -0.0314 | -0.0076 | -0.0039 |  0.0021 | -0.0006 | 0.9691 | -0.0467 | -0.0155 | -0.0089 |  0.0001 |
+| primary_proxy | born_again_yes |  0.0088 |  0.0021 |  0.0016 |  0.0023 | -0.0004 | 1.0088 |  0.0016 |  0.0161 | -0.0003 |  0.0035 |
+| primary_proxy | state |  0.0000 |  0.0000 |  0.0005 |  0.0000 | -0.0001 | 1.0000 | -0.0070 |  0.0061 | -0.0010 |  0.0022 |
+| primary_proxy | vote20 |  0.0433 |  0.0106 |  0.0056 |  0.0045 |  0.0002 | 1.0443 |  0.0290 |  0.0565 |  0.0015 |  0.0095 |
+| primary_proxy | vote24 |  0.0176 |  0.0053 |  0.0099 |  0.0089 | -0.0346 | 1.0177 |  0.0100 |  0.0260 |  0.0069 |  0.0130 |
+| primary_proxy | turnout24 | -0.0001 |  0.0000 |  0.0000 |  0.0001 |  0.0000 | 0.9999 | -0.0003 |  0.0002 |  0.0000 |  0.0001 |
+| primary_proxy | all vote margins |  0.0360 |  0.0127 |  0.0085 |  0.0063 | -0.0753 | 1.0367 |  0.0184 |  0.0507 |  0.0041 |  0.0125 |
+| primary_proxy | all demographic margins |  0.1051 |  0.0257 |  0.0140 |  0.0199 | -0.0008 | 1.1108 |  0.0580 |  0.1417 |  0.0035 |  0.0228 |
+
+## An omitted selection as strong as each observed margin, applied to the primary analysis
+
+apc_if_phi_below / above: primary APC after tilt(phi = exp(-|log phi_j|)) / tilt(exp(+|log phi_j|)); multiple_needed_for_tipping: how many times stronger than margin j an omitted selection would have to be to reach APC = 0.
+
+| setting | dropped | abs_log_phi | apc_if_phi_below | apc_if_phi_above | multiple_needed_for_tipping |
+|---|---|---|---|---|---|
+| alternative | age4 | 0.0285 | 0.0983 | 0.1109 |     16.4776 |
+| alternative | sex | 0.0017 | 0.1042 | 0.1050 |    271.8158 |
+| alternative | educ6 | 0.0374 | 0.0963 | 0.1129 |     12.5637 |
+| alternative | race5 | 0.0234 | 0.0994 | 0.1098 |     20.0794 |
+| alternative | state | 0.0099 | 0.1024 | 0.1068 |     47.5113 |
+| alternative | vote20 | 0.0543 | 0.0926 | 0.1166 |      8.6612 |
+| alternative | all vote margins | 0.0543 | 0.0926 | 0.1166 |      8.6612 |
+| alternative | all demographic margins | 0.0324 | 0.0974 | 0.1118 |     14.4926 |
+| primary_proxy | age4 | 0.0796 | 0.0870 | 0.1222 |      5.9042 |
+| primary_proxy | sex | 0.0003 | 0.1046 | 0.1047 |  1,862.3189 |
+| primary_proxy | educ6 | 0.0689 | 0.0893 | 0.1199 |      6.8232 |
+| primary_proxy | race5 | 0.0314 | 0.0976 | 0.1116 |     14.9565 |
+| primary_proxy | born_again_yes | 0.0088 | 0.1027 | 0.1066 |     53.4730 |
+| primary_proxy | state | 0.0000 | 0.1046 | 0.1046 | 15,157.4838 |
+| primary_proxy | vote20 | 0.0433 | 0.0950 | 0.1142 |     10.8506 |
+| primary_proxy | vote24 | 0.0176 | 0.1007 | 0.1085 |     26.7464 |
+| primary_proxy | turnout24 | 0.0001 | 0.1046 | 0.1046 |  8,868.7968 |
+| primary_proxy | all vote margins | 0.0360 | 0.0966 | 0.1126 |     13.0569 |
+| primary_proxy | all demographic margins | 0.1051 | 0.0813 | 0.1279 |      4.4722 |

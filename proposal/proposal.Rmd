@@ -1,0 +1,58 @@
+---
+title: "Project Proposal: Education and the 2024 Presidential Vote"
+subtitle: "in an Opt-in Panel"
+author: "Group 16: Billy Zhao, Zhekai Liu, Ives Xue"
+date: "STAT 507, Autumn 2026 (due Mon Nov 2)"
+output:
+  pdf_document:
+    toc: false
+fontsize: 12pt
+geometry: margin=0.7in
+header-includes:
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+  - \usepackage{titlesec}
+  - \usepackage{titling}
+  - \titlespacing*{\subsection}{0pt}{4pt}{1pt}
+  - \setlength{\parskip}{2pt}
+  - \setlength{\droptitle}{-3.5em}
+  - \pretitle{\begin{center}\large\bfseries}\posttitle{\par\end{center}}
+  - \preauthor{\begin{center}}\postauthor{\par\end{center}}
+  - \predate{\begin{center}\small}\postdate{\par\end{center}\vspace{-0.5em}}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+library(readr)
+raw_dir <- "../data/raw/ces2024"
+ces <- read_csv(file.path(raw_dir, "CCES24_Common_OUTPUT_vv_topost_final.csv"),
+                col_select = c(tookpost, TS_g2024, CC24_410, CC24_401, urbancity),
+                show_col_types = FALSE, progress = FALSE)
+post <- ces[ces$tookpost == 2, ]
+no_match <- post[is.na(post$TS_g2024), ]
+validated <- post[post$TS_g2024 %in% 1:6, ]
+voters <- validated[validated$CC24_410 %in% 1:2, ]
+medsl <- read_csv(file.path(raw_dir, "benchmark_medsl", "1976-2024-president.csv"),
+                  show_col_types = FALSE, progress = FALSE)
+m24 <- medsl[medsl$year == 2024, ]
+harris <- sum(m24$candidatevotes[grepl("HARRIS", m24$candidate)])
+trump <- sum(m24$candidatevotes[grepl("TRUMP", m24$candidate)])
+n_fmt <- function(x) format(x, big.mark = ",")
+pct <- function(x, d = 1) sprintf(paste0("%.", d, "f"), 100 * x)
+```
+
+## Research question and estimand (3 pts)
+
+Among 2024 Harris and Trump voters of the same age, gender, race/ethnicity and area type, how much more likely were those without a four-year degree to vote for Trump? The target population $U$ is the $N$ = `r sprintf("%.1f", (harris + trump) / 1e6)` million people who voted for Harris or Trump in the 2024 U.S. presidential election. The estimand is a contrast, the average predictive comparison $\Delta = N^{-1}\sum_{i \in U}[p(1, x_i) - p(0, x_i)]$, where $p(e, x)$ is the share voting for Trump among voters in $U$ with education $e$ (1 = no four-year degree) and covariates $x$.
+
+## Data source and access (2 pts)
+
+We use the Cooperative Election Study (CES) 2024 Common Content from the Harvard Dataverse (doi:10.7910/DVN/X11EP6, CC0). We downloaded the file and the CES Guide, and loaded the file in R. It has `r n_fmt(nrow(ces))` respondents; `r n_fmt(nrow(voters))` of them have a voter-file record of voting in 2024 (`TS_g2024`) and reported a Harris or Trump vote. The outcome is the vote reported in the post-election wave (`CC24_410`; Trump = 1, Harris = 0). Main predictors are all self-reported: highest education completed (`educ`, six levels; no four-year degree if below "4-year"), birth year (`birthyr`), gender (`gender4`), race and Hispanic origin (`race`, `hispanic`), and type of place lived in (`urbancity`).
+
+## First pass at the sampling mechanism (4 pts)
+
+Respondents are U.S. adults from four opt-in panels (YouGov, Dynata, Critical Mix, Prodege). YouGov drew a stratified target sample of citizens from the 2023 ACS, cannot contact those people, and instead matched each one to the closest panelist on registration, age, race, gender and education. Inclusion probabilities are therefore unknown, although the file has weights: `vvweight_post` covers validated registrants who answered both waves and is post-stratified on variables including the 2020 and 2024 presidential vote. The reported AAPOR RR3 is 0.339, and `r n_fmt(nrow(post))` of the `r n_fmt(nrow(ces))` (`r pct(nrow(post) / nrow(ces), 0)`%) completed the post-election wave. Of those, `r n_fmt(nrow(no_match))` (`r pct(nrow(no_match) / nrow(post), 0)`%) have no voter-file match because they are unregistered or could not be matched, and fall outside our sample, though `r n_fmt(sum(no_match$CC24_401 %in% 5))` of them say they voted. Among validated voters, `r pct(mean(is.na(validated$CC24_410)))`% skipped the vote question; in our sample the predictors are complete except `urbancity` (`r pct(mean(is.na(voters$urbancity) | voters$urbancity == 5))`% Other or missing). This resembles the course's Lecture 9 (non-probability, self-selected sample). The Guide assumes participation is ignorable given the matching variables $X$, in course terms (A2): $P(R = 1 \mid X, Y) = g(X)$. The threat we worry about most is that this fails: within demographic groups, people who join panels may vote differently from those who do not. Our first tabulation shows a large gap on the one total we can check: Harris has `r pct(mean(voters$CC24_410 == 1))`% of the unweighted two-party vote in our sample, against `r pct(harris / (harris + trump), 2)`% in the certified results; we do not yet know how much of it demographics explain. The weights use the 2024 vote, so the national total will be close by design, and that would not show that the comparison between education groups is right. After initial attempts, we plan to weight the sample to the 2023 ACS, the November 2024 CPS, the certified returns and recalled 2020 vote in the GSS and ANES, compare with `vvweight_post`, and estimate $\Delta$ by survey-weighted logistic regression with bootstrap intervals that redo the weighting.
+
+## Group and logistics (1 pt)
+
+Zhekai Liu: research question and model interpretation; Ives Xue: results and diagnostics; Billy Zhao: sampling mechanism, data and weights; all three: slides and report.

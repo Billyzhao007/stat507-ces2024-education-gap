@@ -1,0 +1,140 @@
+---
+title: "Progress Report: Education and the 2024 Presidential Vote in an Opt-in Panel"
+author: "Group 16: Billy Zhao, Zhekai Liu, Ives Xue"
+date: "STAT 507, Autumn 2026 (due Wed Nov 25)"
+output:
+  pdf_document:
+    toc: false
+fontsize: 12pt
+geometry: margin=1in
+header-includes:
+  - \usepackage{fvextra}
+  - \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
+  - \usepackage{booktabs}
+  - \usepackage{float}
+  - \usepackage[font=small,skip=2pt]{caption}
+  - \setlength{\textfloatsep}{4pt}
+  - \setlength{\intextsep}{4pt}
+  - \usepackage{titlesec}
+  - \usepackage{titling}
+  - \titlespacing*{\subsection}{0pt}{4pt}{1pt}
+  - \setlength{\parskip}{2pt}
+  - \setlength{\droptitle}{-4.5em}
+  - \pretitle{\begin{center}\large\bfseries}\posttitle{\par\end{center}}
+  - \preauthor{\begin{center}\small}\postauthor{\par\end{center}}
+  - \predate{\begin{center}\small}\postdate{\par\end{center}\vspace{-1.5em}}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE, fig.align = "center")
+knitr::opts_knit$set(root.dir = normalizePath(".."))
+```
+
+```{r data, include=FALSE}
+set.seed(507)
+source("R/ces2024_setup_core.R")
+library(survey)
+course <- readRDS("results/ces2024_course_analysis.rds")   # written by R/ces2024_course_analysis.R
+
+n_fmt <- function(x) format(x, big.mark = ",")
+pct <- function(x, d = 1) sprintf(paste0("%.", d, "f"), 100 * x)
+
+# sample flow in the raw file
+post <- ces[ces$tookpost == 2, ]
+validated <- post[post$TS_g2024 %in% 1:6, ]
+two_party <- validated[validated$CC24_410 %in% 1:2, ]
+not_citizen <- is.na(two_party$cit1) | two_party$cit1 != 1
+other_gender <- !two_party$gender4 %in% 1:2
+no_vote20 <- is.na(two_party$presvote20post)
+
+d <- s[s$domain, ]
+w <- d$vvweight_post
+stopifnot(nrow(d) == sum(!(not_citizen | other_gender | no_vote20)))
+
+# descriptive table: unweighted n, weighted share, weighted Trump share
+d$age_group <- factor(d$age4, levels = c("18-29", "30-44", "45-64", "65+"))
+d$area <- ifelse(is.na(d$urban), "Other/missing area", as.character(d$urban))
+d$area <- factor(d$area, levels = c("City", "Suburb", "Town", "Rural", "Other/missing area"))
+d$education <- factor(ifelse(d$no_degree == 1, "No 4-year degree", "4-year degree"),
+                      levels = c("No 4-year degree", "4-year degree"))
+d$gender <- factor(ifelse(d$female == 1, "Woman", "Man"), levels = c("Woman", "Man"))
+d$race_label <- d$race5; levels(d$race_label)[levels(d$race_label) == "Other"] <- "Other race"
+levels(d$age_group) <- paste("Age", sub("-", "--", levels(d$age_group)))
+describe <- function(v) {
+  do.call(rbind, lapply(levels(d[[v]]), function(l) {
+    i <- d[[v]] == l
+    data.frame(Group = l, n = n_fmt(sum(i)), share = pct(sum(w[i]) / sum(w)), trump = pct(wmean(d$trump[i], w[i])))
+  }))
+}
+desc <- rbind(describe("education"), describe("race_label"), describe("gender"), describe("age_group"), describe("area"))
+names(desc) <- c("Group", "$n$", "Wtd.\\ \\%", "Trump \\%")
+
+# consecutive blocks of a table side by side, as one LaTeX float; `sizes` gives the rows in each block
+side_by_side <- function(tab, sizes, align, caption) {
+  block <- function(x) c(paste0("\\begin{tabular}[t]{", align, "}\\toprule"), paste(paste(names(x), collapse = " & "), "\\\\\\midrule"),
+                         paste(apply(x, 1, paste, collapse = " & "), "\\\\"), "\\bottomrule\\end{tabular}")
+  blocks <- lapply(split(seq_len(nrow(tab)), rep(seq_along(sizes), sizes)), function(i) block(tab[i, ]))
+  cat(c("\\begin{table}[H]\\centering\\footnotesize\\setlength{\\tabcolsep}{3pt}", paste0("\\caption{", caption, "}"),
+        paste(vapply(blocks, paste, "", collapse = "\n"), collapse = "\n\\hspace{1em}\n"), "\\end{table}"), sep = "\n")
+}
+
+# preliminary fit: survey-weighted logistic regression under the supplied weight
+dm <- d[!is.na(d$urban), ]
+fit <- svyglm(trump ~ no_degree * race5 + splines::ns(age, 4) + female + urban,
+              design = svydesign(ids = ~1, weights = ~vvweight_post, data = dm), family = quasibinomial())
+co <- coef(summary(fit))[, 1:2]
+b <- co["no_degree", ]
+or_ci <- exp(b[1] + c(-1, 1) * qnorm(0.975) * b[2])
+shown <- co[!grepl("ns\\(age", rownames(co)), ]
+# CI for the odds ratio with standard errors clustered by state (computed in R/ces2024_course_analysis.R)
+cl <- course$cluster_tab[course$cluster_tab$term == "no_degree", ]
+stopifnot(abs(cl$estimate - b[1]) < 1e-8, abs(cl$se_independent - b[2]) < 1e-8)
+or_ci_cl <- exp(b[1] + c(-1, 1) * qnorm(0.975) * cl$se_clustered_by_state)
+term_names <- c("(Intercept)" = "Intercept", no_degree = "No degree", race5Black = "Black", race5Hispanic = "Hispanic",
+                race5Asian = "Asian", race5Other = "Other race", female = "Woman", urbanCity = "City",
+                urbanTown = "Town", urbanRural = "Rural", "no_degree:race5Black" = "No degree $\\times$ Black",
+                "no_degree:race5Hispanic" = "No degree $\\times$ Hispanic", "no_degree:race5Asian" = "No degree $\\times$ Asian",
+                "no_degree:race5Other" = "No degree $\\times$ Other")
+coef_tab <- data.frame(Term = term_names[rownames(shown)], Estimate = sub("-", "$-$", sprintf("%.2f", shown[, 1])),
+                       SE = sprintf("%.2f", shown[, 2]), row.names = NULL)
+
+bt <- course$boot_tab
+boot_row <- function(k, stat) bt[bt$weighting == course$labels[[k]] & bt$statistic == stat, ]
+apc_p <- boot_row("primary", "apc"); apc_a <- boot_row("alternative", "apc")
+alt_diff <- function(stat) course$diff_tab[course$diff_tab$difference == "alternative minus primary" & course$diff_tab$statistic == stat, ]
+apc_diff <- alt_diff("apc"); gap_diff <- alt_diff("gap_raw")
+stopifnot(abs(apc_p$estimate - {
+  d1 <- d0 <- dm; d1$no_degree <- 1; d0$no_degree <- 0
+  wmean(predict(fit, d1, type = "response") - predict(fit, d0, type = "response"), dm$vvweight_post)
+}) < 1e-8)
+```
+
+## Stages 1--2 draft (8 pts)
+
+**Question and estimand.** Among 2024 Harris and Trump voters of the same age, gender, race/ethnicity and area type, how much more likely were those without a four-year degree to vote for Trump? The target population $U$ is the `r sprintf("%.1f", (b24$harris + b24$trump) / 1e6)` million people who voted for Harris or Trump. The estimand is the average predictive comparison $\Delta = N^{-1}\sum_{i \in U}[p(1, x_i) - p(0, x_i)]$, where $p(e, x)$ is the share voting for Trump among voters in $U$ with education $e$ (1 = no degree) and covariates $x$. It contrasts groups of voters; it is not an effect of education.
+
+**Sampling mechanism (CES Guide 2024).** *Selection.* The CES is 60 team modules of 1,000 U.S. adults each, interviewed online before and after the election. YouGov drew a target sample from the 2023 ACS citizen file and matched each target to the closest of 78,247 completed interviews from four opt-in panels. No one was sampled with a known probability, and the file has no strata or clusters. *Weights.* The supplied weight `vvweight_post` covers the `r n_fmt(sum(!is.na(ces$vvweight_post)))` respondents who completed both waves and matched a registration record. It is built by entropy balancing to the ACS, then post-stratification on demographics, born-again status, registration, 2020 and 2024 presidential vote and state, and is trimmed at 15. It is our primary weight, as the feedback advised. *Response.* The reported RR3 is 0.339, and `r pct(nrow(post) / nrow(ces), 0)`% of respondents took the post-election wave. *Exclusions.* Of the `r n_fmt(nrow(post))` post-wave respondents, `r n_fmt(sum(is.na(post$TS_g2024)))` have no match to the TargetSmart voter file and `r n_fmt(sum(post$TS_g2024 %in% 7))` matched but did not vote, leaving `r n_fmt(nrow(validated))` validated voters; `r n_fmt(sum(validated$CC24_410 %in% 3:9))` chose another candidate or no one and `r n_fmt(sum(is.na(validated$CC24_410)))` skipped the question, leaving the `r n_fmt(nrow(two_party))` in our proposal. We drop `r sum(not_citizen | other_gender | no_vote20)` more (`r sum(other_gender)` with another gender, `r sum(not_citizen & !other_gender)` not recorded as citizens, `r sum(no_vote20 & !other_gender & !not_citizen)` with no 2020 vote) because the Stage 5 weighting needs targets for them: $n =$\ `r n_fmt(nrow(d))`. *In course terms* this is a self-selected, non-probability sample (Lecture 9). Weighting recovers $\Delta$ for $U$ if selection factors as $P(R = 1 \mid X, Y) = g(X)\,h(Y)$ in the weighting variables. (A2) is the case $h \equiv 1$; the supplied weight allows $h$ by using the vote itself. Either way, the condition rules out selection on the vote that differs by education, which the sample cannot show. The weight uses the outcome, so its agreement with the certified result is built in and says nothing about the comparison by education.
+
+## Data loaded and described (5 pts)
+
+```{r describe, results='asis'}
+side_by_side(desc, c(9, 9), "lrrr", paste0("Analysis sample ($n$ = ", n_fmt(nrow(d)), "), weighted by \\texttt{vvweight\\_post}; Trump \\% is of the two-party vote."))
+```
+
+The outcome is the vote reported in the post-election wave (`CC24_410`; Trump = 1, Harris = 0). Under the primary weight Trump has `r pct(wmean(d$trump, w))`% of the two-party vote (certified: `r pct(1 - cert_harris, 2)`%); unweighted he has `r pct(mean(d$trump))`%. Missingness among the `r n_fmt(nrow(validated))` validated voters: presidential vote `r pct(mean(is.na(validated$CC24_410)))`%, area type `r pct(mean(is.na(validated$urbancity) | validated$urbancity %in% 5))`% ("Other" or missing), citizenship `r pct(mean(is.na(validated$cit1)), 2)`%, 2020 vote `r pct(mean(is.na(validated$presvote20post)), 2)`%, and 0% for the other variables and the weight. The model drops the `r sum(is.na(d$urban))` sample members whose area type is "Other" or missing.
+
+## Preliminary fit (5 pts)
+
+Logistic regression with the primary weight (`survey::svyglm`, quasibinomial; $n$ = `r n_fmt(nrow(dm))`):
+$$\operatorname{logit} P(\text{Trump}_i = 1 \mid x_i) = \beta_0 + \beta_1\,\text{nodegree}_i + \gamma_{r(i)} + \delta_{r(i)}\,\text{nodegree}_i + f(\text{age}_i) + \beta_2\,\text{woman}_i + \eta_{a(i)},$$
+with race/ethnicity $r$ (reference White), area type $a$ (reference suburb) and $f$ a natural cubic spline (4 df).
+
+```{r fit, results='asis'}
+side_by_side(coef_tab, c(5, 5, 4), "lrr", "Log-odds coefficients, linearization SEs (weights treated as fixed); age spline terms not shown.")
+```
+
+*Interpretation of $\beta_1$.* Because of the interaction, $\beta_1$ refers to White voters. Comparing White 2024 Harris-or-Trump voters without and with a four-year degree who have the same age, gender and area type, we estimate that the odds of a Trump vote are `r sprintf("%.2f", exp(b[1]))` times as high in the group without a degree (95% CI `r sprintf("%.2f", or_ci[1])` to `r sprintf("%.2f", or_ci[2])`; $\hat\beta_1$ = `r sprintf("%.2f", b[1])`, se `r sprintf("%.2f", b[2])`). This is a difference between groups of voters, not an effect of obtaining a degree, and it describes all two-party voters under the selection condition above. Averaging the fitted difference in probabilities over the weighted sample gives $\hat\Delta$ = `r pct(apc_p$estimate)` points (bootstrap 95% interval `r pct(apc_p$lo)` to `r pct(apc_p$hi)`, $B$ = `r course$B`, weights held fixed). Both intervals treat respondents as independent; voters in the same state share campaigns and ballots, and clustering by state widens the CI for the odds ratio to `r sprintf("%.2f", or_ci_cl[1])` to `r sprintf("%.2f", or_ci_cl[2])`.
+
+## Plan and open questions (2 pts)
+
+*Remaining.* Stage 3: justify each predictor and check the functional form (binned residuals, the interaction). Stage 4: report $\Delta$ overall and by race/ethnicity. Stage 5: one sensitivity analysis: rake post-wave adult citizens to ACS demographics, state and the certified 2020 vote, using no 2024 vote, and redo the raking in every bootstrap replicate. A first run is also a known-answer check: this weighting puts Harris at `r pct(course$est["topline_harris", "alternative"])`% against the certified `r pct(cert_harris, 2)`%, so (A2) with these variables fails for the level. The unadjusted gap by education rises from `r pct(course$est["gap_raw", "primary"])` to `r pct(course$est["gap_raw", "alternative"])` points (difference `r pct(gap_diff$estimate)`, `r pct(gap_diff$lo)` to `r pct(gap_diff$hi)`), while $\hat\Delta$ goes from `r pct(apc_p$estimate)` to `r pct(apc_a$estimate)` (difference `r pct(apc_diff$estimate)`, $`r pct(apc_diff$lo)`$ to `r pct(apc_diff$hi)`). Stage 6: the selection channels neither weight covers. *Question.* `vvweight_post` cannot be recomputed from the public file, so our bootstrap for the primary analysis holds it fixed. Since the weight is post-stratified on the 2024 vote, this probably overstates the variability of the vote share; the direction for $\Delta$ is unknown. Is that acceptable if we say so?

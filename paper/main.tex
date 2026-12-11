@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small}
+\emergencystretch=2em
+\newtheorem{proposition}{Proposition}
+% table rows from R/paper_tables.R; the primitive \input, since LaTeX's own breaks \midrule and \bottomrule that follow it
+\makeatletter
+\newcommand{\tabrows}[1]{\@@input tables/#1.tex }
+\makeatother
+
+\title{Calibration Moves the Error:\\
+The Education Gap in the 2024 Cooperative Election Study}
+\author{Yinqi Zhao, Zhekai Liu and Ives Xue\\[2pt]
+\small University of Washington}
+\date{Draft, November 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large opt-in panels are calibrated to known vote totals but used mostly to compare groups. We show that calibrating to a total with a common odds factor keeps every log-odds difference, so it neither creates nor repairs the error in a comparison; it moves error between cells, and the error in a gap follows from how selection odds differ between the groups. We apply this to the gap in Trump support between voters without and with a four-year degree in the 2024 Cooperative Election Study (CES; 31{,}646 validated Harris or Trump voters). Under the official weights the gap is 10.9 points (95\% bootstrap interval 9.0 to 12.6) and among White voters 16.0 (14.0 to 17.7); other sources put them at 11.0 to 23.0 and 15.0 to 28.2, and the CES agrees with one of them, a voter-file model. Before any vote-based weighting, Trump voters are under-represented among both White graduates and White non-graduates against every source whose total is right; an excess of Trump voters among White graduates appears only after calibration. How selection differs by education is not identified by any total, and its sign changes with the source. The largest gap, the ANES's, does not come from self-reported turnout or faulty recall: it is 23.0 among validated voters, and panel respondents' 2024 recall matches their 2020 reports. Imposing each source's 2020 comparison on the CES gives gaps of 9.3 to 16.2 points, which follow the source's own 2024 gap across five sources (correlation 0.94) but fall short of it by 4.0 points on average, and these targets worsen racial comparisons. Certified county returns constrain the individual gap only weakly. The CES also shows a narrowing of the gap from 2020 to 2024 (4.7 points) that Pew and Catalist do not (1.0 and 0.0), and it is present in the unweighted data. Users should read selection before calibration, state the external target behind a comparison, and check what a known-answer test can discriminate.
+\end{abstract}
+
+\section{Introduction}
+
+Most large surveys of political behavior are drawn from online opt-in panels and weighted to population targets. The Cooperative Election Study \citep[CES;][]{ces2024data} is the largest academic example: 60{,}000 respondents recruited from commercial panels by sample matching and weighted to the American Community Survey and, after the election, to the presidential vote \citep{ces2024guide,ansolabehere2013}. The standard check compares weighted estimates with quantities whose true values are known, such as each state's vote share \citep[pp.~18--19]{ces2024guide}. When the weights use the vote, as the CES weights do, that check is passed largely by construction. Researchers rarely use these surveys to estimate vote shares. They use them to compare groups \citep[e.g.,][]{kuriwaki2024}.
+
+That agreement with a total does not guarantee a correct comparison is not a new point. Weighting variables matter more than weighting methods \citep{mercer2018}; targets for joint distributions have to be estimated and rest on untestable models \citep{caughey2020}; partisans differ in their willingness to respond \citep{clinton2022}, and non-ignorable nonresponse is a central problem of modern polling \citep{bailey2024}; recent work finds that weighting on party or past vote makes polls modestly more accurate on average but with limits \citep{keeter2026}. Large unrepresentative samples have been studied through the data defect correlation \citep{meng2018,bradley2021}, including for the 2024 CES \citep{chooi2026}, and indices of non-ignorable selection have been proposed for proportions \citep{andridge2019,west2023}. Most of this work evaluates a total or a share. This paper studies a comparison, and it makes four contributions.
+
+First, it gives the arithmetic of what calibration does to a comparison (Section~\ref{sec:theory}). Calibrating with a common odds factor, which raking a domain to a vote total does, keeps every log-odds difference exactly. It therefore cannot create or remove the error in a gap; it moves the error between cells so that the errors sum to zero. A first-order formula gives the gap's error from the difference in selection odds between the groups. It follows that the cell in which a calibrated survey looks wrong says little about where selection occurred.
+
+Second, it applies that reading to the education gap in the 2024 CES. Calibrated estimates invite the conclusion that the panel holds too many 2020 Trump voters among White college graduates. That is a misreading. Before vote-based weighting, recalled 2020 vote among White graduates in the CES is almost the same as in the American National Election Studies (ANES), and it is the White non-graduates who differ. How selection differs by education cannot be told from totals, and the answer depends on the source: three surveys say Trump voters are more under-represented among non-graduates, and a voter-file model says the reverse.
+
+Third, it shows where the sources' disagreement comes from. Their 2024 education gaps range from 11.0 to 23.0 points. Imposing each source's 2020 comparison on the CES, with no 2024 target from that source, yields a gap that follows the source's own 2024 gap. Much of the sources' disagreement about 2024 appears to be inherited from their disagreement about 2020. No source can be called the truth, and we do not claim to know the true gap.
+
+Fourth, it tests the checks themselves. Certified county returns offer a comparison with a known answer, but we show that the county gradient moves by only about 0.23 points per point of individual gap and that calibrating to state votes moves it as much as an education-by-past-vote target does. And a comparison across four elections shows that the distance between the CES and other sources is not stable: the CES shows a narrowing of the gap from 2020 to 2024 that sources disagreeing about its level both fail to show.
+
+Section~\ref{sec:theory} gives the arithmetic, Section~\ref{sec:data} the data, Section~\ref{sec:methods} the methods, Section~\ref{sec:results} the results, and Section~\ref{sec:discussion} the implications and limits.
+
+\section{What calibration does to a comparison}\label{sec:theory}
+
+Take two groups, $n$ (no degree) and $d$ (degree), with shares $\pi_n$ and $\pi_d$ of voters and true Trump shares $T_n$ and $T_d$. A sample, after any weighting that does not use the vote, has Trump shares $S_e$. Define the selection odds ratio
+\[
+\theta_e = \frac{T_e/(1-T_e)}{S_e/(1-S_e)}, \qquad \text{so that} \quad \operatorname{logit} S_e = \operatorname{logit} T_e - \log\theta_e .
+\]
+A value above one means Trump voters in group $e$ are under-represented relative to Harris voters. Under ignorable selection given the weighting variables, Assumption~1 of the CES guide \citep[p.~15]{ces2024guide}, $\theta_e = 1$. Common-odds calibration multiplies the odds of a Trump vote by the same factor $e^c$ everywhere, with $c$ chosen so that the total is right: $S^*_e = \operatorname{logit}^{-1}(\operatorname{logit} S_e + c)$ and $\sum_e \pi_e S^*_e = \sum_e \pi_e T_e$. Raking a domain to one vote margin and any margin of other variables has this form, because within the cells of the other variables each respondent's weight is multiplied by a factor that depends only on the vote.
+
+\begin{proposition}\label{prop}
+(a) For every $c$, $\operatorname{logit} S^*_n - \operatorname{logit} S^*_d = \operatorname{logit} T_n - \operatorname{logit} T_d - \log(\theta_n/\theta_d)$: calibration leaves the error in the log-odds gap unchanged. (b) If $\theta_n = \theta_d = \theta$, then $c = \log\theta$ and $S^*_e = T_e$ in both groups. (c) In general $\pi_n(S^*_n - T_n) + \pi_d(S^*_d - T_d) = 0$, so the two groups' errors have opposite signs. To first order, with $v_e = T_e(1 - T_e)$,
+\[
+S^*_e - T_e \approx v_e\,(c - \log\theta_e), \qquad c \approx \frac{\sum_e \pi_e v_e \log\theta_e}{\sum_e \pi_e v_e},
+\]
+\begin{equation}\label{eq:gap}
+(S^*_n - S^*_d) - (T_n - T_d) \approx -\log\frac{\theta_n}{\theta_d}\cdot\frac{v_n v_d}{\pi_n v_n + \pi_d v_d}.
+\end{equation}
+\end{proposition}
+
+Part (a) is immediate from the definition, and (b) follows because $c = \log\theta$ then satisfies the total. For (c), the sum to zero is the calibration constraint; the rest is a first-order expansion of the logistic function around $T_e$ and substitution of $c$. With shares near one half the multiplier in \eqref{eq:gap} is about $0.24$, so a selection odds ratio that is 10\% larger in one group shifts the gap by about 2.3 points.
+
+Three things follow. The total identifies $c$ and nothing about $\theta_n/\theta_d$, so the total cannot tell whether the comparison is right. The error of a calibrated gap is set by selection, not by the calibration, so calibration should not be blamed for compressing a comparison or credited for repairing it. And a calibrated survey's cell errors must offset each other, so finding that one cell is ``too high'' after calibration says nothing about whether that cell's respondents are over-selected; the question has to be asked of the estimates before calibration.
+
+\section{Data and sources}\label{sec:data}
+
+\subsection{The 2024 CES}
+
+The 2024 CES Common Content combines 60 team modules of 1{,}000 respondents each, interviewed online by YouGov before (October 1 to November 4) and after (November 6 to December 10) the election \citep[p.~6]{ces2024guide}. A target sample is drawn from the 2023 ACS citizen file, with registration status imputed from the Current Population Survey; each target is matched to the closest of the 78{,}247 completed pre-election interviews from the YouGov, Dynata, Critical Mix and Prodege panels on registration, age, race, gender and education \citep[pp.~14--16]{ces2024guide}. The guide states the conditions under which the matched sample behaves like a random sample: panel participation must be ignorable given the matching variables, the expected response must be a smooth function of them, and they must have common support. The sample is weighted in two stages: entropy balancing \citep{hainmueller2012} to the ACS, then post-stratification on demographics, born-again status, registration, 2020 and 2024 presidential vote ``as needed'', and, for the Common Content, on states and statewide races; weights are trimmed at 15 \citep[pp.~16--17]{ces2024guide}. The weight \texttt{vvweight\_post} is built in the same way for respondents who completed both waves and matched a registration record. Turnout was validated against the TargetSmart voter file; a respondent without a match is either unregistered or could not be found \citep[pp.~20--22]{ces2024guide}. The reported AAPOR response rate 3 is 0.339 \citep[p.~12]{ces2024guide}; for an opt-in panel this is not a response rate to a probability sample.
+
+The analysis domain is the set of validated 2024 general-election voters (\texttt{TS\_g2024} 1--6) who reported a Harris or Trump vote in the post-election wave (\texttt{CC24\_410}). The sample for our own weights is post-election respondents who are citizens, report their gender as man or woman and have a recalled 2020 vote ($n = 48{,}578$, representing adult citizens); 31{,}646 of them are in the domain. Item missingness among validated voters is below 0.6\% for every variable used (Appendix~\ref{app:sample}). ``No degree'' covers no high school diploma, high school graduate, some college and a two-year degree. Race/ethnicity has five groups, with Hispanic origin taking precedence.
+
+\emph{When recalled vote was measured.} The variable \texttt{presvote20post}, labeled ``2020 President Vote Post Election'', refers to after the 2020 election, not after the 2024 one. It is filled for 99.8\% of the 10{,}568 respondents who never took the 2024 post-election wave, so it was not collected in that wave. Its page timing in the 2024 pre-election wave is zero for 80.3\% of all respondents and 98.5\% of the domain, and the questionnaire shows the parallel 2016 item only if the panel profile lacks it (``Show if not pdl.presvote16post''). The CES team confirmed this reading (B.~Schaffner, personal communication, November 11, 2026): values with zero page timing come from the YouGov panel profile and were collected soon after the 2020 election, while respondents recruited from other panels (Dynata, Critical Mix, Prodege) were asked during the 2024 survey and have a positive page timing. For 98.5\% of the domain, then, the value is a report made close to the 2020 election; in the sample for our own weights, 14.4\% were asked in 2024. No collection date is available for individual respondents. In the ANES and the GSS the same recollection is asked in 2024.
+
+\subsection{Other sources for the education gap}
+
+Table~\ref{tab:bench} lists them. All define graduates as holders of a four-year degree and are converted to the two-party Trump share. None is a gold standard, and each is calibrated to something.
+
+\emph{Pew Research Center's validated-voter study} \citep{pew2025validated} interviewed 8{,}942 citizens from its American Trends Panel, recruited by address-based sampling, on November 12--17, 2024; 7{,}100 reported voting and had a turnout record. Its weights use education by race, party affiliation by gender and race and by age, and the presidential popular vote and turnout of 2024 and earlier elections, recalibrated in a last step to the vote and turnout (report pp.~52--53). It is therefore itself a comparison calibrated to a total. Its margin of error for validated voters is $\pm 1.5$ points; subgroup errors are available from Pew on request, and until we have them we use the approximation in Section~\ref{sec:inference}.
+
+\emph{The Edison Research exit poll} for the National Election Pool, as reported on November 8, 2024 \citep{ihe2024exit}, and \emph{AP VoteCast}, as reported on November 12, 2024 \citep{bowman2024votecast}, have no published standard errors, and we take them from secondary reports. The article we cite for VoteCast attributes the graduate figure to VoteCast and gives the non-graduate figure without a source label.
+
+\emph{Catalist's voter-file model} \citep{catalist2025} supplements the voter file with large-scale survey data, certified precinct results covering about 97\% of voters and statistical modeling. It reports two-way support of 45\% and 56\% for non-graduates and graduates and 36\% and 51\% for White non-graduates and graduates. It is not a survey and its turnout rests on vote records, but education is not recorded on voter files: Catalist models it, relying on Census data and on the geographic sorting of graduates, and a Pew study found education missing or inaccurate 48\% of the time on average across commercial files \citep{igielnik2018}. Misclassified education would shrink a gap, so 11.0 may understate the truth. The report does not name the surveys it uses, so we cannot rule out that opt-in panels feed the model, and it revises its historical estimates after each election, so its 2012 to 2020 figures are as of the 2024 report.
+
+\emph{The ANES 2024 Time Series} \citep{anes2024} interviewed 5{,}521 respondents from two fresh address-based samples, one mainly face to face and one mainly online, and a panel from the 2016 and 2020 ANES; 3{,}899 reported voting for Harris or Trump. Turnout and vote are self-reported, but a validation file \citep{anes2024validation} links respondents to an L2 voter file, so we also restrict the ANES to the 3{,}239 reported Harris or Trump voters with a voting record. A merged panel file \citep{anes2024panel} holds the panel respondents' reports of their 2020 vote, made after that election, which lets us test their recall in 2024. We use its full-sample weight with published strata and primary sampling units. Its weighted Harris share (54.4\%) overstates the certified result by 5.2 points, so we also rake that weight to the certified 2020 and 2024 votes over the citizen voting-age population. Raking of this kind assumes common odds, which is the assumption this paper questions, so the raked figure is a convention and not a correction: with the level error allocated wholly to graduates the ANES gap would be 10.1, and wholly to non-graduates 31.6.
+
+\emph{The GSS 2024} \citep{gss2024} is a probability survey (3{,}986 interviews from April to December 2024, face to face and web, with an AmeriSpeak oversample; weight \texttt{wtssnrps\_as}) with party identification, recalled 2020 vote and a pre-election vote intention. It has no 2024 vote, so we use it as a source of the education-by-recalled-vote distribution that is independent of the 2024 benchmarks. The GSS respondents who joined the ANES are not in the ANES release we use.
+
+\begin{table}[t]
+\centering
+\caption{Other estimates of the 2024 education gap (two-party Trump share, percent). Standard errors in parentheses: for Pew, approximations from its margin of error; for the ANES and the GSS, design-based. The exit poll's White graduates are reported only as a 7-point Harris margin, converted assuming 3\% voted for other candidates. The GSS figures are vote intentions before the election among those naming Trump or Harris.}\label{tab:bench}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{All voters} & \multicolumn{3}{c}{White voters} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Source & No degree & Degree & Gap & No degree & Degree & Gap \\
+\midrule
+\tabrows{bench}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Known answers and population data}
+
+Harris's share of the two-party vote, 0.4925 nationally, and the state results come from the certified returns compiled by the MIT Election Data and Science Lab \citep{medsl2024}. County returns \citep{medslcounty} give a comparison with a known answer: we order counties by the share of adult citizens with a four-year degree in the 2019--2023 ACS \citep[table B29002;][]{acs2023fiveyear} and cut them into five groups holding about a fifth of the two-party vote. Trump's share is 67.7\%, 56.8\%, 49.9\%, 42.1\% and 36.9\% from the least to the most educated group, a gradient of 30.8 points. The same groups give the certified 2020 result, a known answer for recalled vote (30.6 points). We use the states in which at least 99\% of the certified votes and of the domain can be placed in a county with ACS data, which excludes Connecticut, Alaska and Missouri and leaves 2{,}988 counties with 96.7\% of the two-party vote and 96.4\% of the domain. The county files of Maine and Rhode Island hold 1.2\% and 0.5\% fewer Harris votes than the certified state totals.
+
+For weighting we tabulate adult citizens by education, race/ethnicity, age and sex from the 2023 ACS Public Use Microdata Sample \citep[2.6 million records;][]{acs2023pums}, and the education-by-race composition of the 48{,}387 adult citizens who reported voting in the November 2024 Current Population Survey \citep{cps2024nov}. Both are surveys; the CPS overstates turnout by about two points, and it has 55\% of voters without a degree where Pew and Catalist have 59\%. The gap is insensitive to that difference (Section~\ref{sec:robust}).
+
+For other elections we use the Cumulative CES Common Content \citep{kuriwaki2026cumulative}, Pew's estimates for 2016 and 2020 on one basis (report p.~28, revised estimates) and Catalist's for 2012 to 2020. The CES guide describes the same four panels and the same weighting steps in 2020 as in 2024 \citep{ces2020guide}.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Estimands}
+
+Let $U$ be the $N \approx 152.3$ million people who voted for Harris or Trump, $Y_i = 1$ for a Trump vote, $E_i = 1$ for no four-year degree and $X_i$ the remaining covariates. We estimate the Harris two-party share $\theta = 1 - \bar Y_U$; the raw education gap $\gamma = \bar Y_{U, E=1} - \bar Y_{U, E=0}$ and the same gap within each racial group, $\gamma_r$; and the average predictive comparison \citep{gelman2007apc}
+\[
+\Delta = \frac{1}{N}\sum_{i \in U}\big[p(1, X_i) - p(0, X_i)\big], \qquad p(e, x) = \Pr(Y = 1 \mid E = e, X = x),
+\]
+over the population distribution of age, sex, race/ethnicity and area type. For the county groups we estimate Trump's share $\theta_q$ and the gradient $\theta_1 - \theta_5$. $\theta$, $\theta_q$ and the gradient have known values; $\gamma$ and $\gamma_{\text{White}}$ have the disputed estimates of Table~\ref{tab:bench}; $\Delta$ has none.
+
+\subsection{Weightings}
+
+All estimates are weighted means or regressions over the domain.
+\begin{enumerate}
+\item[W0] Unweighted.
+\item[W1] Raking \citep{deming1940} of the adult-citizen sample to 2023 ACS margins of the citizen voting-age population: age (4 groups), sex, education (6 levels), race/ethnicity (5 groups) and state. No vote information.
+\item[W2] W1 plus recalled 2020 presidential vote, with targets equal to certified 2020 votes over the 2023 citizen voting-age population (which treats every 2020 voter as still an adult citizen).
+\item[W3] W2, then the domain is raked to its own education composition and the certified split: common odds exactly.
+\item[W4] W2, then the domain is post-stratified to the education-by-vote cells implied by the certified split and Pew's shares. This uses the external comparison as a target.
+\item[W5] The official \texttt{vvweight\_post}.
+\item[W6] Raking to the PUMS joint distribution of education, race/ethnicity, age and sex (80 cells), education in six levels, state and recalled 2020 vote, followed by the calibration of W3.
+\item[W7] The raking of W6, then the domain is raked to the CPS education-by-race composition of voters and the certified split.
+\item[W8, W9] W7 with a third target for the domain: recalled 2020 vote (Biden; Trump; other or did not vote) within education groups (W8) or education-by-White groups (W9) of 2024 Harris and Trump voters in the ANES raked to certified votes.
+\item[W10, W11] As W7, but the adult-citizen raking replaces the national recalled-vote margin with recalled 2020 vote within the four education-by-White groups of adult citizens, from the GSS (W10) or the ANES (W11), each first raked to the PUMS composition of those groups and the certified 2020 vote.
+\item[W12--W14] As W7, but the adult-citizen raking adds the two-party split of the 2020 vote among White voters in each education group, as published by Pew (W12), Catalist (W13) and the exit poll (W14) \citep{pew2025validated,catalist2025,abc2020exit}, keeping each group's size and its share recalling neither candidate.
+\end{enumerate}
+W1 to W4 and W6 to W14 are computed by iterative proportional fitting; at convergence W2 agrees with \texttt{survey::rake} \citep{lumley2010} to within $3 \times 10^{-6}$. W8 and W9 act on 2024 voters, and since recalled 2020 vote is nearly a proxy for the 2024 vote (Section~\ref{sec:targets}) they come close to calibrating on another survey's education gap. W10 to W14 act on adult citizens and use no 2024 vote from the source, so the source's own 2024 gap remains a fair comparison for them.
+
+W8 to W14, the county diagnostics and the comparison across elections are exploratory. They were added after earlier results and were not preregistered; W10 to W14 were added after we found the problems with W8 and W9 described below. W0 to W7 and the county grouping predate them.
+
+\subsection{Model}
+
+We estimate $p(e, x)$ by survey-weighted logistic regression,
+\[
+\begin{aligned}
+\operatorname{logit} p(e, x) = {}& \beta_0 + \beta_1 e + \textstyle\sum_r \alpha_r\, \mathbf 1\{\text{race} = r\} + \sum_r \delta_r\, e\, \mathbf 1\{\text{race} = r\} \\
+& + s(\text{age}) + \lambda\, \text{female} + \textstyle\sum_a \kappa_a \mathbf 1\{\text{area} = a\},
+\end{aligned}
+\]
+with White, suburb and male as reference levels and $s$ a natural cubic spline with four degrees of freedom. Among five specifications this one had the lowest Akaike information criterion and the highest cross-validated log score (Appendix~\ref{app:spec}). $\hat\Delta$ is the weighted average over the domain of the difference between predicted probabilities with $e$ set to 1 and to 0.
+
+\subsection{Inference}\label{sec:inference}
+
+Intervals come from a bootstrap with $B = 500$ replicates: each resamples the 48{,}578 adult citizens with replacement, recomputes W1 to W4 and W6 to W14 against the same PUMS and CPS targets, and recomputes every estimate; we report percentile intervals. Under W5 the weights are held fixed, so its intervals omit the uncertainty of the official weighting. For W8 to W11 each replicate also takes one of 500 replicates of the ANES or GSS targets, drawn by the method of \citet{raowu1988} (resampling primary sampling units within strata) and re-raked. W4 redraws Pew's shares. W12 to W14 redraw the published integers within their rounding, and W12 adds a normal draw with the approximate 2024 standard errors below. Rounding is the only uncertainty we can attach to Catalist and the exit poll, so intervals involving them are too narrow.
+
+Pew does not publish subgroup standard errors. We take the design effect implied by its margin of error, $(0.015/1.96)^2 \cdot 7100 / 0.25 \approx 1.66$, and apply it to education groups with 59\% and 41\% of the voters and to White non-graduates and graduates with 38\% and 33\%. None of the intervals includes the bias from selection into the panel or from the sources, and $z$-statistics below are descriptive, with no correction for the many comparisons we make.
+
+\subsection{Selection before calibration}
+
+Under W1, which uses no vote information, and W0, we compute for each source and each White education group the error and the selection odds ratio $\theta_e$ of Section~\ref{sec:theory}. Bootstrap intervals for $\log(\theta_n/\theta_d)$ combine the CES bootstrap with draws of the source: normal for Pew and the ANES, rounding only for the exit poll and Catalist. We compare the first-order formula with the observed error of the White gap. We use White voters so that racial composition does not enter. For the ANES panel we compare, for the same respondents and with the panel weight, the vote reported after the 2020 election with the vote recalled in 2024.
+
+\subsection{Sensitivity along one path}
+
+W7 and W9 differ only in recalled 2020 vote within the four education-by-White groups. For $\lambda$ from 0 to 1.2 we rake the W7 domain to $(1-\lambda) c_7 + \lambda c_A$, with $c_7$ the W7 distribution and $c_A$ the ANES target. For the $\lambda$ at which the path meets Pew we interpolate within each bootstrap replicate, with a draw of Pew's estimate.
+
+\subsection{County comparisons}
+
+Beyond the gradient, we use the slope of Trump's share on the county's degree share, across all voters and within states. To judge the rival explanations we compute W2, W7 and W8 with each state's certified votes in place of the national split (W2s, W7s, W8s), and W7 with the gap set directly to the raked ANES's, without recalled vote (W7g). To measure what the gradient can say about the individual gap, we force the gap to a grid of values in W7's raking and read off the gradient. Differences between weightings use paired bootstrap replicates.
+
+\section{Results}\label{sec:results}
+
+\subsection{The gap under conventional weights}
+
+\begin{figure}[tp]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/ces2024_weighting_benchmarks.png}
+\caption{Estimates under W0 to W9 with 95\% bootstrap intervals. Top left: Harris two-party share, with the certified result (dashed). Top right: raw education gap in the two-party Trump share, with Pew's estimate (dashed) and approximate 95\% interval (grey band), the ANES estimate (dot-dash) and 95\% interval (blue band), the exit poll and AP VoteCast (dotted) and Catalist (long dash, orange). Bottom left: the gap among White voters, with the same sources where available. Bottom right: the average predictive comparison $\hat\Delta$, for which no other estimate exists.}\label{fig:main}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{The certified share, the gap, the White gap and the average predictive comparison by weighting (percent or percentage points; 95\% bootstrap intervals).}\label{tab:main}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Weighting & Harris share & Raw gap $\hat\gamma$ & White gap $\hat\gamma_{\text{White}}$ & $\hat\Delta$ \\
+\midrule
+\tabrows{main}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Unweighted, the CES overstates Harris's two-party share by 7.6 points; raking on demographics and state increases the error to 10.2 points; adding recalled 2020 vote reduces it to 4.6; the official weights are within 0.4 (Table~\ref{tab:main}). In the terms of \citet{meng2018}, the 31{,}646 unweighted voters estimate the national share as accurately as a simple random sample of 44 (data defect correlation 0.0022), and the same formula applied to the weighted estimates gives 24 and 119 for W1 and W2. \citet{chooi2026} reports $-0.0030$ for Trump voters in the same survey, defined on the full sample.
+
+Under the official weights the gap is 10.9 points (9.0 to 12.6). That is 4.4 below Pew ($z \approx 2.4$ with the approximate standard errors), 12.1 below the ANES ($z \approx 5.2$), 2.9 below the exit poll and 2.3 below VoteCast, and within 0.1 of Catalist. The White gap is 16.0 (14.0 to 17.7), against 20.8 in Pew ($z \approx 2.4$), 21.0 in the exit poll, 28.2 in the ANES and 15.0 in Catalist. The GSS's pre-election intentions give 20.8 and 26.2. The ANES and the voter-file model differ by twelve points, more than twice the spread of the CES across W0 to W7. The ANES arms do not explain its size: the gap is 21.0 (se 3.0) in the panel, 20.4 (3.4) in the web sample and 29.8 (4.8) face to face, and the White gap is at least 26 in each. Nor does self-reported turnout explain it. Among the validated voters, who are 82\% of self-reported Harris or Trump voters (86\% of graduates and 79\% of non-graduates), the gap is 23.0 (se 2.3) and the White gap 27.9 (2.5), while Harris's share rises to 56.2\%, 7.0 points too high.
+
+Among our own weightings the gap is 13.5 under W3, 11.4 under W6 and 10.1 under W7. The fall from W3 to W6 and W7 reflects composition rather than selection. W1 to W3 control education and race only separately, and they put non-White voters more among graduates than among non-graduates, which is the wrong way round and inflates the gap (Appendix~\ref{app:attr}). W3's location inside the range of the surveys is therefore a coincidence. Calibrating does not by itself change the gap: W2 gives 13.3 and W3, which applies the common odds factor, gives 13.5.
+
+\subsection{Selection before calibration}\label{sec:selection}
+
+\begin{table}[t]
+\centering
+\caption{White voters. Source's two-party Trump share by education; CES under W1 (no vote information) and W3 (calibrated) minus the source; selection odds ratios $\theta$ for a Trump vote under W1; their log ratio with a 95\% bootstrap interval; and the error of the White gap under W1 with the first-order value from equation~\eqref{eq:gap}. Percent or percentage points, except odds ratios. Intervals carry rounding only for the exit poll and Catalist.}\label{tab:cells}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccccccc}
+\toprule
+ & \multicolumn{2}{c}{Source} & \multicolumn{2}{c}{W1 $-$ source} & \multicolumn{2}{c}{W3 $-$ source} & \multicolumn{2}{c}{$\theta$} & & \multicolumn{2}{c}{White gap error} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){11-12}
+Source & No deg. & Deg. & No deg. & Deg. & No deg. & Deg. & No deg. & Deg. & $\log(\theta_n/\theta_d)$ & Observed & Formula \\
+\midrule
+\tabrows{cells}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:cells} applies Section~\ref{sec:theory}. Common-odds calibration behaves as stated: the log-odds gap is the same to six decimals from W2 to W3 overall and among White voters, and from the PUMS raking to W6 and W7 among White voters. In contrast, W8 reweights recalled vote within the groups being compared, and it changes the White log-odds gap from 0.59 to 1.13.
+
+Before vote-based weighting, the CES is short of Trump voters in both White education groups against Pew, the exit poll, Catalist and the raked ANES, and every selection odds ratio is above one. The panel does not hold too many Trump voters among White graduates against any of them. Only the ANES under its own weight, which is itself 5.2 points too Democratic, comes close: there White graduates differ by $-0.8$ and non-graduates by $-11.6$, and among its validated voters, 7.0 points too Democratic, by 0.0 and $-10.4$. After calibration the sign for graduates flips against Pew, the exit poll and the ANES, and the error appears to ``sit in'' that cell (under W3, $+3.6$ against Pew and $-1.0$ for non-graduates); part (c) of Proposition~\ref{prop} says the errors must offset somewhere. Read after calibration, the CES looks wrong about White graduates; read before it, the CES is too Democratic about everyone.
+
+How the shortfall differs by education depends on the source. Pew, the exit poll and the ANES put it larger among non-graduates, with $\log(\theta_n/\theta_d)$ of 0.14, 0.16 and 0.43; the interval for Pew touches zero (0.00 to 0.29). Catalist puts it larger among graduates ($-0.10$). These correspond to errors in the White gap from $-10.0$ to $+2.4$ points, and the first-order formula, evaluated at the W1 shares, reproduces each within 0.3 points. The total identifies none of this. Allocating the CES's remaining level error under W2 (4.6 points) wholly to graduates would give a gap of 3.3; wholly to non-graduates, 21.7; the common odds allocation gives 13.5.
+
+\subsection{Recalled vote and party identification}\label{sec:recall}
+
+\begin{table}[t]
+\centering
+\caption{Adult citizens by education among White respondents: Trump's share of those recalling Biden or Trump in 2020, and Republicans' share of partisans including leaners (percent). The ANES panel rows use the same respondents and the panel weight. The last three rows are published shares among 2020 voters. The two indented rows split the W1 row by how the CES recorded the 2020 vote (point estimates under the W1 weights). Standard errors in parentheses: design-based for the ANES and the GSS, bootstrap for the CES.}\label{tab:recall}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{Recalled 2020 vote (Trump \%)} & \multicolumn{3}{c}{Party identification (Republican \%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Source & Degree & No degree & Gap & Degree & No degree & Gap \\
+\midrule
+\tabrows{recall}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Recalled 2020 vote of adult citizens against certified 2020 returns in the five county groups (Trump's two-party share, percent): certified value and CES minus certified. Official (adults): \texttt{commonpostweight}.}\label{tab:recallcounty}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+County group & Certified & Unweighted & W1 & W2 & PUMS raking & Official (adults) \\
+\midrule
+\tabrows{recall_county}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Recalled 2020 vote and party identification tell the same story without using the 2024 vote (Table~\ref{tab:recall}). Under W1, Trump's share of recalled votes among White graduates is 36.0\%, against 34.6\% in the ANES and 38.9\% in the GSS under their own weights, and among White non-graduates it is 55.4\%, against 64.6\% and 66.1\%. The education gap in recalled vote is 19.4 points in the CES and 30.0 and 27.2 in the ANES and the GSS. Party identification is independent of recall: White graduates are 38.0\% Republican in the CES, 42.6\% in the ANES and 46.4\% in the GSS, and White non-graduates 55.0\%, 66.1\% and 70.0\%, a gap of 17.0 points against about 23.5 in both. On either measure the CES differs from the two probability surveys mainly among non-graduates. The same holds in the domain: among White 2024 voters, 33.5\% of graduates recall a Trump vote under W1 and 32.4\% (se 1.7) under the ANES's own weight, while among non-graduates it is 47.4\% and 53.6\% (1.9).
+
+National calibration then moves both groups by a similar factor. The share of White graduate voters recalling Trump rises from 33.5\% under W1 to 39.5\% under W2 and 43.5\% under W3, against 37.0\% in the raked ANES. That difference, easily read as panel selection, arises in calibration: the CES needs a larger correction than the ANES, because its deficit is larger, and the correction is common to both education groups. Nor is the post-calibration figure out of line with all sources. Among White graduates who recall a two-party vote the CES under the PUMS raking has 45.1\%, the raked ANES 40.2\%, the raked GSS 42.5\%, Pew 42.4\%, Catalist 46.0\% and the exit poll 48.5\%.
+
+Certified 2020 returns give a known answer here, at the level of county groups (Table~\ref{tab:recallcounty}). Under W1 the CES is short of recalled Trump votes in every group, by 9.3 points in the least educated fifth and 6.3 in the most educated. After national calibration under W2 the errors are $-2.4$, $-0.5$, $-0.6$, $+1.3$ and $-0.2$: the shortfall remains in the least educated counties and there is none to speak of in the most educated. The gradient in recalled vote is 28.4 under W2 against a certified 30.6.
+
+Two cautions apply, and the ANES panel tests part of the first. The measures differ: as noted in Section~\ref{sec:data}, for most respondents the CES value comes from the panel profile and was collected soon after the 2020 election, while the ANES and the GSS ask in 2024, four years after the vote, and in Dutch panel data errors in recalled vote mainly follow later changes in vote intention \citep{vanelsas2016}. In the ANES panel such drift is real but small. Of those who reported a Biden vote after the 2020 election, 1.1\% recall Trump in 2024, and of those who reported a Trump vote, 2.6\% recall Biden. Among the 28 Trump reporters who went on to vote for Harris, 41\% recall Biden, against 1\% of those who stayed with Trump. The education gap barely moves: among White respondents it is 28.8 points in the 2020 report and 27.8 in the 2024 recall (change $-1.0$, se 0.7), and among those who voted in 2024 it is 28.3 and 26.7 (change $-1.5$, se 0.7). Four-year recall therefore does not manufacture the ANES's gap, and the same people's 2020 reports are far above the CES's 19.4 under W1. This test covers long-serving panel members, who may remember better than fresh respondents, and the like-for-like comparison for the CES's profile values is the ANES panel's 2020 report, not its 2024 recall. What remains on the CES side is the 14.4\% of the adult-citizen sample who were recruited from other panels and asked in 2024. Table~\ref{tab:recall} shows them separately: among panel-profile respondents the White gap in recalled vote is 17.9 points, below the 19.4 of the full W1 row, and among those asked in 2024 it is 28.0. The two groups differ in panel source as well as in when they were asked (89\% of those asked in 2024 have no degree, and 8\% are matched to the voter file), so this split cannot separate the timing of the question from the kind of respondent. The second caution is that party identification is asked differently across modes and studies.
+
+\subsection{Imposing an outside comparison}\label{sec:targets}
+
+\begin{table}[t]
+\centering
+\caption{The CES under each source's 2020 comparison. ``Target'': the source's White gap in the 2020 vote, raked to the certified result for the GSS and the ANES. ``Own'': the source's own 2024 estimate, in the same two gaps (GSS: intentions; ANES: raked). W8 and W9 use the ANES among 2024 voters, so their ``Own'' is not an independent comparison. Percentage points; 95\% bootstrap intervals, which carry only rounding of the target for W13 and W14.}\label{tab:targets}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+Weighting & Target & Raw gap & Own & White gap & Own & $\hat\Delta$ & County gradient \\
+\midrule
+\tabrows{targets}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../results/figures/ces2024_gap_by_2020_target.png}
+\caption{The CES gap with no outside target (W7) and under each source's 2020 comparison (W10 to W14) or the ANES's among 2024 voters (W8, W9), with 95\% intervals (filled), next to the source's own 2024 estimate (open). The GSS's own estimate is a pre-election intention; the ANES's is raked to certified votes.}\label{fig:targets}
+\end{figure}
+
+Since no total identifies $\theta_n/\theta_d$, outside information is needed, and recalled 2020 vote within education groups is an obvious candidate. Table~\ref{tab:targets} and Figure~\ref{fig:targets} show the CES under each available source. Applied to adult citizens, without any 2024 vote from the source, the targets give gaps from 9.3 (Catalist) to 16.2 (ANES) and White gaps from 13.2 to 23.7. The independent GSS target gives 14.6 (10.4 to 18.9) and 21.4 (16.7 to 26.9).
+
+Each source's 2020 comparison predicts its own 2024 comparison fairly well. The White gap is 13.2 against Catalist's own 15.0, 19.5 against Pew's 20.8, 21.4 against the GSS's 26.2 and 23.7 against the ANES's 27.4; the exit poll is the poorest fit, 15.2 against 21.0. Across these five the correlation is 0.92 for the White gap and 0.94 for the overall gap, though with five sources this is descriptive, and the predictions fall short by 3.5 and 4.0 points on average. So much of the sources' disagreement about 2024 appears inherited from their disagreement about 2020. The shortfall means either that the CES's own transitions from 2020 to 2024 and its turnout compress the gap further or that the sources overstate it, and we cannot distinguish the two.
+
+W8 and W9 apply the ANES target to 2024 voters and reach 21.9 and 20.8. It is tempting to read this as doubling the gap and confirming a diagnosis, but it confirms nothing. Among the domain, recalled 2020 vote and 2024 vote have a correlation of 0.93 and 90\% of voters recall a vote for the same party, so these weightings nearly calibrate on the ANES's education gap; with composition matched, the CES and the ANES must then agree. Setting the gap directly to the raked ANES's, with no recalled vote (W7g), gives 23.0, a White gap of 27.9 and a county gradient of 30.9, about what W8 gives. Applied one stage earlier, the same ANES source gives 16.2.
+
+Along the path from W7 to W9 the gap rises almost linearly, about 1.1 points for each 0.1 of $\lambda$. That linearity is close to arithmetic, since recalled vote nearly determines the 2024 vote and the total is fixed. Interpolating within each replicate, the path meets Pew's gap at $\lambda = 0.49$ (95\% interval 0.18 to 0.96) and its White gap at $0.50$ (0.23 to 0.91); it meets the exit poll's at 0.35 and 0.51, VoteCast's at 0.30, Catalist's at 0.09 and 0.05 and the raked ANES's at 1.22 and 1.02. The coincidence at Pew's two values is therefore weak evidence. It is also a match of gaps and not of levels: at $\lambda = 0.5$ White graduates and non-graduates are at 46.7\% and 67.5\%, about 2.8 and 2.9 points above Pew and within 0.3 of the exit poll. The path moves all four groups; moving only White graduates gives 14.3 at $\lambda = 0.5$.
+
+Targets are not free. W10 to W14 raise the education gap but worsen racial comparisons, because fixing recalled vote among White voters with the national total held pushes recalled Trump votes out of other groups (Section~\ref{sec:other}).
+
+\subsection{County groups: what a known answer can say}\label{sec:county}
+
+\begin{table}[t]
+\centering
+\caption{The county gradient (least minus most educated fifth; certified 30.8) and the slope of Trump's share on the county's degree share within states (certified $-0.889$), with errors and bootstrap standard errors, against the individual gap. W2s, W7s, W8s: with each state's certified votes in place of the national split. W7g: W7's raking with the gap set directly to the raked ANES's.}\label{tab:county}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+ & Individual & \multicolumn{3}{c}{Gradient} & \multicolumn{3}{c}{Within-state slope} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Weighting & gap & Estimate & Error & se & Estimate & Error & se \\
+\midrule
+\tabrows{county}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The county gradient responds to the weighting in the direction the individual gap does: it falls from 29.2 under W3 to 27.9 under W7 (paired difference $-1.3$, se 0.4) and rises to 30.1 under W8 (paired difference 2.2, se 0.6), and the ordering holds with 3, 4, 5 and 10 groups. On that much the known answer agrees with the surveys. But it cannot discriminate among the gaps in dispute, for three reasons (Table~\ref{tab:county}).
+
+First, most of the gradient is geography. The most and least educated fifths differ by 31.5 points in degree share, so an individual gap of 11 or 22 points supplies 3.5 or 6.9 of the 30.8 points. Forcing the gap to a grid of values in W7's raking moves the gradient by 0.23 points per point of gap; with a standard error near 1.1, a gradient's 95\% interval corresponds to about $\pm 9$ points of individual gap.
+
+Second, there is a rival explanation. Giving W7 each state's certified votes, with no education-by-past-vote target, raises the gradient by 1.8 points (paired se 0.5) with the gap at 10.2; W8 raises it by 2.2, and the two are not distinguishable (difference 0.4, paired se 0.7). The official weights post-stratify on state and statewide races, and they reproduce the gradient (30.7) with one of the smallest individual gaps; W2 with state votes does the same (30.7) with a gap of 13.7; W8 with state votes overshoots (31.6). The gap at which the path through W7 matches the gradient is 22.4 without state votes and 15.5 with them.
+
+Third, the within-state slope, which removes the state component, does not favor large gaps. The certified slope is $-0.889$; W5 is at $-0.889$, W3 $-0.898$, W12 $-0.895$, W7 $-0.861$ and W8 $-0.928$, all within about 1.1 standard errors of it, while W7g, which sets the gap to the ANES's, is at $-0.957$, about two standard errors away. W7 and W8 differ from each other (paired difference $-0.067$, se 0.018) and the certified value lies between them; the path through W7 matches it at a gap of about 13.7, with similarly wide uncertainty. State-level errors do not separate the transparent weightings either: the mean absolute error in Harris's share across states is 3.6 to 4.0 points for W3 and W6 to W14, and 1.8 under the official weights, which use state results.
+
+\subsection{Other elections}\label{sec:years}
+
+\begin{table}[t]
+\centering
+\caption{The education gap among validated two-party voters, CES against Pew and Catalist (percentage points). CES from the cumulative file; official weights \texttt{vvweight\_post} (2020, 2024) or \texttt{weight\_post} (2012, 2016), standard errors in parentheses with weights fixed. The 2024 figures differ slightly from Table~\ref{tab:main}, whose sample is restricted to citizens with a gender of man or woman and a recalled vote.}\label{tab:years}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{All voters} & \multicolumn{4}{c}{White voters} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Year & CES official & Unweighted & Pew & Catalist & CES official & Unweighted & Pew & Catalist \\
+\midrule
+\tabrows{multiyear}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The distance between the CES and other sources is not stable (Table~\ref{tab:years}). Against Pew, the CES's White gap is short by 8.1 points in 2016, 1.7 in 2020 and 5.1 in 2024; against Catalist it exceeds by 7.6, 6.2 and 0.6. In 2020 the CES was close to Pew and well above Catalist; in 2024 it is at Catalist and well below Pew. An offset estimated in one year would not carry to the next.
+
+The change from 2020 to 2024 is more informative than the levels, because sources that disagree about levels can agree about change. The CES gap falls by 4.7 points (se 1.1) overall and by 6.6 among White voters. Pew shows falls of 1.0 and 3.1, and Catalist of 0.0 and 1.0. In the raw CES data the falls are 4.0 and 6.7, so the narrowing does not come from the weights: among White graduates the raw Trump share rises from 32.9\% to 39.0\%, against 42.4\% to 43.9\% in Pew and 46\% to 49\% in Catalist. The CES guides describe the same panels and steps in both years, and we cannot say what changed. A researcher using the CES alone would report a narrowing of the education gap between these elections that the other two sources do not support.
+
+Under Pew the selection odds ratios of the raw panel favor non-graduates in all three years (White non-graduates and graduates: 1.53 and 1.09 in 2016, 1.66 and 1.50 in 2020, 1.58 and 1.22 in 2024). Under Catalist they favor graduates in 2012 through 2020 and are about equal in 2024. All of them are at or above one.
+
+\subsection{Other comparisons}\label{sec:other}
+
+\begin{table}[t]
+\centering
+\caption{Other comparisons in the two-party Trump share against Pew's validated voters (report pp.~23, 25, 32; percentage points).}\label{tab:other}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+Comparison & Pew & W0 & W3 & W5 & W7 & W8 & W12 & W10 \\
+\midrule
+\tabrows{other}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The problem is wider than education, and education-by-past-vote targets do not solve it (Table~\ref{tab:other}). The gender gap is 9.7 points in Pew and 13 in Catalist; every weighting of ours gives about 5, and the official weights give 7.6, with no improvement from any recalled-vote target. The age gap goes the other way: 8.2 in Pew against 12.8 to 17.2 in the CES. The rural-urban gap is 36.7 in Pew against 30.8 to 33.7. Under W8 and W9 the average absolute difference from Pew across these six comparisons falls, from 4.9 under W7 to 3.8 and 3.7. Under the adult-stage targets it rises, to 5.8 (W12), 7.9 (W10) and 9.6 (W14), and the White-Hispanic gap reaches 18.1 under W10 and 22.0 under W14 against Pew's 7.6. Fixing one comparison through a target can damage another, and a target for a comparison needs checking against the comparisons it was not designed for.
+
+\subsection{The adjusted comparison and robustness}\label{sec:robust}
+
+The average predictive comparison $\hat\Delta$ is 10.5 points under the official weights, 9.6 to 11.1 under W1, W2, W3, W6 and W7, 8.9 to 15.9 under W10 to W14, and 20.9 and 19.9 under W8 and W9. Among White voters the log-odds difference under the official weights is $\hat\beta_1 = 0.57$ (bootstrap se 0.04), between 0.56 and 0.58 under W1 to W3, and 0.51 under W6 and W7. That the adjusted comparison is stable across conventional weightings reflects that they nearly share a log-odds gap (Proposition~\ref{prop}). It does not show the comparison is right. Richer models change it little: with education interacted with all covariates, with state, and with race-by-sex and race-by-age terms, $\hat\Delta$ ranges from 9.8 to 10.5 under W5, 9.6 to 9.7 under W7 and 14.3 to 14.4 under W10.
+
+Several explanations we tested do not account for the results. The voter definition: among self-reported instead of validated voters the W1 gap is 13.7 instead of 14.1 and the White gap 18.3 instead of 17.4, although validation reaches 83\% of self-reported White graduate voters and only 68\% of White non-graduates. Timing: pre-election preferences give a gap of 12.1 and White gap of 16.7 under \texttt{vvweight} among all validated voters, against 10.7 and 15.6 in the post-election report under \texttt{vvweight\_post}; attrition and change in report thus account for one to two points at most. The CPS composition: moving the share of voters without a degree from 55\% to 60\% within racial groups changes W7's gap only from 10.07 to 10.22. Binned residuals \citep{ros2021} of the primary model fall outside two standard errors in 6.8\% of bins ordered by fitted probability and 11.9\% ordered by age, a modest misfit in age that does not change $\hat\Delta$ by more than 0.5 across specifications. Under the official weights the bootstrap standard errors of the coefficients are within $-3\%$ and $+6\%$ of those from \texttt{svyglm}. The Kish design effect within the domain is 1.38 to 1.53 for W1 to W4, 1.67 to 1.80 for W6 to W14 and 2.69 for the official weights.
+
+\section{Discussion}\label{sec:discussion}
+
+What stands on the evidence here is the following. Calibration to a total leaves the error of a log-odds comparison where selection put it. In the 2024 CES, Trump voters are under-represented before vote-based weighting in both White education groups. After calibration the CES's education gap is at the low end of what other sources report: below four sources, by 2 to 12 points, and level with a voter-file model. The same low position holds on party identification and recalled vote, relative to the ANES and the GSS, which gives the comparison with those two probability surveys support from measures other than the 2024 vote.
+
+What does not stand is more specific. We cannot say how large the true gap is. The candidates differ by twelve points; each is calibrated to something or models something; and the difference between them is not sampling error. We cannot say that selection is stronger among non-graduates, since Catalist says the opposite and its education is modeled in a way that plausibly attenuates its gap while the surveys share a possible bias of their own toward engaged respondents. On recalled vote, the ANES panel rules out four-year recollection on the ANES side as the main source of the difference, but we do not yet know when the CES's values were collected, so we cannot exclude measurement on the CES side. Nor does a target for education by past vote confirm a diagnosis or show that the gap doubles: that figure comes from nearly calibrating to the ANES. With targets applied to adult citizens the CES gives 9 to 16 points, in the order of the sources' own views of the 2020 comparison.
+
+For users of opt-in panels the practical conclusions are these. Read selection before calibration: a cell's error after calibration is not evidence about that cell. Do not treat agreement with totals as evidence about comparisons, nor the stability of a regression-adjusted estimate across weightings, since calibration keeps the log-odds gap. Report a comparison together with the external comparison it assumes, and show how it moves across the available ones; we think that a statement such as ``10 points with no outside target, 9 to 10 with Catalist's or the exit poll's 2020 comparison, 14 to 16 with Pew's, the GSS's or the ANES's'' is more honest than any single figure. Check what any target does to other comparisons. List what each benchmark is calibrated to before calling it independent, and do not stop at sources that agree with one another. Compute the discriminating power of a known-answer check by moving the quantity of interest and reading the response; a check that a wide range of answers passes does not support any of them. And check changes as well as levels, where sources that disagree about levels may agree.
+
+Several limitations remain. All of W8 to W14 and much of the diagnostic work are exploratory, as stated above. W10 to W14 rely on targets that are themselves calibrated by common odds, so they inherit the assumption they are meant to relax, and the exit poll and Catalist carry no sampling error here. The first-order formula is an approximation, used here among White voters, where composition does not enter. Pew's subgroup errors are approximations; we have asked Pew for its figures. VoteCast and the exit poll come from secondary reports. The bootstrap holds the official weights fixed. This is one panel, with one comparison examined closely; we extend to other comparisons and years only through published figures. Two measurements could settle more: the date of the CES profile measure of past vote, about which we have written to the CES, and a voter-file model with measured rather than modeled education.
+
+\section*{Reproducibility}
+
+All analyses use R 4.6.1 and the \texttt{survey} package \citep{lumley2010}. With \texttt{set.seed(507)}, the following scripts, run from the repository root in this order, reproduce the results from the public CES, ACS, CPS, MEDSL, GSS and ANES files and from the published figures recorded in the code; the ANES files are downloaded after accepting its terms of use, and the MEDSL county file after a guestbook entry. Re-running the main analysis after adding W10 to W14 reproduced every earlier statistic of W0 to W9 exactly.
+\begin{itemize}
+\item \texttt{R/external\_benchmarks\_2024.R} (ANES and GSS estimates and target replicates, ANES validated voters and panel recall, PUMS and CPS targets);
+\item \texttt{R/ces2024\_main\_analysis.R} (estimates, bootstrap, diagnostics, Figure~\ref{fig:main});
+\item \texttt{R/ces2024\_selection.R} (Tables~\ref{tab:cells} and \ref{tab:recall}, robustness);
+\item \texttt{R/ces2024\_weight\_attribution.R} (attribution, $\lambda$, the comparison with each source's own gap, Figure~\ref{fig:targets});
+\item \texttt{R/ces2024\_county\_truth.R} (Tables~\ref{tab:recallcounty} and \ref{tab:county});
+\item \texttt{R/ces\_multiyear\_replication.R} (Table~\ref{tab:years});
+\item \texttt{R/paper\_tables.R} (writes every table in \texttt{paper/tables/} from the saved results).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+
+\section{Sample and coding}\label{app:sample}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Step & $n$ \\
+\midrule
+\tabrows{flow}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among validated voters in the adult-citizen sample, \texttt{CC24\_410} is missing for 0.53\% and \texttt{urbancity} is ``other'' or missing for 0.51\%; education, birth year, gender, race and the official weight have no missing values. Codes: \texttt{CC24\_410} 1 Harris, 2 Trump; \texttt{TS\_g2024} 1--6 voted, 7 did not vote, missing for no match; \texttt{educ} 1 no high school, 2 high school graduate, 3 some college, 4 two-year, 5 four-year, 6 post-graduate; \texttt{urbancity} 1 city, 2 suburb, 3 town, 4 rural, 5 other. Under \texttt{vvweight\_post}, our estimates of the vote by education among validated voters (high school or less: Harris 40.9\%, Trump 57.7\%; some college: 47.5\%, 50.4\%; college graduate: 50.9\%, 47.2\%; post-graduate: 60.7\%, 37.2\%) match the table on p.~25 of the guide to within 0.7 points.
+
+\section{Model specification}\label{app:spec}
+
+\begin{table}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Specification & Parameters & $\hat\Delta$ & AIC (unweighted) & CV log score & Binned outside, age \\
+\midrule
+\tabrows{spec}
+\bottomrule
+\end{tabular}}
+
+\smallskip
+\parbox{0.92\linewidth}{\footnotesize All fits use the official weights. The cross-validated log score is the weighted mean log predictive density per voter over five folds.}
+\end{table}
+
+\section{What in the official weights lowers the gap}\label{app:attr}
+
+\begin{table}[ht]
+\centering
+\caption{Raw education gap after re-raking W3 to the W5 (official) distribution of one or several variables and to the certified split (percentage points).}\label{tab:attr}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+Distribution taken from the official weights & Gap & White gap \\
+\midrule
+\tabrows{attr}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+No single margin of the official weights moves the gap from its W3 value by more than 1.6 points, and the recalled 2020 vote margin moves it up (Table~\ref{tab:attr}). Joint distributions do the work: education by race lowers the gap to 11.6 and education by recalled 2020 vote to 11.5. W3 is the less accurate on education by race: it puts 58\% of Black and 55\% of Hispanic voters among non-graduates, against 61\% and 65\% with the PUMS joint distribution (W6), 65\% and 66\% in the CPS and 71\% and 76\% under the official weights. What matters for the overall gap is the difference in racial composition between the education groups, and on that measure the official weights and the CPS are close while W3 has the wrong sign: non-White voters are 26\% of non-graduates and 28\% of graduates under W3, 29\% and 22\% under W5, and 32\% and 26\% in the CPS. Re-raking the official weights to the CPS education-by-race composition and the certified split leaves the gap at 10.5. Under the official weights 5.5\% of 2024 voters recall not voting in 2020, against 15.0\% under W3; among the ANES's validated 2024 voters, 12.8\% recall not voting in 2020 and 16.5\% have no 2020 vote on the voter file, and Pew's turnout rates among 2020 voters (85\% and 89\%) imply at least about 13\%, so the official figure looks too low.
+
+\section{Recalled vote after calibration: CES against the ANES}\label{app:decomp}
+
+\begin{table}[ht]
+\centering
+\caption{Recalled 2020 vote of White 2024 Harris and Trump voters by education: share recalling each vote and 2024 two-party Trump share among them (percent). ANES weight raked to certified 2020 and 2024 votes, with design-based standard errors; CES under W6 and the official weights (W5). Lower panel: the CES minus ANES difference in the group's Trump share and its two parts in the symmetric decomposition of \citet{kitagawa1955} (percentage points); standard errors of the totals combine the CES bootstrap and the ANES design.}\label{tab:decomp}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+ & & \multicolumn{3}{c}{Share recalling the vote} & \multicolumn{3}{c}{2024 Trump share} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Group & Recalled 2020 vote & ANES & W6 & W5 & ANES & W6 & W5 \\
+\midrule
+\tabrows{decomp_upper}
+\midrule
+ & & \multicolumn{3}{c}{W6 minus ANES} & \multicolumn{3}{c}{W5 minus ANES} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+ & & Total & Composition & Within & Total & Composition & Within \\
+\midrule
+\tabrows{decomp_lower}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:decomp} gives the comparison behind the reading we question in Section~\ref{sec:recall}. After calibration, the difference from the raked ANES among White graduates is mainly in recalled-vote composition (8.1 of 6.5 points under W6, the within part being $-1.6$). This does not show that voters with the same recalled vote behave alike in both surveys in every group: among White non-graduates the within part ($-3.4$) is as large as the composition part ($-3.1$), driven by those recalling no 2020 vote, of whom 55.4\% chose Trump under W6 and 74.9\% in the ANES. Since recalled vote nearly determines the 2024 vote, a difference in the Trump share of a group will show up in composition almost by definition, so the decomposition adds little evidence on its own.
+
+\end{document}

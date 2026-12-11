@@ -1,0 +1,113 @@
+## Check 2: units
+- Rows: 60,000 (one row per respondent; 694 columns in the file)
+- Took post-election wave (tookpost == 2): 49,432
+- Matched to a TargetSmart registration record (TS_voterstatus non-missing): 39,800
+- Validated 2024 general voters (TS_g2024 in 1-6): 36,448
+- ... who also answered CC24_410: 33,134
+- ... and reported Harris or Trump: 31,834
+- ... and have vvweight_post (analysis sample): 31,834
+- Kish effective n of analysis sample under vvweight_post: 11841
+
+## Check 3: missingness (%)
+
+| variable | pct_missing_all_60000 | pct_missing_post_wave | pct_missing_validated_post |
+|---|---|---|---|
+| CC24_410 | 26.98 | 11.37 | 0.59 |
+| TS_g2024 | 33.67 | 27.18 | 0.00 |
+| vvweight_post | 40.01 | 27.18 | 0.00 |
+| TS_state | 33.69 | 27.21 | 0.05 |
+| birthyr |  0.00 |  0.00 | 0.00 |
+| gender4 |  0.00 |  0.00 | 0.00 |
+| educ |  0.00 |  0.00 | 0.00 |
+| race |  0.00 |  0.00 | 0.00 |
+| urbancity |  0.00 |  0.00 | 0.00 |
+
+- Over 20% missing among all rows: CC24_410, TS_g2024, vvweight_post, TS_state
+- Over 20% missing among validated voters in the post wave: none
+- gender4 outside Man/Woman (set to NA for `female`): 554
+
+CC24_410 among validated voters in the post wave:
+
+| CC24_410 | n |
+|---|---|
+| 1 | 18,138 |
+| 2 | 13,696 |
+| 3 |    134 |
+| 4 |    279 |
+| 5 |     64 |
+| 6 |    222 |
+| 8 |    408 |
+| 9 |    193 |
+| NA |    196 |
+
+## Check 4a: Harris share of the two-party presidential vote among validated voters
+Weighted = vvweight_post (svydesign(ids = ~1)); state = TS_state (state of the validated vote record).
+
+| TS_state | n | unweighted | unweighted_se | weighted | weighted_se | certified | err_weighted | err_unweighted |
+|---|---|---|---|---|---|---|---|---|
+| National | 31,834 | 0.5698 | 0.0028 | 0.4914 | 0.0046 | 0.4925 | -0.0011 | 0.0773 |
+| PA |  1,818 | 0.5462 | 0.0117 | 0.5056 | 0.0174 | 0.4914 |  0.0142 | 0.0548 |
+| MI |  1,134 | 0.5970 | 0.0146 | 0.4752 | 0.0223 | 0.4928 | -0.0175 | 0.1042 |
+| WI |    756 | 0.5926 | 0.0179 | 0.5067 | 0.0278 | 0.4956 |  0.0110 | 0.0970 |
+| GA |    988 | 0.5648 | 0.0158 | 0.4535 | 0.0283 | 0.4890 | -0.0354 | 0.0758 |
+| AZ |    851 | 0.4912 | 0.0171 | 0.4651 | 0.0291 | 0.4721 | -0.0070 | 0.0191 |
+| NC |  1,033 | 0.5460 | 0.0155 | 0.4765 | 0.0263 | 0.4837 | -0.0072 | 0.0623 |
+| NV |    357 | 0.6050 | 0.0259 | 0.5197 | 0.0451 | 0.4842 |  0.0355 | 0.1208 |
+| CA |  2,418 | 0.6737 | 0.0095 | 0.6198 | 0.0172 | 0.6040 |  0.0158 | 0.0697 |
+| TX |  2,211 | 0.5029 | 0.0106 | 0.4206 | 0.0186 | 0.4306 | -0.0100 | 0.0723 |
+| FL |  2,404 | 0.5191 | 0.0102 | 0.4396 | 0.0172 | 0.4339 |  0.0057 | 0.0852 |
+
+- Certified national two-party Harris share (MEDSL, 51 units incl. DC): 0.4925
+- Across all 51 states in TS_state: mean |error| weighted = 0.0179, unweighted = 0.0909; mean signed error weighted = 0.0026, unweighted = 0.0907
+- States where certified share is inside weighted estimate +/- 1.96 SE: 51 of 51
+
+## Check 4b: survey-weighted logistic regression, trump ~ age + female + ba_plus + race5 + urban
+Population: validated 2024 general-election voters who reported a Harris or Trump vote; weights vvweight_post.
+
+```
+
+Call:
+svyglm(formula = trump ~ age + female + ba_plus + race5 + urban, 
+    design = des, family = quasibinomial())
+
+Survey design:
+svydesign(ids = ~1, weights = ~vvweight_post, data = an)
+
+Coefficients:
+               Estimate Std. Error t value Pr(>|t|)    
+(Intercept)   -0.215608   0.099547  -2.166  0.03033 *  
+age            0.014839   0.001422  10.439  < 2e-16 ***
+female        -0.312051   0.040596  -7.687 1.55e-14 ***
+ba_plus       -0.457693   0.039767 -11.509  < 2e-16 ***
+race5Black    -1.843946   0.122241 -15.084  < 2e-16 ***
+race5Hispanic -0.550917   0.103127  -5.342 9.25e-08 ***
+race5Asian    -0.747349   0.132032  -5.660 1.52e-08 ***
+race5Other    -0.206762   0.116711  -1.772  0.07648 .  
+urbanCity     -0.341252   0.054664  -6.243 4.36e-10 ***
+urbanTown      0.187606   0.060547   3.098  0.00195 ** 
+urbanRural     0.592114   0.052518  11.275  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasibinomial family taken to be 1.002959)
+
+Number of Fisher Scoring iterations: 4
+
+```
+
+| term | estimate | se | odds_ratio | or_lo | or_hi |
+|---|---|---|---|---|---|
+| (Intercept) | -0.2156 | 0.0995 | 0.8061 | 0.6632 | 0.9797 |
+| age |  0.0148 | 0.0014 | 1.0150 | 1.0121 | 1.0178 |
+| female | -0.3121 | 0.0406 | 0.7319 | 0.6760 | 0.7926 |
+| ba_plus | -0.4577 | 0.0398 | 0.6327 | 0.5853 | 0.6840 |
+| race5Black | -1.8439 | 0.1222 | 0.1582 | 0.1245 | 0.2010 |
+| race5Hispanic | -0.5509 | 0.1031 | 0.5764 | 0.4709 | 0.7055 |
+| race5Asian | -0.7473 | 0.1320 | 0.4736 | 0.3656 | 0.6135 |
+| race5Other | -0.2068 | 0.1167 | 0.8132 | 0.6469 | 1.0222 |
+| urbanCity | -0.3413 | 0.0547 | 0.7109 | 0.6387 | 0.7913 |
+| urbanTown |  0.1876 | 0.0605 | 1.2064 | 1.0714 | 1.3584 |
+| urbanRural |  0.5921 | 0.0525 | 1.8078 | 1.6310 | 2.0038 |
+
+- n used: 31507
+

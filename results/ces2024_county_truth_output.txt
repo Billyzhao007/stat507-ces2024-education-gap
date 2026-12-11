@@ -1,0 +1,316 @@
+# CES 2024: county-group Trump shares against certified county returns
+
+- Counties used: 2988; they hold 0.9671 of the certified two-party vote and 0.9635 of CES domain respondents
+- States left out: AK, CT, MO
+
+| state_po | vote_cov | resp_cov |
+|---|---|---|
+| AK | 0.0725 | 0.3676 |
+| CT | 0.0000 | 0.0000 |
+| MO | 0.9587 | 1.0000 |
+
+- States whose county sums differ from the certified state returns by more than 0.1%:
+
+| state_po | harris | trump | harris_state | trump_state | rel_diff |
+|---|---|---|---|---|---|
+| ME | 430,342 | 376,991 | 435,652 | 377,977 | 0.0122 |
+| RI | 283,750 | 214,291 | 285,156 | 214,406 | 0.0049 |
+
+- Bootstrap: B = 500, 6 cores
+
+## Known answers: education groups of counties (certified returns, ACS five-year education)
+
+| group | counties | degree_share_min | degree_share_max | vote_share | trump_2p |
+|---|---|---|---|---|---|
+| 1 | 1,884 | 0.0000 | 0.2311 | 0.1999 | 0.6773 |
+| 2 |   592 | 0.2311 | 0.3060 | 0.1995 | 0.5677 |
+| 3 |   229 | 0.3060 | 0.3542 | 0.1983 | 0.4995 |
+| 4 |   141 | 0.3543 | 0.4171 | 0.2016 | 0.4208 |
+| 5 |   142 | 0.4172 | 0.7780 | 0.2007 | 0.3693 |
+
+- gradient (least minus most educated group): 0.3079; Trump two-party share in covered counties: 0.5066
+
+## CES estimates and errors by weighting (bootstrap se; z = error / se)
+
+| statistic | truth | weighting | estimate | error | se | z |
+|---|---|---|---|---|---|---|
+| county_group_1 | 0.6773 | unweighted | 0.5697 | -0.1075 | 0.0064 | -16.7267 |
+| county_group_1 | 0.6773 | demo | 0.5570 | -0.1202 | 0.0076 | -15.8485 |
+| county_group_1 | 0.6773 | demo_v20 | 0.6118 | -0.0655 | 0.0073 |  -9.0100 |
+| county_group_1 | 0.6773 | demo_v20_cal | 0.6545 | -0.0228 | 0.0066 |  -3.4683 |
+| county_group_1 | 0.6773 | demo_v20_pew | 0.6556 | -0.0217 | 0.0069 |  -3.1444 |
+| county_group_1 | 0.6773 | ces | 0.6668 | -0.0104 | 0.0095 |  -1.0990 |
+| county_group_1 | 0.6773 | pums_v20_cal | 0.6501 | -0.0272 | 0.0070 |  -3.9111 |
+| county_group_1 | 0.6773 | pums_cps | 0.6485 | -0.0288 | 0.0072 |  -4.0145 |
+| county_group_1 | 0.6773 | pums_cps_v20 | 0.6600 | -0.0172 | 0.0073 |  -2.3562 |
+| county_group_1 | 0.6773 | pums_cps_v20w | 0.6613 | -0.0159 | 0.0073 |  -2.1871 |
+| county_group_1 | 0.6773 | adult_gss | 0.6574 | -0.0198 | 0.0078 |  -2.5321 |
+| county_group_1 | 0.6773 | adult_anes | 0.6573 | -0.0199 | 0.0074 |  -2.6974 |
+| county_group_1 | 0.6773 | adult_pew20 | 0.6541 | -0.0232 | 0.0074 |  -3.1406 |
+| county_group_1 | 0.6773 | adult_catalist20 | 0.6478 | -0.0295 | 0.0072 |  -4.1044 |
+| county_group_1 | 0.6773 | adult_exit20 | 0.6541 | -0.0231 | 0.0072 |  -3.2119 |
+| county_group_1 | 0.6773 | w2_state | 0.6615 | -0.0158 | 0.0063 |  -2.5050 |
+| county_group_1 | 0.6773 | w7_state | 0.6583 | -0.0189 | 0.0068 |  -2.8058 |
+| county_group_1 | 0.6773 | w8_state | 0.6683 | -0.0090 | 0.0069 |  -1.3042 |
+| county_group_1 | 0.6773 | w7_anes_gap | 0.6631 | -0.0141 | 0.0071 |  -1.9836 |
+| county_group_2 | 0.5677 | unweighted | 0.4843 | -0.0834 | 0.0059 | -14.2045 |
+| county_group_2 | 0.5677 | demo | 0.4642 | -0.1035 | 0.0069 | -14.9206 |
+| county_group_2 | 0.5677 | demo_v20 | 0.5216 | -0.0461 | 0.0070 |  -6.5618 |
+| county_group_2 | 0.5677 | demo_v20_cal | 0.5674 | -0.0003 | 0.0065 |  -0.0468 |
+| county_group_2 | 0.5677 | demo_v20_pew | 0.5660 | -0.0017 | 0.0072 |  -0.2359 |
+| county_group_2 | 0.5677 | ces | 0.5757 |  0.0080 | 0.0099 |   0.8088 |
+| county_group_2 | 0.5677 | pums_v20_cal | 0.5648 | -0.0029 | 0.0069 |  -0.4262 |
+| county_group_2 | 0.5677 | pums_cps | 0.5636 | -0.0041 | 0.0072 |  -0.5632 |
+| county_group_2 | 0.5677 | pums_cps_v20 | 0.5697 |  0.0021 | 0.0072 |   0.2858 |
+| county_group_2 | 0.5677 | pums_cps_v20w | 0.5689 |  0.0012 | 0.0071 |   0.1685 |
+| county_group_2 | 0.5677 | adult_gss | 0.5677 |  0.0000 | 0.0074 |  -0.0034 |
+| county_group_2 | 0.5677 | adult_anes | 0.5676 | -0.0001 | 0.0073 |  -0.0152 |
+| county_group_2 | 0.5677 | adult_pew20 | 0.5661 | -0.0016 | 0.0072 |  -0.2171 |
+| county_group_2 | 0.5677 | adult_catalist20 | 0.5634 | -0.0043 | 0.0072 |  -0.5993 |
+| county_group_2 | 0.5677 | adult_exit20 | 0.5666 | -0.0011 | 0.0072 |  -0.1517 |
+| county_group_2 | 0.5677 | w2_state | 0.5717 |  0.0040 | 0.0063 |   0.6293 |
+| county_group_2 | 0.5677 | w7_state | 0.5699 |  0.0022 | 0.0070 |   0.3104 |
+| county_group_2 | 0.5677 | w8_state | 0.5748 |  0.0071 | 0.0070 |   1.0196 |
+| county_group_2 | 0.5677 | w7_anes_gap | 0.5695 |  0.0018 | 0.0073 |   0.2445 |
+| county_group_3 | 0.4995 | unweighted | 0.4161 | -0.0834 | 0.0063 | -13.2619 |
+| county_group_3 | 0.4995 | demo | 0.3899 | -0.1096 | 0.0072 | -15.1717 |
+| county_group_3 | 0.4995 | demo_v20 | 0.4503 | -0.0492 | 0.0074 |  -6.6074 |
+| county_group_3 | 0.4995 | demo_v20_cal | 0.4962 | -0.0032 | 0.0072 |  -0.4510 |
+| county_group_3 | 0.4995 | demo_v20_pew | 0.4946 | -0.0049 | 0.0076 |  -0.6403 |
+| county_group_3 | 0.4995 | ces | 0.4753 | -0.0241 | 0.0104 |  -2.3226 |
+| county_group_3 | 0.4995 | pums_v20_cal | 0.4976 | -0.0019 | 0.0075 |  -0.2501 |
+| county_group_3 | 0.4995 | pums_cps | 0.4977 | -0.0018 | 0.0077 |  -0.2326 |
+| county_group_3 | 0.4995 | pums_cps_v20 | 0.4973 | -0.0022 | 0.0076 |  -0.2953 |
+| county_group_3 | 0.4995 | pums_cps_v20w | 0.4957 | -0.0038 | 0.0076 |  -0.4995 |
+| county_group_3 | 0.4995 | adult_gss | 0.4936 | -0.0059 | 0.0079 |  -0.7459 |
+| county_group_3 | 0.4995 | adult_anes | 0.4939 | -0.0056 | 0.0077 |  -0.7252 |
+| county_group_3 | 0.4995 | adult_pew20 | 0.4970 | -0.0025 | 0.0077 |  -0.3177 |
+| county_group_3 | 0.4995 | adult_catalist20 | 0.4977 | -0.0018 | 0.0077 |  -0.2330 |
+| county_group_3 | 0.4995 | adult_exit20 | 0.4961 | -0.0034 | 0.0078 |  -0.4327 |
+| county_group_3 | 0.4995 | w2_state | 0.4935 | -0.0060 | 0.0066 |  -0.9132 |
+| county_group_3 | 0.4995 | w7_state | 0.4942 | -0.0053 | 0.0069 |  -0.7752 |
+| county_group_3 | 0.4995 | w8_state | 0.4925 | -0.0070 | 0.0067 |  -1.0317 |
+| county_group_3 | 0.4995 | w7_anes_gap | 0.4986 | -0.0009 | 0.0078 |  -0.1129 |
+| county_group_4 | 0.4208 | unweighted | 0.3645 | -0.0563 | 0.0063 |  -8.9498 |
+| county_group_4 | 0.4208 | demo | 0.3386 | -0.0821 | 0.0072 | -11.3854 |
+| county_group_4 | 0.4208 | demo_v20 | 0.3920 | -0.0287 | 0.0078 |  -3.6977 |
+| county_group_4 | 0.4208 | demo_v20_cal | 0.4367 |  0.0160 | 0.0072 |   2.2187 |
+| county_group_4 | 0.4208 | demo_v20_pew | 0.4344 |  0.0136 | 0.0076 |   1.7921 |
+| county_group_4 | 0.4208 | ces | 0.4326 |  0.0118 | 0.0113 |   1.0429 |
+| county_group_4 | 0.4208 | pums_v20_cal | 0.4414 |  0.0206 | 0.0078 |   2.6497 |
+| county_group_4 | 0.4208 | pums_cps | 0.4407 |  0.0200 | 0.0079 |   2.5343 |
+| county_group_4 | 0.4208 | pums_cps_v20 | 0.4379 |  0.0171 | 0.0081 |   2.1233 |
+| county_group_4 | 0.4208 | pums_cps_v20w | 0.4368 |  0.0160 | 0.0079 |   2.0238 |
+| county_group_4 | 0.4208 | adult_gss | 0.4359 |  0.0151 | 0.0081 |   1.8729 |
+| county_group_4 | 0.4208 | adult_anes | 0.4369 |  0.0161 | 0.0079 |   2.0343 |
+| county_group_4 | 0.4208 | adult_pew20 | 0.4376 |  0.0168 | 0.0080 |   2.1093 |
+| county_group_4 | 0.4208 | adult_catalist20 | 0.4408 |  0.0200 | 0.0078 |   2.5544 |
+| county_group_4 | 0.4208 | adult_exit20 | 0.4339 |  0.0131 | 0.0078 |   1.6768 |
+| county_group_4 | 0.4208 | w2_state | 0.4351 |  0.0143 | 0.0065 |   2.2188 |
+| county_group_4 | 0.4208 | w7_state | 0.4369 |  0.0161 | 0.0069 |   2.3239 |
+| county_group_4 | 0.4208 | w8_state | 0.4341 |  0.0133 | 0.0072 |   1.8615 |
+| county_group_4 | 0.4208 | w7_anes_gap | 0.4348 |  0.0140 | 0.0080 |   1.7475 |
+| county_group_5 | 0.3693 | unweighted | 0.2995 | -0.0698 | 0.0059 | -11.7501 |
+| county_group_5 | 0.3693 | demo | 0.2723 | -0.0971 | 0.0064 | -15.2466 |
+| county_group_5 | 0.3693 | demo_v20 | 0.3210 | -0.0484 | 0.0069 |  -7.0084 |
+| county_group_5 | 0.3693 | demo_v20_cal | 0.3623 | -0.0070 | 0.0069 |  -1.0209 |
+| county_group_5 | 0.3693 | demo_v20_pew | 0.3594 | -0.0099 | 0.0073 |  -1.3627 |
+| county_group_5 | 0.3693 | ces | 0.3594 | -0.0099 | 0.0103 |  -0.9633 |
+| county_group_5 | 0.3693 | pums_v20_cal | 0.3657 | -0.0036 | 0.0072 |  -0.4984 |
+| county_group_5 | 0.3693 | pums_cps | 0.3696 |  0.0003 | 0.0074 |   0.0383 |
+| county_group_5 | 0.3693 | pums_cps_v20 | 0.3593 | -0.0100 | 0.0078 |  -1.2922 |
+| county_group_5 | 0.3693 | pums_cps_v20w | 0.3611 | -0.0082 | 0.0078 |  -1.0467 |
+| county_group_5 | 0.3693 | adult_gss | 0.3622 | -0.0071 | 0.0081 |  -0.8785 |
+| county_group_5 | 0.3693 | adult_anes | 0.3617 | -0.0076 | 0.0078 |  -0.9672 |
+| county_group_5 | 0.3693 | adult_pew20 | 0.3645 | -0.0048 | 0.0075 |  -0.6425 |
+| county_group_5 | 0.3693 | adult_catalist20 | 0.3705 |  0.0011 | 0.0074 |   0.1527 |
+| county_group_5 | 0.3693 | adult_exit20 | 0.3666 | -0.0027 | 0.0074 |  -0.3700 |
+| county_group_5 | 0.3693 | w2_state | 0.3542 | -0.0151 | 0.0062 |  -2.4507 |
+| county_group_5 | 0.3693 | w7_state | 0.3611 | -0.0082 | 0.0066 |  -1.2318 |
+| county_group_5 | 0.3693 | w8_state | 0.3522 | -0.0172 | 0.0070 |  -2.4423 |
+| county_group_5 | 0.3693 | w7_anes_gap | 0.3538 | -0.0155 | 0.0074 |  -2.1000 |
+| gradient | 0.3079 | unweighted | 0.2702 | -0.0377 | 0.0087 |  -4.3550 |
+| gradient | 0.3079 | demo | 0.2847 | -0.0232 | 0.0098 |  -2.3745 |
+| gradient | 0.3079 | demo_v20 | 0.2908 | -0.0171 | 0.0100 |  -1.7119 |
+| gradient | 0.3079 | demo_v20_cal | 0.2922 | -0.0157 | 0.0100 |  -1.5653 |
+| gradient | 0.3079 | demo_v20_pew | 0.2962 | -0.0117 | 0.0107 |  -1.0929 |
+| gradient | 0.3079 | ces | 0.3074 | -0.0005 | 0.0135 |  -0.0390 |
+| gradient | 0.3079 | pums_v20_cal | 0.2843 | -0.0236 | 0.0106 |  -2.2221 |
+| gradient | 0.3079 | pums_cps | 0.2789 | -0.0291 | 0.0109 |  -2.6617 |
+| gradient | 0.3079 | pums_cps_v20 | 0.3007 | -0.0072 | 0.0117 |  -0.6119 |
+| gradient | 0.3079 | pums_cps_v20w | 0.3002 | -0.0078 | 0.0117 |  -0.6630 |
+| gradient | 0.3079 | adult_gss | 0.2952 | -0.0127 | 0.0124 |  -1.0272 |
+| gradient | 0.3079 | adult_anes | 0.2956 | -0.0123 | 0.0117 |  -1.0528 |
+| gradient | 0.3079 | adult_pew20 | 0.2896 | -0.0184 | 0.0114 |  -1.6165 |
+| gradient | 0.3079 | adult_catalist20 | 0.2773 | -0.0306 | 0.0110 |  -2.7938 |
+| gradient | 0.3079 | adult_exit20 | 0.2875 | -0.0204 | 0.0109 |  -1.8646 |
+| gradient | 0.3079 | w2_state | 0.3073 | -0.0006 | 0.0093 |  -0.0682 |
+| gradient | 0.3079 | w7_state | 0.2972 | -0.0108 | 0.0099 |  -1.0817 |
+| gradient | 0.3079 | w8_state | 0.3161 |  0.0082 | 0.0107 |   0.7657 |
+| gradient | 0.3079 | w7_anes_gap | 0.3093 |  0.0014 | 0.0109 |   0.1296 |
+| topline_trump | 0.5066 | unweighted | 0.4309 | -0.0757 | 0.0028 | -27.4918 |
+| topline_trump | 0.5066 | demo | 0.4052 | -0.1014 | 0.0031 | -32.3486 |
+| topline_trump | 0.5066 | demo_v20 | 0.4608 | -0.0459 | 0.0028 | -16.3697 |
+| topline_trump | 0.5066 | demo_v20_cal | 0.5066 | -0.0001 | 0.0006 |  -0.1165 |
+| topline_trump | 0.5066 | demo_v20_pew | 0.5065 | -0.0001 | 0.0006 |  -0.1813 |
+| topline_trump | 0.5066 | ces | 0.5096 |  0.0030 | 0.0047 |   0.6412 |
+| topline_trump | 0.5066 | pums_v20_cal | 0.5067 |  0.0001 | 0.0006 |   0.0898 |
+| topline_trump | 0.5066 | pums_cps | 0.5065 | -0.0001 | 0.0006 |  -0.2332 |
+| topline_trump | 0.5066 | pums_cps_v20 | 0.5067 |  0.0001 | 0.0006 |   0.1327 |
+| topline_trump | 0.5066 | pums_cps_v20w | 0.5067 |  0.0000 | 0.0006 |   0.0704 |
+| topline_trump | 0.5066 | adult_gss | 0.5062 | -0.0004 | 0.0006 |  -0.6615 |
+| topline_trump | 0.5066 | adult_anes | 0.5063 | -0.0003 | 0.0006 |  -0.5121 |
+| topline_trump | 0.5066 | adult_pew20 | 0.5064 | -0.0002 | 0.0006 |  -0.3485 |
+| topline_trump | 0.5066 | adult_catalist20 | 0.5065 | -0.0002 | 0.0006 |  -0.2522 |
+| topline_trump | 0.5066 | adult_exit20 | 0.5062 | -0.0004 | 0.0006 |  -0.7011 |
+| topline_trump | 0.5066 | w2_state | 0.5066 | -0.0001 | 0.0000 |  -2.0626 |
+| topline_trump | 0.5066 | w7_state | 0.5065 | -0.0001 | 0.0001 |  -1.5780 |
+| topline_trump | 0.5066 | w8_state | 0.5065 | -0.0001 | 0.0001 |  -1.4941 |
+| topline_trump | 0.5066 | w7_anes_gap | 0.5065 | -0.0001 | 0.0006 |  -0.1345 |
+
+## Individual-level raw education gap within each county group (no known answer)
+
+| weighting | gap_raw_in_group_1 | gap_raw_in_group_2 | gap_raw_in_group_3 | gap_raw_in_group_4 | gap_raw_in_group_5 | n |
+|---|---|---|---|---|---|---|
+| unweighted | 0.1003 | 0.0807 | 0.0894 | 0.0924 | 0.1076 | 30,491 |
+| demo | 0.1280 | 0.0877 | 0.0963 | 0.1002 | 0.1122 | 30,491 |
+| demo_v20 | 0.1162 | 0.0757 | 0.0899 | 0.0944 | 0.1056 | 30,491 |
+| demo_v20_cal | 0.1115 | 0.0746 | 0.0909 | 0.0974 | 0.1116 | 30,491 |
+| demo_v20_pew | 0.1297 | 0.0934 | 0.1096 | 0.1154 | 0.1281 | 30,491 |
+| ces | 0.0922 | 0.0607 | 0.0459 | 0.0515 | 0.0751 | 30,491 |
+| pums_v20_cal | 0.0919 | 0.0619 | 0.0709 | 0.0840 | 0.0925 | 30,491 |
+| pums_cps | 0.0854 | 0.0475 | 0.0535 | 0.0699 | 0.0795 | 30,491 |
+| pums_cps_v20 | 0.2019 | 0.1661 | 0.1756 | 0.1812 | 0.1925 | 30,491 |
+| pums_cps_v20w | 0.1952 | 0.1532 | 0.1625 | 0.1669 | 0.1831 | 30,491 |
+| adult_gss | 0.1337 | 0.0898 | 0.0938 | 0.1112 | 0.1211 | 30,491 |
+| adult_anes | 0.1515 | 0.1104 | 0.1120 | 0.1253 | 0.1341 | 30,491 |
+| adult_pew20 | 0.1220 | 0.0850 | 0.0887 | 0.1023 | 0.1113 | 30,491 |
+| adult_catalist20 | 0.0777 | 0.0393 | 0.0452 | 0.0628 | 0.0724 | 30,491 |
+| adult_exit20 | 0.0909 | 0.0496 | 0.0504 | 0.0717 | 0.0803 | 30,491 |
+| w2_state | 0.1125 | 0.0735 | 0.0910 | 0.0956 | 0.1147 | 30,491 |
+| w7_state | 0.0856 | 0.0460 | 0.0530 | 0.0666 | 0.0820 | 30,491 |
+| w8_state | 0.1997 | 0.1640 | 0.1745 | 0.1771 | 0.1926 | 30,491 |
+| w7_anes_gap | 0.2075 | 0.1784 | 0.1849 | 0.1970 | 0.2030 | 30,491 |
+
+## Rival explanation: individual gaps, gradient and slopes by weighting
+
+w2_state, w7_state, w8_state: W2, W7, W8 with each state's certified vote in place of the national split; w7_anes_gap: W7's raking with the gap set directly to the ANES's, no recalled vote
+
+- truth: gradient 0.3079, slope on county degree share -0.9918, within states -0.8886
+
+| weighting | gap_raw | gap_white | gradient | gradient_se | gradient_error | fe_slope | fe_slope_se | fe_slope_error | raw_slope |
+|---|---|---|---|---|---|---|---|---|---|
+| unweighted | 0.1269 | 0.1470 | 0.2702 | 0.0087 | -0.0377 | -0.8123 | 0.0268 |  0.0763 | -0.8684 |
+| demo | 0.1414 | 0.1739 | 0.2847 | 0.0098 | -0.0232 | -0.8635 | 0.0295 |  0.0251 | -0.9055 |
+| demo_v20 | 0.1335 | 0.1642 | 0.2908 | 0.0100 | -0.0171 | -0.8895 | 0.0302 | -0.0009 | -0.9306 |
+| demo_v20_cal | 0.1345 | 0.1622 | 0.2922 | 0.0100 | -0.0157 | -0.8984 | 0.0306 | -0.0098 | -0.9406 |
+| demo_v20_pew | 0.1531 | 0.1809 | 0.2962 | 0.0107 | -0.0117 | -0.9169 | 0.0337 | -0.0283 | -0.9546 |
+| ces | 0.1094 | 0.1595 | 0.3074 | 0.0135 | -0.0005 | -0.8892 | 0.0452 | -0.0005 | -0.9931 |
+| pums_v20_cal | 0.1145 | 0.1441 | 0.2843 | 0.0106 | -0.0236 | -0.8713 | 0.0325 |  0.0174 | -0.9155 |
+| pums_cps | 0.1007 | 0.1428 | 0.2789 | 0.0109 | -0.0291 | -0.8612 | 0.0334 |  0.0274 | -0.8977 |
+| pums_cps_v20 | 0.2191 | 0.2716 | 0.3007 | 0.0117 | -0.0072 | -0.9276 | 0.0365 | -0.0390 | -0.9600 |
+| pums_cps_v20w | 0.2079 | 0.2721 | 0.3002 | 0.0117 | -0.0078 | -0.9235 | 0.0368 | -0.0348 | -0.9585 |
+| adult_gss | 0.1455 | 0.2135 | 0.2952 | 0.0124 | -0.0127 | -0.9092 | 0.0389 | -0.0205 | -0.9489 |
+| adult_anes | 0.1623 | 0.2373 | 0.2956 | 0.0117 | -0.0123 | -0.9131 | 0.0361 | -0.0245 | -0.9485 |
+| adult_pew20 | 0.1369 | 0.1945 | 0.2896 | 0.0114 | -0.0184 | -0.8947 | 0.0348 | -0.0061 | -0.9316 |
+| adult_catalist20 | 0.0929 | 0.1320 | 0.2773 | 0.0110 | -0.0306 | -0.8559 | 0.0335 |  0.0327 | -0.8930 |
+| adult_exit20 | 0.1037 | 0.1521 | 0.2875 | 0.0109 | -0.0204 | -0.8837 | 0.0334 |  0.0049 | -0.9272 |
+| w2_state | 0.1368 | 0.1651 | 0.3073 | 0.0093 | -0.0006 | -0.8987 | 0.0304 | -0.0101 | -0.9965 |
+| w7_state | 0.1025 | 0.1455 | 0.2972 | 0.0099 | -0.0108 | -0.8596 | 0.0333 |  0.0290 | -0.9662 |
+| w8_state | 0.2197 | 0.2733 | 0.3161 | 0.0107 |  0.0082 | -0.9248 | 0.0365 | -0.0362 | -1.0188 |
+| w7_anes_gap | 0.2303 | 0.2790 | 0.3093 | 0.0109 |  0.0014 | -0.9571 | 0.0338 | -0.0685 | -0.9914 |
+
+Paired bootstrap differences:
+
+| statistic | first | second | difference | se | lo | hi |
+|---|---|---|---|---|---|---|
+| gradient | pums_cps | demo_v20_cal | -0.0133 | 0.0036 | -0.0201 | -0.0056 |
+| gradient | pums_cps_v20 | pums_cps |  0.0219 | 0.0056 |  0.0113 |  0.0330 |
+| gradient | w7_state | pums_cps |  0.0183 | 0.0045 |  0.0091 |  0.0275 |
+| gradient | pums_cps_v20 | w7_state |  0.0036 | 0.0070 | -0.0088 |  0.0173 |
+| gradient | w8_state | w7_state |  0.0189 | 0.0050 |  0.0092 |  0.0282 |
+| gradient | ces | pums_cps |  0.0285 | 0.0101 |  0.0092 |  0.0498 |
+| gradient | adult_gss | pums_cps |  0.0163 | 0.0060 |  0.0046 |  0.0288 |
+| gradient | adult_anes | pums_cps |  0.0167 | 0.0047 |  0.0073 |  0.0264 |
+| fe_slope | pums_cps_v20 | pums_cps | -0.0665 | 0.0176 | -0.1011 | -0.0334 |
+
+## How much the gradient can say about the individual gap
+
+- Degree-share difference between the most and least educated groups: 0.3152; an individual gap of 0.11 or 0.22 times this is 0.0347 or 0.0693 of the gradient
+
+| gap | gradient | fe_slope | gradient_state_vote | fe_slope_state_vote |
+|---|---|---|---|---|
+| 0.06 | 0.2690 | -0.8301 | 0.2883 | -0.8268 |
+| 0.09 | 0.2763 | -0.8530 | 0.2946 | -0.8500 |
+| 0.12 | 0.2835 | -0.8757 | 0.3008 | -0.8730 |
+| 0.15 | 0.2906 | -0.8982 | 0.3070 | -0.8957 |
+| 0.18 | 0.2977 | -0.9204 | 0.3131 | -0.9183 |
+| 0.21 | 0.3046 | -0.9424 | 0.3192 | -0.9406 |
+| 0.24 | 0.3116 | -0.9641 | 0.3253 | -0.9626 |
+| 0.27 | 0.3184 | -0.9856 | 0.3312 | -0.9844 |
+| 0.30 | 0.3252 | -1.0069 | 0.3372 | -1.0060 |
+
+| quantity | value |
+|---|---|
+| slope_gradient | 0.2342 |
+| slope_gradient_state_vote | 0.2038 |
+| gap_matching_gradient | 0.2242 |
+| gap_matching_gradient_state_vote | 0.1545 |
+| gap_matching_fe_slope | 0.1373 |
+| gap_95_halfwidth_from_gradient | 0.0914 |
+
+## Other numbers of groups of counties (gradient)
+
+| groups | truth | demo_v20_cal | ces | pums_v20_cal | pums_cps | pums_cps_v20 | pums_cps_v20w | adult_gss | adult_anes | w7_state |
+|---|---|---|---|---|---|---|---|---|---|---|
+|  3 | 0.2449 | 0.2288 | 0.2419 | 0.2202 | 0.2163 | 0.2327 | 0.2326 | 0.2298 | 0.2303 | 0.2311 |
+|  4 | 0.2806 | 0.2621 | 0.2836 | 0.2545 | 0.2492 | 0.2686 | 0.2680 | 0.2640 | 0.2648 | 0.2669 |
+|  5 | 0.3079 | 0.2922 | 0.3074 | 0.2843 | 0.2789 | 0.3007 | 0.3002 | 0.2952 | 0.2956 | 0.2972 |
+| 10 | 0.3889 | 0.3610 | 0.3734 | 0.3528 | 0.3462 | 0.3709 | 0.3711 | 0.3687 | 0.3682 | 0.3776 |
+
+## State-level errors in Harris's two-party share (51 states; domain)
+
+| weighting | mean_abs_error | vote_weighted_mae | max_abs_error |
+|---|---|---|---|
+| unweighted | 0.0897 | 0.0790 | 0.2354 |
+| demo | 0.1110 | 0.1023 | 0.2025 |
+| demo_v20 | 0.0608 | 0.0500 | 0.1604 |
+| demo_v20_cal | 0.0374 | 0.0238 | 0.1156 |
+| demo_v20_pew | 0.0378 | 0.0241 | 0.1133 |
+| ces | 0.0182 | 0.0135 | 0.1047 |
+| pums_v20_cal | 0.0395 | 0.0253 | 0.1262 |
+| pums_cps | 0.0388 | 0.0275 | 0.1198 |
+| pums_cps_v20 | 0.0370 | 0.0260 | 0.1268 |
+| pums_cps_v20w | 0.0364 | 0.0258 | 0.1201 |
+| adult_gss | 0.0371 | 0.0253 | 0.1241 |
+| adult_anes | 0.0383 | 0.0262 | 0.1273 |
+| adult_pew20 | 0.0378 | 0.0264 | 0.1186 |
+| adult_catalist20 | 0.0389 | 0.0274 | 0.1195 |
+| adult_exit20 | 0.0374 | 0.0257 | 0.1257 |
+| w2_state | 0.0000 | 0.0000 | 0.0000 |
+| w7_state | 0.0000 | 0.0000 | 0.0000 |
+| w8_state | 0.0000 | 0.0000 | 0.0000 |
+| w7_anes_gap | 0.0378 | 0.0268 | 0.1202 |
+
+## Recalled 2020 vote against certified 2020 returns in the same groups of counties
+
+| group | certified_2020 | unweighted | W1 | W2 | PUMS_raking | commonpostweight |
+|---|---|---|---|---|---|---|
+| recall_group_1 | 0.6495 | 0.5783 | 0.5568 | 0.6252 | 0.6237 | 0.6437 |
+| recall_group_2 | 0.5435 | 0.4860 | 0.4684 | 0.5389 | 0.5389 | 0.5469 |
+| recall_group_3 | 0.4720 | 0.4208 | 0.3935 | 0.4664 | 0.4669 | 0.4676 |
+| recall_group_4 | 0.3828 | 0.3592 | 0.3278 | 0.3958 | 0.3986 | 0.3900 |
+| recall_group_5 | 0.3431 | 0.3047 | 0.2796 | 0.3413 | 0.3414 | 0.3406 |
+| gradient | 0.3064 | 0.2736 | 0.2772 | 0.2838 | 0.2823 | 0.3030 |
+
+Bootstrap se:
+
+| group | unweighted | W1 | W2 | PUMS_raking | commonpostweight |
+|---|---|---|---|---|---|
+| recall_group_1 | 0.0059 | 0.0069 | 0.0057 | 0.0060 | 0.0099 |
+| recall_group_2 | 0.0054 | 0.0066 | 0.0055 | 0.0057 | 0.0099 |
+| recall_group_3 | 0.0055 | 0.0063 | 0.0056 | 0.0059 | 0.0101 |
+| recall_group_4 | 0.0055 | 0.0062 | 0.0058 | 0.0062 | 0.0099 |
+| recall_group_5 | 0.0054 | 0.0062 | 0.0059 | 0.0061 | 0.0095 |
+| gradient | 0.0080 | 0.0092 | 0.0089 | 0.0094 | 0.0137 |
+

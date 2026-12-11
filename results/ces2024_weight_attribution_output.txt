@@ -1,0 +1,170 @@
+# Attribution of the education-gap compression in the CES weights
+
+- Domain: 31,646 validated Harris/Trump voters. Own weights: ACS raking + recalled 2020 vote, calibrated to the certified split (0.4925 Harris).
+- Each row re-rakes the own weights to the CES-weighted distribution of the listed variable(s) and to the certified split.
+
+## One margin at a time
+
+| margin_taken_from_ces | gap | gap_white |
+|---|---|---|
+| (none: own calibrated weights) | 0.1345 | 0.1622 |
+| age group | 0.1325 | 0.1616 |
+| sex | 0.1341 | 0.1597 |
+| education (6 levels) | 0.1383 | 0.1667 |
+| race/ethnicity | 0.1339 | 0.1615 |
+| state | 0.1319 | 0.1595 |
+| recalled 2020 vote | 0.1501 | 0.1749 |
+| born-again | 0.1344 | 0.1648 |
+| area type | 0.1355 | 0.1633 |
+| education x race | 0.1161 | 0.1619 |
+| education x recalled 2020 vote | 0.1145 | 0.1396 |
+| education x born-again | 0.1351 | 0.1660 |
+| (CES weights themselves) | 0.1094 | 0.1595 |
+
+## Several margins jointly
+
+| margins_taken_from_ces | gap | gap_white |
+|---|---|---|
+| all single margins | 0.1610 | 0.1890 |
+| all single margins + education x race | 0.1417 | 0.1885 |
+| all single margins + education x 2020 vote | 0.1158 | 0.1429 |
+| all single margins + education x race + education x 2020 vote | 0.1157 | 0.1602 |
+
+## Share without a four-year degree within race groups
+
+| race | own | ces |
+|---|---|---|
+| White | 0.5540 | 0.5792 |
+| Black | 0.5822 | 0.7121 |
+| Hispanic | 0.5522 | 0.7595 |
+| Asian | 0.2820 | 0.3202 |
+| Other | 0.5278 | 0.6274 |
+
+## Domain composition and Trump two-party share by cell: own calibrated vs CES weights
+
+| variable | level | share_own | share_ces | trump_own | trump_ces |
+|---|---|---|---|---|---|
+| edu_race | degree Asian | 0.0263 | 0.0285 | 0.2802 | 0.3131 |
+| edu_race | degree Black | 0.0344 | 0.0288 | 0.1266 | 0.1960 |
+| edu_race | degree Hispanic | 0.0477 | 0.0241 | 0.4181 | 0.3460 |
+| edu_race | degree Other | 0.0201 | 0.0082 | 0.5484 | 0.4629 |
+| edu_race | degree White | 0.3264 | 0.3096 | 0.4743 | 0.4891 |
+| edu_race | no degree Asian | 0.0103 | 0.0134 | 0.3351 | 0.3570 |
+| edu_race | no degree Black | 0.0480 | 0.0713 | 0.1329 | 0.1506 |
+| edu_race | no degree Hispanic | 0.0588 | 0.0762 | 0.4822 | 0.4484 |
+| edu_race | no degree Other | 0.0225 | 0.0138 | 0.6089 | 0.5609 |
+| edu_race | no degree White | 0.4055 | 0.4261 | 0.6365 | 0.6486 |
+| edu_vote20 | degree Biden | 0.2309 | 0.2207 | 0.0226 | 0.0455 |
+| edu_vote20 | degree Did not vote | 0.0417 | 0.0111 | 0.4199 | 0.5931 |
+| edu_vote20 | degree Other | 0.0055 | 0.0073 | 0.4847 | 0.5999 |
+| edu_vote20 | degree Trump | 0.1769 | 0.1600 | 0.9733 | 0.9814 |
+| edu_vote20 | no degree Biden | 0.1775 | 0.2555 | 0.0324 | 0.0595 |
+| edu_vote20 | no degree Did not vote | 0.1086 | 0.0436 | 0.4871 | 0.5990 |
+| edu_vote20 | no degree Other | 0.0041 | 0.0094 | 0.4749 | 0.4907 |
+| edu_vote20 | no degree Trump | 0.2549 | 0.2924 | 0.9785 | 0.9847 |
+| vote20 | Biden | 0.4084 | 0.4762 | 0.0268 | 0.0530 |
+| vote20 | Did not vote | 0.1503 | 0.0547 | 0.4685 | 0.5978 |
+| vote20 | Other | 0.0096 | 0.0167 | 0.4805 | 0.5384 |
+| vote20 | Trump | 0.4317 | 0.4524 | 0.9764 | 0.9835 |
+| born_again | Missing | 0.0001 | 0.0005 | 0.0000 | 0.0000 |
+| born_again | No | 0.7327 | 0.6704 | 0.4123 | 0.3903 |
+| born_again | Yes | 0.2673 | 0.3291 | 0.7684 | 0.7602 |
+
+## Sensitivity to recalled 2020 vote within education x White groups (lambda = 0: W7; lambda = 1: W9, ANES)
+
+- white_degree_recall_trump2020: share of White graduate 2024 voters recalling a 2020 Trump vote under the target
+
+| lambda | gap | gap_white | white_degree_recall_trump2020 | trump_white_degree | trump_white_no_degree |
+|---|---|---|---|---|---|
+| 0.0 | 0.1007 | 0.1428 | 0.4642 | 0.5030 | 0.6458 |
+| 0.1 | 0.1116 | 0.1561 | 0.4548 | 0.4958 | 0.6519 |
+| 0.2 | 0.1224 | 0.1693 | 0.4454 | 0.4886 | 0.6579 |
+| 0.3 | 0.1332 | 0.1825 | 0.4360 | 0.4813 | 0.6638 |
+| 0.4 | 0.1440 | 0.1956 | 0.4266 | 0.4740 | 0.6696 |
+| 0.5 | 0.1547 | 0.2086 | 0.4171 | 0.4667 | 0.6753 |
+| 0.6 | 0.1655 | 0.2215 | 0.4077 | 0.4594 | 0.6810 |
+| 0.7 | 0.1761 | 0.2343 | 0.3983 | 0.4521 | 0.6865 |
+| 0.8 | 0.1868 | 0.2470 | 0.3889 | 0.4448 | 0.6918 |
+| 0.9 | 0.1973 | 0.2596 | 0.3795 | 0.4375 | 0.6971 |
+| 1.0 | 0.2079 | 0.2721 | 0.3701 | 0.4302 | 0.7023 |
+| 1.1 | 0.2183 | 0.2844 | 0.3607 | 0.4229 | 0.7073 |
+| 1.2 | 0.2286 | 0.2966 | 0.3512 | 0.4157 | 0.7123 |
+
+Only White graduates' composition moved, the other groups held at W7:
+
+| lambda | gap | gap_white | white_degree_recall_trump2020 | trump_white_degree | trump_white_no_degree |
+|---|---|---|---|---|---|
+| 0.0 | 0.1007 | 0.1428 | 0.4642 | 0.5030 | 0.6458 |
+| 0.1 | 0.1091 | 0.1537 | 0.4548 | 0.4956 | 0.6492 |
+| 0.2 | 0.1175 | 0.1646 | 0.4454 | 0.4881 | 0.6526 |
+| 0.3 | 0.1260 | 0.1755 | 0.4360 | 0.4805 | 0.6560 |
+| 0.4 | 0.1344 | 0.1864 | 0.4266 | 0.4730 | 0.6594 |
+| 0.5 | 0.1429 | 0.1973 | 0.4171 | 0.4654 | 0.6627 |
+| 0.6 | 0.1513 | 0.2082 | 0.4077 | 0.4577 | 0.6660 |
+| 0.7 | 0.1598 | 0.2192 | 0.3983 | 0.4501 | 0.6693 |
+| 0.8 | 0.1682 | 0.2301 | 0.3889 | 0.4424 | 0.6725 |
+| 0.9 | 0.1766 | 0.2410 | 0.3795 | 0.4347 | 0.6757 |
+| 1.0 | 0.1850 | 0.2518 | 0.3701 | 0.4271 | 0.6789 |
+| 1.1 | 0.1934 | 0.2626 | 0.3607 | 0.4194 | 0.6820 |
+| 1.2 | 0.2018 | 0.2734 | 0.3512 | 0.4117 | 0.6851 |
+
+Lambda at which the CES matches each benchmark (exit poll and VoteCast as in R/ces2024_main_analysis.R):
+
+| benchmark | value | statistic | lambda | white_degree_recall_trump2020 |
+|---|---|---|---|---|
+| Pew gap | 0.1531 | gap | 0.4845 | 0.4186 |
+| Exit poll gap | 0.1384 | gap | 0.3487 | 0.4314 |
+| AP VoteCast gap | 0.1327 | gap | 0.2951 | 0.4364 |
+| Catalist gap | 0.1100 | gap | 0.0856 | 0.4562 |
+| ANES (raked) gap | 0.2303 | gap | 1.2158 | 0.3498 |
+| Pew White gap | 0.2077 | gap_white | 0.4929 | 0.4178 |
+| Exit poll White gap | 0.2096 | gap_white | 0.5073 | 0.4165 |
+| Catalist White gap | 0.1500 | gap_white | 0.0541 | 0.4591 |
+| ANES (raked) White gap | 0.2743 | gap_white | 1.0181 | 0.3684 |
+
+Lambda at Pew's estimates, interpolated between W7 and W9, with a 95% interval from the main bootstrap and Pew's approximate se:
+
+| benchmark | interpolated | 2.5% | 97.5% |
+|---|---|---|---|
+| Pew gap | 0.4885 | 0.1846 | 0.9583 |
+| Pew White gap | 0.5019 | 0.2287 | 0.9146 |
+
+## Sensitivity of W7 to its composition target
+
+| target | gap | gap_white |
+|---|---|---|
+| no degree 55.1%, within racial groups | 0.1007 | 0.1428 |
+| no degree 57.0%, within racial groups | 0.1013 | 0.1430 |
+| no degree 59.0%, within racial groups | 0.1019 | 0.1432 |
+| no degree 60.0%, within racial groups | 0.1022 | 0.1433 |
+| Catalist: White graduates 30%, White non-graduates 42%, graduates 41% | 0.1123 | 0.1436 |
+| Official weights raked to CPS education x race and the certified split | 0.1053 | 0.1584 |
+
+## Recalled 2020 vote as a proxy for the 2024 vote (domain)
+
+| quantity | value |
+|---|---|
+| phi_official | 0.9303 |
+| phi_unweighted | 0.9525 |
+| share_recalling_biden_or_trump | 0.9286 |
+| share_same_party | 0.8959 |
+
+## The bridge: a source's 2020 comparison imposed on the CES, against that source's own 2024 comparison
+
+GSS: its own 2024 figures are vote intentions before the election; ANES: raked to certified votes
+
+| source | scheme | source_white_gap_2020 | source_white_gap_2024 | source_gap_2024 | ces_white_gap | ces_white_lo | ces_white_hi | ces_gap | ces_gap_lo | ces_gap_hi | miss_white | miss_gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Catalist | adult_catalist20 | 0.1600 | 0.1500 | 0.1100 | 0.1320 | 0.1191 | 0.1434 | 0.0929 | 0.0810 | 0.1046 | 0.0180 | 0.0171 |
+| Exit poll | adult_exit20 | 0.1919 | 0.2096 | 0.1384 | 0.1521 | 0.1397 | 0.1640 | 0.1037 | 0.0926 | 0.1150 | 0.0575 | 0.0348 |
+| Pew | adult_pew20 | 0.2390 | 0.2077 | 0.1531 | 0.1945 | 0.1668 | 0.2265 | 0.1369 | 0.1160 | 0.1612 | 0.0132 | 0.0161 |
+| GSS | adult_gss | 0.2683 | 0.2619 | 0.2080 | 0.2135 | 0.1668 | 0.2687 | 0.1455 | 0.1042 | 0.1889 | 0.0484 | 0.0624 |
+| ANES | adult_anes | 0.2964 | 0.2743 | 0.2303 | 0.2373 | 0.2001 | 0.2757 | 0.1623 | 0.1288 | 0.1978 | 0.0371 | 0.0679 |
+
+| quantity | value |
+|---|---|
+| correlation_white | 0.9248 |
+| correlation_gap | 0.9408 |
+| mean_miss_white | 0.0348 |
+| mean_miss_gap | 0.0397 |
+

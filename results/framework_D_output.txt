@@ -1,0 +1,287 @@
+# Framework D: MRP with county logit shift (CES 2024, ACS 2019-2023, certified county returns)
+
+Runtime 15.5 minutes (500 parametric draws, 323 seconds). Percentages in points unless noted.
+
+## Frame
+
+Construction checks (units: counties, AK and CT as single units):
+
+| check | value |
+|---|---|
+| units | 3.106000e+03 |
+| ipf_iterations | 1.700000e+01 |
+| ipf_max_rel_error | 0.000000e+00 |
+| frame_cvap | 2.387412e+08 |
+| acs5_us_cvap | 2.387412e+08 |
+| frame_over_us | 1.000000e+00 |
+| max_abs_unit_total_diff | 0.000000e+00 |
+| alloc_coverage_min | 9.590040e-01 |
+| alloc_coverage_max | 1.000000e+00 |
+| seed_share_from_prior | 1.000000e-04 |
+| other_race_clamped_units | 1.600000e+01 |
+
+Unit matching between the ACS frame and MEDSL returns (empty = all matched):
+
+- frame_only_2024: none
+- returns_only_2024: none
+- frame_only_2020: none
+- returns_only_2020: none
+
+National adult citizens by degree x race: frame (ACS 2019-2023 margins) against the 2023 1-year PUMS; degree share within race also against C15002 (residents 25+):
+
+| race5 | no_degree | frame_millions | pums_millions | frame_share | pums_share | frame_degree_share_in_race | pums_degree_share_in_race | c15_degree_share_25plus |
+|---|---|---|---|---|---|---|---|---|
+| Asian | 0 |  5.7166 |  6.1696 | 0.0239 | 0.0255 | 0.5180 | 0.5246 | 0.5718 |
+| Asian | 1 |  5.3200 |  5.5899 | 0.0223 | 0.0231 | 0.5180 | 0.5246 | 0.5718 |
+| Black | 0 |  6.5182 |  6.9456 | 0.0273 | 0.0287 | 0.2237 | 0.2387 | 0.2471 |
+| Black | 1 | 22.6184 | 22.1518 | 0.0947 | 0.0917 | 0.2237 | 0.2387 | 0.2471 |
+| Hispanic | 0 |  6.7103 |  7.2795 | 0.0281 | 0.0301 | 0.2047 | 0.2135 | 0.1986 |
+| Hispanic | 1 | 26.0658 | 26.8128 | 0.1092 | 0.1109 | 0.2047 | 0.2135 | 0.1986 |
+| Other | 0 |  3.0644 |  3.7025 | 0.0128 | 0.0153 | 0.3012 | 0.3142 | 0.3402 |
+| Other | 1 |  7.1088 |  8.0811 | 0.0298 | 0.0334 | 0.3012 | 0.3142 | 0.3402 |
+| White | 0 | 56.3922 | 58.2512 | 0.2362 | 0.2410 | 0.3624 | 0.3759 | 0.3875 |
+| White | 1 | 99.2266 | 96.7132 | 0.4156 | 0.4001 | 0.3624 | 0.3759 | 0.3875 |
+
+County degree share by race, frame (adult citizens) against C15002 (residents 25+), counties with over 1,000 adult citizens of the race:
+
+| stat | White | Black | Hispanic | Asian | Other |
+|---|---|---|---|---|---|
+| counties_over_1000 | 3,014.0000 | 1,348.0000 | 1,288.0000 | 539.0000 | 1,218.0000 |
+| cor_with_c15 |     0.9896 |     0.9265 |     0.8658 |   0.7085 |     0.9515 |
+| mean_frame |     0.2463 |     0.1591 |     0.1856 |   0.4697 |     0.2476 |
+| mean_c15 |     0.2642 |     0.1796 |     0.1863 |   0.5403 |     0.2817 |
+
+## Models (lme4::glmer, binomial logit, Laplace; unweighted unless stated)
+
+Fixed effects: ~no_degree * (race5 + age4 + female + z_deg + z_rep20) + z_turn20 ; random intercepts: state, unit (county), state x education.
+
+CES respondents whose county is not a frame unit (put in a per-state unknown unit): 1 of 48578 (domain 1).
+
+| model | rows | respondents | units_with_resp | sd_unit | sd_state | sd_state_edu | singular | seconds | converged |
+|---|---|---|---|---|---|---|---|---|---|
+| turnout | 20,570 | 48,578 | 2,608 | 0.0823 | 0.2538 | 0.1374 | FALSE |  65.4959 | ok |
+| vote | 14,870 | 31,646 | 2,391 | 0.1426 | 0.1908 | 0.0547 | FALSE |  29.5479 | ok |
+| vote, vvweight_post | 14,870 | 31,646 | 2,391 | 0.6011 | 0.0556 | 0.1759 | FALSE | 264.0690 | ok |
+| vote, tilt phi=0.625 | 14,870 | 31,646 | 2,391 | 0.1587 | 0.1913 | 0.0552 | FALSE |  56.9966 | ok |
+
+Fixed effects (turnout and vote models):
+
+| term | turnout | se_t | vote | se_v |
+|---|---|---|---|---|
+| (Intercept) |  1.777 | 0.065 |  0.417 | 0.053 |
+| no_degree | -1.151 | 0.063 |  0.353 | 0.057 |
+| race5Black | -0.577 | 0.071 | -1.920 | 0.119 |
+| race5Hispanic | -0.309 | 0.069 | -0.156 | 0.073 |
+| race5Asian | -0.982 | 0.081 | -0.385 | 0.115 |
+| race5Other | -0.498 | 0.086 |  0.408 | 0.088 |
+| age418-29 | -1.532 | 0.062 | -1.028 | 0.103 |
+| age430-44 | -0.484 | 0.049 | -0.728 | 0.052 |
+| age465+ |  0.641 | 0.057 | -0.157 | 0.043 |
+| female | -0.062 | 0.040 | -0.103 | 0.038 |
+| z_deg | -0.082 | 0.033 | -0.034 | 0.033 |
+| z_rep20 | -0.064 | 0.032 |  0.543 | 0.033 |
+| z_turn20 |  0.156 | 0.026 |  0.000 | 0.029 |
+| no_degree:race5Black |  0.059 | 0.083 | -0.434 | 0.153 |
+| no_degree:race5Hispanic | -0.232 | 0.082 | -0.282 | 0.098 |
+| no_degree:race5Asian |  0.249 | 0.134 | -0.293 | 0.222 |
+| no_degree:race5Other |  0.416 | 0.106 | -0.232 | 0.119 |
+| no_degree:age418-29 |  0.069 | 0.080 |  0.218 | 0.144 |
+| no_degree:age430-44 | -0.118 | 0.061 |  0.258 | 0.076 |
+| no_degree:age465+ | -0.163 | 0.064 |  0.126 | 0.055 |
+| no_degree:female | -0.053 | 0.048 | -0.222 | 0.050 |
+| no_degree:z_deg |  0.136 | 0.034 | -0.049 | 0.036 |
+| no_degree:z_rep20 |  0.102 | 0.036 | -0.166 | 0.039 |
+
+In-sample calibration (unweighted respondents):
+
+| no_degree | race5 | turnout_obs | turnout_fit | trump_obs | trump_fit |
+|---|---|---|---|---|---|
+| 0 | White | 0.8358 | 0.8360 | 0.3916 | 0.3914 |
+| 0 | Black | 0.7542 | 0.7542 | 0.0818 | 0.0812 |
+| 0 | Hispanic | 0.7503 | 0.7504 | 0.3239 | 0.3236 |
+| 0 | Asian | 0.6152 | 0.6149 | 0.2286 | 0.2281 |
+| 0 | Other | 0.7621 | 0.7622 | 0.4721 | 0.4723 |
+| 1 | White | 0.6470 | 0.6471 | 0.5386 | 0.5388 |
+| 1 | Black | 0.4771 | 0.4769 | 0.0872 | 0.0866 |
+| 1 | Hispanic | 0.4444 | 0.4441 | 0.3831 | 0.3828 |
+| 1 | Asian | 0.3687 | 0.3682 | 0.2697 | 0.2691 |
+| 1 | Other | 0.5957 | 0.5956 | 0.5573 | 0.5577 |
+
+## Validation of the unshifted MRP (i) against certified returns
+
+Turnout = presidential votes over adult citizens. The turnout model predicts validated vote with unmatched respondents as non-voters: over-participation of panelists pushes (i) up, failed voter-file matches push it down.
+
+| stat | value |
+|---|---|
+| nat_pred_turnout | 0.5995 |
+| nat_cert_turnout | 0.6500 |
+| turnout_mae | 0.0591 |
+| turnout_cor | 0.5922 |
+| trump_mae | 0.1091 |
+| trump_cor | 0.9794 |
+| nat_pred_trump | 0.3991 |
+| nat_cert_trump | 0.5075 |
+
+County level (weighted by certified two-party votes):
+
+| stat | i_none | ii_state |
+|---|---|---|
+| share_rmse |  0.1136 |  0.0304 |
+| share_bias | -0.1061 |  0.0014 |
+| share_cor |  0.9784 |  0.9849 |
+| turnout_rmse |  0.0782 |  0.0355 |
+| turnout_bias | -0.0548 | -0.0146 |
+
+County turnout targets capped at 95% of adult citizens: 13 units, 0.0006% of presidential votes.
+
+Logit shifts (unit-level means weighted by CVAP for turnout and two-party votes for the vote):
+
+| shift | mean | sd | min | max |
+|---|---|---|---|---|
+| turnout_state | 0.2743 | 0.3070 | -0.3052 | 1.6563 |
+| turnout_county | 0.2763 | 0.3694 | -0.8262 | 3.1771 |
+| vote_state | 0.5369 | 0.1497 |  0.2030 | 0.8002 |
+| vote_county | 0.5296 | 0.2765 | -0.9418 | 1.9141 |
+
+## Main estimates
+
+estimate = plug-in (fixed effects and conditional modes); draw mean and 95% interval from the parametric draws. mean_logodds_diff in logit units. voters_over_cvap: validated voters in (i), two-party voters in (ii)/(iii).
+
+| quantity | scenario | estimate | draw_mean | lo95 | hi95 |
+|---|---|---|---|---|---|
+| trump_no_degree | i_none | 44.91 | 44.94 | 43.29 | 46.80 |
+| trump_no_degree | ii_state | 55.67 | 55.63 | 55.03 | 56.19 |
+| trump_no_degree | iii_county | 55.87 | 55.85 | 55.27 | 56.39 |
+| trump_degree | i_none | 33.09 | 33.23 | 31.53 | 35.02 |
+| trump_degree | ii_state | 43.65 | 43.70 | 42.95 | 44.55 |
+| trump_degree | iii_county | 43.35 | 43.38 | 42.66 | 44.22 |
+| gap | i_none | 11.82 | 11.71 | 10.37 | 13.01 |
+| gap | ii_state | 12.01 | 11.92 | 10.46 | 13.21 |
+| gap | iii_county | 12.52 | 12.47 | 11.02 | 13.67 |
+| gap_white | i_none | 16.12 | 16.04 | 14.47 | 17.53 |
+| gap_white | ii_state | 16.62 | 16.56 | 15.00 | 18.11 |
+| gap_white | iii_county | 17.12 | 17.12 | 15.60 | 18.50 |
+| apc | i_none |  8.17 |  8.10 |  6.66 |  9.23 |
+| apc | ii_state |  8.41 |  8.33 |  6.80 |  9.58 |
+| apc | iii_county |  8.24 |  8.20 |  6.68 |  9.43 |
+| apc_white | i_none | 10.02 |  9.97 |  8.40 | 11.39 |
+| apc_white | ii_state | 10.21 | 10.17 |  8.59 | 11.69 |
+| apc_white | iii_county | 10.01 | 10.00 |  8.42 | 11.49 |
+| mean_logodds_diff | i_none |  0.39 |  0.39 |  0.31 |  0.45 |
+| mean_logodds_diff | ii_state |  0.38 |  0.38 |  0.30 |  0.44 |
+| mean_logodds_diff | iii_county |  0.38 |  0.38 |  0.30 |  0.44 |
+| topline_trump | i_none | 39.91 | 39.99 | 38.49 | 41.59 |
+| topline_trump | ii_state | 50.75 | 50.75 | 50.75 | 50.75 |
+| topline_trump | iii_county | 50.75 | 50.75 | 50.75 | 50.75 |
+| no_degree_share | i_none | 57.73 | 57.77 | 56.99 | 58.52 |
+| no_degree_share | ii_state | 59.09 | 59.13 | 58.58 | 59.66 |
+| no_degree_share | iii_county | 59.11 | 59.14 | 58.62 | 59.62 |
+| voters_over_cvap | i_none | 59.95 | 59.90 | 58.04 | 61.75 |
+| voters_over_cvap | ii_state | 63.80 | 63.80 | 63.80 | 63.80 |
+| voters_over_cvap | iii_county | 63.80 | 63.80 | 63.80 | 63.80 |
+
+Paired differences between scenarios (same draws):
+
+| stat | contrast | estimate | lo95 | hi95 |
+|---|---|---|---|---|
+| gap | ii_state - i_none |  0.19 | -0.10 |  0.52 |
+| gap | iii_county - ii_state |  0.50 |  0.32 |  0.80 |
+| gap | iii_county - i_none |  0.69 |  0.39 |  1.18 |
+| gap_white | ii_state - i_none |  0.50 |  0.20 |  0.86 |
+| gap_white | iii_county - ii_state |  0.50 |  0.31 |  0.82 |
+| gap_white | iii_county - i_none |  1.00 |  0.65 |  1.53 |
+| apc | ii_state - i_none |  0.24 | -0.02 |  0.50 |
+| apc | iii_county - ii_state | -0.16 | -0.18 | -0.09 |
+| apc | iii_county - i_none |  0.08 | -0.17 |  0.36 |
+
+CES design-based reference (R/ces2024_estimators.R est_one, proportions):
+
+| weighting | gap_raw | gap_white | apc | apc_white | topline_harris |
+|---|---|---|---|---|---|
+| vvweight_post | 0.1094 | 0.1595 | 0.1046 | 0.1318 | 0.4881 |
+| unweighted | 0.1269 | 0.1470 | 0.0993 | 0.1156 | 0.5683 |
+
+## Decomposition of the change in the gap
+
+total = turnout_composition + vote_between_county + vote_within_nonlinear. The within-county log-odds differences are unchanged by the vote shift (see mean_logodds_diff), so vote_within_nonlinear is only the logistic nonlinearity.
+
+| quantity | scenario | estimate | draw_mean | lo95 | hi95 |
+|---|---|---|---|---|---|
+| total | ii_minus_i |  0.19 |  0.21 | -0.10 |  0.52 |
+| total | iii_minus_ii |  0.50 |  0.55 |  0.32 |  0.80 |
+| total | iii_minus_i |  0.69 |  0.76 |  0.39 |  1.18 |
+| turnout_composition | ii_minus_i | -0.24 | -0.22 | -0.35 | -0.09 |
+| turnout_composition | iii_minus_ii |  0.00 |  0.01 | -0.05 |  0.07 |
+| turnout_composition | iii_minus_i | -0.24 | -0.21 | -0.36 | -0.05 |
+| vote_between_county | ii_minus_i |  0.41 |  0.41 |  0.27 |  0.58 |
+| vote_between_county | iii_minus_ii |  0.59 |  0.60 |  0.38 |  0.86 |
+| vote_between_county | iii_minus_i |  1.00 |  1.02 |  0.72 |  1.33 |
+| vote_within_nonlinear | ii_minus_i |  0.02 |  0.02 | -0.18 |  0.26 |
+| vote_within_nonlinear | iii_minus_ii | -0.09 | -0.07 | -0.10 | -0.04 |
+| vote_within_nonlinear | iii_minus_i | -0.07 | -0.05 | -0.25 |  0.18 |
+
+## Education-specific selection (phi)
+
+Gap under each scenario after the offset correction for phi (plug-in). county_rmse_ii: county Trump-share RMSE after the state shift.
+
+| phi | gap_i | gap_ii | gap_iii | apc_iii | county_rmse_ii | county_cor_ii |
+|---|---|---|---|---|---|---|
+| 0.500 | -0.0242 | -0.0233 | -0.0089 | -0.0589 | 0.0391 | 0.9773 |
+| 0.625 |  0.0221 |  0.0229 |  0.0338 | -0.0139 | 0.0356 | 0.9808 |
+| 0.800 |  0.0730 |  0.0741 |  0.0817 |  0.0366 | 0.0325 | 0.9835 |
+| 1.000 |  0.1182 |  0.1201 |  0.1252 |  0.0824 | 0.0304 | 0.9849 |
+| 1.250 |  0.1627 |  0.1657 |  0.1686 |  0.1282 | 0.0291 | 0.9856 |
+| 1.600 |  0.2106 |  0.2154 |  0.2161 |  0.1784 | 0.0285 | 0.9857 |
+| 2.000 |  0.2525 |  0.2593 |  0.2583 |  0.2231 | 0.0286 | 0.9852 |
+
+Slope of the gap on log(phi):
+
+| scenario | slope |
+|---|---|
+| gap_i | 0.1994 |
+| gap_ii | 0.2037 |
+| gap_iii | 0.1926 |
+
+Discriminating power of the county returns for phi (ecological):
+
+| stat | value |
+|---|---|
+| rmse_at_phi1 | 0.03040 |
+| rmse_min_over_grid | 0.02844 |
+| phi_at_min_rmse | 1.73286 |
+| rmse_change_0.625_to_1.6 | 0.00711 |
+| rmse_draw_sd | 0.00156 |
+
+Rival for the ecological signal: county contextual effect kappa x z_deg (same for both education groups), kappa chosen per phi to minimise the county RMSE under the state shift:
+
+| phi | best_kappa | county_rmse_ii | rmse_kappa0 |
+|---|---|---|---|
+| 0.500 | -0.14550 | 0.02851 | 0.03911 |
+| 0.625 | -0.11822 | 0.02818 | 0.03558 |
+| 0.800 | -0.09005 | 0.02798 | 0.03246 |
+| 1.000 | -0.06625 | 0.02793 | 0.03040 |
+| 1.250 | -0.04389 | 0.02801 | 0.02909 |
+| 1.600 | -0.02068 | 0.02824 | 0.02847 |
+| 2.000 | -0.00090 | 0.02858 | 0.02858 |
+| 2.500 |  0.01783 | 0.02906 | 0.02922 |
+
+Offset correction against a refit with tilt() weights at phi = 0.625:
+
+| stat | value |
+|---|---|
+| gap_iii_offset |  0.0338 |
+| gap_iii_refit |  0.0438 |
+| apc_iii_offset | -0.0139 |
+| apc_iii_refit | -0.0034 |
+
+## Sensitivity: vote model weighted by vvweight_post (plug-in)
+
+| quantity | i_none | ii_state | iii_county |
+|---|---|---|---|
+| trump_no_degree | 56.36 | 55.64 | 55.75 |
+| trump_degree | 44.07 | 43.70 | 43.53 |
+| gap | 12.29 | 11.94 | 12.21 |
+| gap_white | 17.44 | 17.28 | 17.61 |
+| apc |  8.06 |  7.85 |  7.91 |
+| apc_white | 10.55 | 10.44 | 10.55 |
+

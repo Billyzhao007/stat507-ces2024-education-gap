@@ -1,0 +1,285 @@
+# Selection before calibration: CES 2024
+
+- Bootstrap: B = 500, 6 cores; benchmark draws: normal for Pew and the ANES, rounding only for the exit poll and Catalist
+
+## Two-party Trump share by cell
+
+| weighting | white_degree | white_no_degree | degree | no_degree |
+|---|---|---|---|---|
+| W0 | 0.3916 | 0.5386 | 0.3618 | 0.4888 |
+| W1 | 0.3601 | 0.5340 | 0.3261 | 0.4675 |
+| W2 | 0.4281 | 0.5923 | 0.3890 | 0.5224 |
+| W3 | 0.4743 | 0.6365 | 0.4342 | 0.5687 |
+| W5 | 0.4891 | 0.6486 | 0.4462 | 0.5556 |
+| W6 | 0.4860 | 0.6301 | 0.4458 | 0.5603 |
+| W7 | 0.5030 | 0.6458 | 0.4520 | 0.5527 |
+
+Benchmarks:
+
+| source | white_degree | white_no_degree | degree | no_degree |
+|---|---|---|---|---|
+| Pew | 0.4388 | 0.6465 | 0.4184 | 0.5714 |
+| Exit poll | 0.4639 | 0.6735 | 0.4330 | 0.5714 |
+| Catalist | 0.4900 | 0.6400 | 0.4400 | 0.5500 |
+| ANES, own weight | 0.3677 | 0.6502 | 0.3175 | 0.5479 |
+| ANES, raked | 0.4207 | 0.6950 | 0.3676 | 0.5979 |
+| ANES, validated | 0.3596 | 0.6384 | 0.3043 | 0.5342 |
+
+## CES minus each source, White voters
+
+| source | weighting | white_degree | white_no_degree |
+|---|---|---|---|
+| Pew | W0 | -0.0472 | -0.1079 |
+| Pew | W1 | -0.0787 | -0.1124 |
+| Pew | W3 |  0.0355 | -0.0100 |
+| Pew | W5 |  0.0503 |  0.0021 |
+| Pew | W7 |  0.0642 | -0.0006 |
+| Exit poll | W0 | -0.0723 | -0.1349 |
+| Exit poll | W1 | -0.1038 | -0.1394 |
+| Exit poll | W3 |  0.0104 | -0.0370 |
+| Exit poll | W5 |  0.0251 | -0.0249 |
+| Exit poll | W7 |  0.0391 | -0.0277 |
+| Catalist | W0 | -0.0984 | -0.1014 |
+| Catalist | W1 | -0.1299 | -0.1060 |
+| Catalist | W3 | -0.0157 | -0.0035 |
+| Catalist | W5 | -0.0009 |  0.0086 |
+| Catalist | W7 |  0.0130 |  0.0058 |
+| ANES, own weight | W0 |  0.0239 | -0.1116 |
+| ANES, own weight | W1 | -0.0076 | -0.1161 |
+| ANES, own weight | W3 |  0.1066 | -0.0137 |
+| ANES, own weight | W5 |  0.1214 | -0.0016 |
+| ANES, own weight | W7 |  0.1353 | -0.0043 |
+| ANES, raked | W0 | -0.0291 | -0.1564 |
+| ANES, raked | W1 | -0.0606 | -0.1609 |
+| ANES, raked | W3 |  0.0536 | -0.0585 |
+| ANES, raked | W5 |  0.0684 | -0.0464 |
+| ANES, raked | W7 |  0.0824 | -0.0492 |
+| ANES, validated | W0 |  0.0320 | -0.0998 |
+| ANES, validated | W1 |  0.0004 | -0.1044 |
+| ANES, validated | W3 |  0.1147 | -0.0019 |
+| ANES, validated | W5 |  0.1294 |  0.0102 |
+| ANES, validated | W7 |  0.1434 |  0.0074 |
+
+## Selection odds ratios for a Trump vote (source odds over CES odds; above 1: Trump voters under-represented)
+
+log_ratio = log(theta_no_degree / theta_degree), with a 95% bootstrap interval; gap_error = CES gap minus source gap; predicted_gap_error from the first-order formula
+
+| weighting | source | group | error_no_degree | error_degree | theta_no_degree | theta_degree | log_ratio | log_ratio_lo | log_ratio_hi | gap_error | gap_error_lo | gap_error_hi | predicted_gap_error |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| W1 | Pew | white | -0.1124 | -0.0787 | 1.5955 | 1.3894 |  0.1383 |  0.0021 |  0.2931 | -0.0337 | -0.0702 | -0.0010 | -0.0329 |
+| W1 | Pew | all | -0.1039 | -0.0923 | 1.5187 | 1.4865 |  0.0214 | -0.1025 |  0.1450 | -0.0117 | -0.0415 |  0.0184 | -0.0050 |
+| W1 | Exit poll | white | -0.1394 | -0.1038 | 1.7997 | 1.5379 |  0.1572 |  0.0846 |  0.2316 | -0.0356 | -0.0528 | -0.0191 | -0.0374 |
+| W1 | Exit poll | all | -0.1039 | -0.1069 | 1.5187 | 1.5781 | -0.0384 | -0.1023 |  0.0360 |  0.0030 | -0.0149 |  0.0185 |  0.0089 |
+| W1 | Catalist | white | -0.1060 | -0.1299 | 1.5512 | 1.7075 | -0.0960 | -0.1591 | -0.0308 |  0.0239 |  0.0082 |  0.0390 |  0.0228 |
+| W1 | Catalist | all | -0.0825 | -0.1139 | 1.3921 | 1.6237 | -0.1539 | -0.2124 | -0.0912 |  0.0314 |  0.0167 |  0.0453 |  0.0356 |
+| W1 | ANES, own weight | white | -0.1161 | -0.0076 | 1.6216 | 1.0334 |  0.4505 |  0.2295 |  0.6809 | -0.1085 | -0.1609 | -0.0570 | -0.1072 |
+| W1 | ANES, own weight | all | -0.0804 |  0.0086 | 1.3803 | 0.9615 |  0.3616 |  0.2019 |  0.5280 | -0.0890 | -0.1286 | -0.0520 | -0.0837 |
+| W1 | ANES, raked | white | -0.1609 | -0.0606 | 1.9881 | 1.2904 |  0.4322 |  0.2418 |  0.6403 | -0.1004 | -0.1478 | -0.0551 | -0.1029 |
+| W1 | ANES, raked | all | -0.1304 | -0.0415 | 1.6934 | 1.2012 |  0.3434 |  0.1982 |  0.4961 | -0.0889 | -0.1242 | -0.0550 | -0.0795 |
+| W1 | ANES, validated | white | -0.1044 |  0.0004 | 1.5404 | 0.9981 |  0.4340 |  0.2033 |  0.6664 | -0.1048 | -0.1579 | -0.0508 | -0.1033 |
+| W1 | ANES, validated | all | -0.0667 |  0.0218 | 1.3065 | 0.9038 |  0.3685 |  0.1815 |  0.5614 | -0.0886 | -0.1321 | -0.0433 | -0.0853 |
+| W0 | Pew | white | -0.1079 | -0.0472 | 1.5666 | 1.2146 |  0.2545 |  0.1208 |  0.4094 | -0.0607 | -0.0967 | -0.0287 | -0.0618 |
+| W0 | Pew | all | -0.0827 | -0.0565 | 1.3946 | 1.2686 |  0.0947 | -0.0312 |  0.2193 | -0.0261 | -0.0562 |  0.0045 | -0.0226 |
+| W0 | Exit poll | white | -0.1349 | -0.0723 | 1.7671 | 1.3445 |  0.2733 |  0.2034 |  0.3449 | -0.0626 | -0.0791 | -0.0464 | -0.0663 |
+| W0 | Exit poll | all | -0.0827 | -0.0711 | 1.3946 | 1.3467 |  0.0349 | -0.0237 |  0.1053 | -0.0115 | -0.0285 |  0.0027 | -0.0083 |
+| W0 | Catalist | white | -0.1014 | -0.0984 | 1.5231 | 1.4927 |  0.0202 | -0.0386 |  0.0833 | -0.0030 | -0.0183 |  0.0112 | -0.0049 |
+| W0 | Catalist | all | -0.0612 | -0.0782 | 1.2784 | 1.3857 | -0.0806 | -0.1309 | -0.0231 |  0.0169 |  0.0031 |  0.0290 |  0.0193 |
+| W0 | ANES, own weight | white | -0.1116 |  0.0239 | 1.5922 | 0.9034 |  0.5667 |  0.3451 |  0.7867 | -0.1355 | -0.1858 | -0.0837 | -0.1375 |
+| W0 | ANES, own weight | all | -0.0591 |  0.0443 | 1.2675 | 0.8205 |  0.4349 |  0.2675 |  0.6013 | -0.1034 | -0.1421 | -0.0644 | -0.1040 |
+| W0 | ANES, raked | white | -0.1564 | -0.0291 | 1.9521 | 1.1280 |  0.5484 |  0.3568 |  0.7539 | -0.1274 | -0.1754 | -0.0827 | -0.1331 |
+| W0 | ANES, raked | all | -0.1091 | -0.0057 | 1.5550 | 1.0251 |  0.4167 |  0.2776 |  0.5631 | -0.1033 | -0.1374 | -0.0705 | -0.0996 |
+| W0 | ANES, validated | white | -0.0998 |  0.0320 | 1.5125 | 0.8725 |  0.5501 |  0.3190 |  0.7824 | -0.1318 | -0.1850 | -0.0776 | -0.1335 |
+| W0 | ANES, validated | all | -0.0455 |  0.0576 | 1.1997 | 0.7713 |  0.4417 |  0.2465 |  0.6327 | -0.1030 | -0.1446 | -0.0569 | -0.1056 |
+
+## Common-odds calibration keeps the log-odds gap
+
+| step | before | after | difference |
+|---|---|---|---|
+| W2 to W3, all voters | 0.541449 | 0.541449 | 0.000000 |
+| W2 to W3, White voters | 0.663156 | 0.663156 | 0.000000 |
+| PUMS raking to W6, White voters | 0.588650 | 0.588650 | 0.000000 |
+| PUMS raking to W7, White voters | 0.588650 | 0.588650 | 0.000000 |
+| W7 to W8, White voters (for contrast) | 0.588650 | 1.133633 | 0.544983 |
+
+## When presvote20post was measured
+
+| group | n | share_with_recall | share_timing_zero |
+|---|---|---|---|
+| All 60,000 | 60,000 | 0.9993 | 0.8029 |
+| Never took the post wave | 10,568 | 0.9981 | 0.5609 |
+| Adult-citizen raking sample | 48,578 | 1.0000 | 0.8556 |
+| Analysis domain | 31,646 | 1.0000 | 0.9849 |
+
+## Recalled 2020 vote of adult citizens: Trump's share of those recalling Biden or Trump
+
+| source | group | estimate | se |
+|---|---|---|---|
+| CES W1 | White, degree | 0.3601 | 0.0046 |
+| CES W1 | White, no degree | 0.5542 | 0.0041 |
+| CES W1 | Degree | 0.3201 | 0.0038 |
+| CES W1 | No degree | 0.4660 | 0.0038 |
+| CES W1 | All | 0.4084 | 0.0027 |
+| CES W2 | White, degree | 0.4359 | 0.0043 |
+| CES W2 | White, no degree | 0.6263 | 0.0031 |
+| CES W2 | Degree | 0.3928 | 0.0032 |
+| CES W2 | No degree | 0.5408 | 0.0024 |
+| CES W2 | All | 0.4773 | 0.0000 |
+| CES PUMS raking | White, degree | 0.4506 | 0.0042 |
+| CES PUMS raking | White, no degree | 0.6236 | 0.0034 |
+| CES PUMS raking | Degree | 0.4053 | 0.0033 |
+| CES PUMS raking | No degree | 0.5320 | 0.0025 |
+| CES PUMS raking | All | 0.4773 | 0.0000 |
+| ANES, own weight | White, degree | 0.3463 | 0.0170 |
+| ANES, own weight | White, no degree | 0.6460 | 0.0172 |
+| ANES, own weight | Degree | 0.2997 | 0.0141 |
+| ANES, own weight | No degree | 0.5148 | 0.0175 |
+| ANES, own weight | All | 0.4265 | 0.0118 |
+| ANES, raked | White, degree | 0.4023 | 0.0155 |
+| ANES, raked | White, no degree | 0.6986 | 0.0124 |
+| ANES, raked | Degree | 0.3589 | 0.0136 |
+| ANES, raked | No degree | 0.5654 | 0.0100 |
+| ANES, raked | All | 0.4773 | 0.0000 |
+| GSS, own weight | White, degree | 0.3892 | 0.0272 |
+| GSS, own weight | White, no degree | 0.6609 | 0.0282 |
+| GSS, own weight | Degree | 0.3331 | 0.0218 |
+| GSS, own weight | No degree | 0.5402 | 0.0292 |
+| GSS, own weight | All | 0.4524 | 0.0207 |
+| GSS, raked | White, degree | 0.4253 | 0.0210 |
+| GSS, raked | White, no degree | 0.6936 | 0.0206 |
+| GSS, raked | Degree | 0.3723 | 0.0162 |
+| GSS, raked | No degree | 0.5604 | 0.0140 |
+| GSS, raked | All | 0.4773 | 0.0000 |
+| ANES panel, 2020 report | White, degree | 0.3464 | 0.0220 |
+| ANES panel, 2020 report | White, no degree | 0.6345 | 0.0228 |
+| ANES panel, 2020 report | Degree | 0.3188 | 0.0200 |
+| ANES panel, 2020 report | No degree | 0.5025 | 0.0210 |
+| ANES panel, 2020 report | All | 0.4275 | 0.0145 |
+| ANES panel, 2024 recall | White, degree | 0.3430 | 0.0220 |
+| ANES panel, 2024 recall | White, no degree | 0.6208 | 0.0226 |
+| ANES panel, 2024 recall | Degree | 0.3157 | 0.0198 |
+| ANES panel, 2024 recall | No degree | 0.4961 | 0.0211 |
+| ANES panel, 2024 recall | All | 0.4225 | 0.0147 |
+| Pew 2020 voters | White, degree | 0.4242 |     NA |
+| Pew 2020 voters | White, no degree | 0.6633 |     NA |
+| Exit poll 2020 voters | White, degree | 0.4848 |     NA |
+| Exit poll 2020 voters | White, no degree | 0.6768 |     NA |
+| Catalist 2020 voters | White, degree | 0.4600 |     NA |
+| Catalist 2020 voters | White, no degree | 0.6200 |     NA |
+
+White non-degree minus degree:
+
+| source | white_degree | white_no_degree | white_gap |
+|---|---|---|---|
+| ANES panel, 2020 report | 0.3464 | 0.6345 | 0.2882 |
+| ANES panel, 2024 recall | 0.3430 | 0.6208 | 0.2778 |
+| ANES, own weight | 0.3463 | 0.6460 | 0.2997 |
+| ANES, raked | 0.4023 | 0.6986 | 0.2964 |
+| CES PUMS raking | 0.4506 | 0.6236 | 0.1730 |
+| CES W1 | 0.3601 | 0.5542 | 0.1941 |
+| CES W2 | 0.4359 | 0.6263 | 0.1904 |
+| Catalist 2020 voters | 0.4600 | 0.6200 | 0.1600 |
+| Exit poll 2020 voters | 0.4848 | 0.6768 | 0.1919 |
+| GSS, own weight | 0.3892 | 0.6609 | 0.2717 |
+| GSS, raked | 0.4253 | 0.6936 | 0.2683 |
+| Pew 2020 voters | 0.4242 | 0.6633 | 0.2390 |
+
+## Party identification of adult citizens: Republicans' share of partisans, leaners included
+
+| source | group | estimate | se |
+|---|---|---|---|
+| CES W1 | White, degree | 0.3795 | 0.0048 |
+| CES W1 | White, no degree | 0.5495 | 0.0042 |
+| CES W1 | Degree | 0.3351 | 0.0040 |
+| CES W1 | No degree | 0.4539 | 0.0036 |
+| CES W1 | All | 0.4120 | 0.0028 |
+| CES W2 | White, degree | 0.4457 | 0.0049 |
+| CES W2 | White, no degree | 0.5933 | 0.0040 |
+| CES W2 | Degree | 0.3948 | 0.0040 |
+| CES W2 | No degree | 0.4923 | 0.0036 |
+| CES W2 | All | 0.4574 | 0.0025 |
+| CES PUMS raking | White, degree | 0.4557 | 0.0048 |
+| CES PUMS raking | White, no degree | 0.5832 | 0.0047 |
+| CES PUMS raking | Degree | 0.4060 | 0.0039 |
+| CES PUMS raking | No degree | 0.4852 | 0.0039 |
+| CES PUMS raking | All | 0.4567 | 0.0026 |
+| ANES, own weight | White, degree | 0.4262 | 0.0166 |
+| ANES, own weight | White, no degree | 0.6611 | 0.0178 |
+| ANES, own weight | Degree | 0.3702 | 0.0148 |
+| ANES, own weight | No degree | 0.5452 | 0.0142 |
+| ANES, own weight | All | 0.4820 | 0.0110 |
+| GSS, own weight | White, degree | 0.4642 | 0.0283 |
+| GSS, own weight | White, no degree | 0.6999 | 0.0237 |
+| GSS, own weight | Degree | 0.4061 | 0.0240 |
+| GSS, own weight | No degree | 0.5620 | 0.0292 |
+| GSS, own weight | All | 0.5027 | 0.0200 |
+
+White non-degree minus degree:
+
+| source | white_degree | white_no_degree | white_gap |
+|---|---|---|---|
+| ANES, own weight | 0.4262 | 0.6611 | 0.2349 |
+| CES PUMS raking | 0.4557 | 0.5832 | 0.1275 |
+| CES W1 | 0.3795 | 0.5495 | 0.1700 |
+| CES W2 | 0.4457 | 0.5933 | 0.1476 |
+| GSS, own weight | 0.4642 | 0.6999 | 0.2357 |
+
+## Recalled 2020 vote of White voters in the domain, before and after calibration
+
+| weighting | degree_biden | degree_trump | degree_trump_se | no_degree_biden | no_degree_trump | no_degree_trump_se |
+|---|---|---|---|---|---|---|
+| W0 | 0.5771 | 0.3703 | 0.0047 | 0.4206 | 0.4968 | 0.0042 |
+| W1 | 0.6034 | 0.3353 | 0.0047 | 0.4057 | 0.4741 | 0.0047 |
+| W2 | 0.5184 | 0.3952 | 0.0047 | 0.3177 | 0.5026 | 0.0045 |
+| W3 | 0.4782 | 0.4354 | 0.0049 | 0.2846 | 0.5380 | 0.0048 |
+| W6 | 0.4636 | 0.4494 | 0.0050 | 0.2812 | 0.5247 | 0.0053 |
+| W5 | 0.5060 | 0.4535 | 0.0060 | 0.3325 | 0.5830 | 0.0072 |
+| ANES, own weight | 0.6082 | 0.3238 | 0.0167 | 0.2977 | 0.5357 | 0.0186 |
+| ANES, raked | 0.5580 | 0.3701 | 0.0197 | 0.2600 | 0.5811 | 0.0156 |
+
+## The gap under different allocations of the level error
+
+| quantity | ces_w2 | anes_own_weight |
+|---|---|---|
+| level_error | 0.0458 | 0.0517 |
+| gap_as_is | 0.1335 | 0.2304 |
+| gap_all_in_graduates | 0.0328 | 0.1011 |
+| gap_all_in_non_graduates | 0.2175 | 0.3164 |
+| gap_common_odds | 0.1345 | 0.2346 |
+
+## Robustness: voter definition
+
+| voters | weighting | gap | gap_white | white_degree | white_no_degree | n |
+|---|---|---|---|---|---|---|
+| validated | W1 | 0.1414 | 0.1739 | 0.3601 | 0.5340 | 31,646 |
+| self_reported | W1 | 0.1369 | 0.1829 | 0.3659 | 0.5487 | 41,711 |
+| self_reported_not_validated | W1 | 0.1132 | 0.1864 | 0.3939 | 0.5803 | 10,068 |
+| validated | W2 | 0.1335 | 0.1642 | 0.4281 | 0.5923 | 31,646 |
+| self_reported | W2 | 0.1214 | 0.1657 | 0.4331 | 0.5988 | 41,711 |
+| self_reported_not_validated | W2 | 0.0891 | 0.1546 | 0.4577 | 0.6122 | 10,068 |
+| validated | commonpostweight | 0.1038 | 0.1450 | 0.4942 | 0.6392 | 31,646 |
+| self_reported | commonpostweight | 0.0928 | 0.1424 | 0.5016 | 0.6440 | 41,711 |
+| self_reported_not_validated | commonpostweight | 0.0649 | 0.1143 | 0.5390 | 0.6533 | 10,068 |
+
+| group | share_validated |
+|---|---|
+| White, degree | 0.8286 |
+| White, no degree | 0.6828 |
+
+## Robustness: pre-election preference against post-election report, official weights
+
+| sample | gap | gap_white | white_degree | white_no_degree | n |
+|---|---|---|---|---|---|
+| pre-election preference, all validated voters (vvweight) | 0.1211 | 0.1667 | 0.4602 | 0.6269 | 34,086 |
+| pre-election preference, post-wave completers (vvweight_post) | 0.1166 | 0.1626 | 0.4786 | 0.6412 | 31,261 |
+| post-election report, post-wave completers (vvweight_post) | 0.1072 | 0.1563 | 0.4865 | 0.6428 | 31,834 |
+
+## Robustness: average predictive comparison under richer models
+
+| weighting | primary | education interacted with all | primary + state | rich: education x (race + sex), race x sex, race x age, state |
+|---|---|---|---|---|
+| W3 | 0.1102 | 0.1094 | 0.1099 | 0.1060 |
+| W5 | 0.1046 | 0.1044 | 0.0993 | 0.0984 |
+| W7 | 0.0961 | 0.0957 | 0.0962 | 0.0970 |
+| W8 | 0.2091 | 0.2091 | 0.2067 | 0.2068 |
+| W10 | 0.1439 | 0.1434 | 0.1427 | 0.1437 |
+

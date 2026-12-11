@@ -1,0 +1,121 @@
+## Check 2: units
+- Rows x columns in GSS2024.dta: 3,986 x 989
+- Unit of analysis: one adult respondent per sampled household (Kish selection).
+
+Cases by sampling frame:
+
+| sample_frame | n |
+|---|---|
+| 2020 sample frame, full probability | 3,309 |
+| 2024 amerispeak frame, full probability black/hispanic/aanhpi oversample |   677 |
+
+Cases by ballot:
+
+| ballot | n |
+|---|---|
+| ballot a | 1,341 |
+| ballot b | 1,294 |
+| ballot c | 1,351 |
+
+- WTSSNRPS_AS: non-missing for 3986 of 3986 cases; sum = 3986.0; min = 0.0013; max = 12.3157
+- Variance strata (vstrat): 68; distinct vpsu codes: 1, 2, 4, 6
+- Kish approximate design effect from weighting (1 + CV^2 of WTSSNRPS_AS): 2.15
+
+## Check 3: missingness (% of all 3,986 cases)
+
+| variable | pct_missing |
+|---|---|
+| happy |  0.80 |
+| age |  3.19 |
+| female |  0.75 |
+| ba_plus |  0.18 |
+| race |  2.01 |
+| wtssnrps_as |  0.00 |
+| vstrat |  0.00 |
+| vpsu |  0.00 |
+| modesequence | 16.98 |
+| mode |  0.00 |
+
+- Variables over 20% missing: none
+- modesequence among the 3,309 baseline (2020 frame) cases: 0.00% missing
+- Complete cases for the model: 3746
+
+Distribution of happy (unweighted):
+
+| happy | n |
+|---|---|
+| not too happy |   854 |
+| pretty happy | 2,303 |
+| very happy |   797 |
+| NA |    32 |
+
+## Check 4: survey-weighted logistic regression
+Design: svydesign(ids = ~vpsu, strata = ~vstrat, weights = ~wtssnrps_as, nest = TRUE); lonely PSU = adjust.
+
+```
+
+Call:
+svyglm(formula = very_happy ~ age + female + ba_plus + race, 
+    design = des, family = quasibinomial())
+
+Survey design:
+svydesign(ids = ~vpsu, strata = ~vstrat, weights = ~wtssnrps_as, 
+    nest = TRUE, data = d)
+
+Coefficients:
+             Estimate Std. Error t value Pr(>|t|)    
+(Intercept) -1.636741   0.187491  -8.730 1.68e-12 ***
+age          0.007225   0.003517   2.054   0.0441 *  
+female       0.018803   0.098669   0.191   0.8495    
+ba_plus      0.154755   0.102393   1.511   0.1356    
+raceblack   -0.130385   0.131252  -0.993   0.3243    
+raceother    0.054237   0.166829   0.325   0.7462    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasibinomial family taken to be 0.9956055)
+
+Number of Fisher Scoring iterations: 4
+
+```
+
+| term | estimate | se | odds_ratio | or_lo | or_hi | unweighted_est | unweighted_se |
+|---|---|---|---|---|---|---|---|
+| (Intercept) | -1.6367 | 0.1875 | 0.1946 | 0.1338 | 0.2830 | -1.6616 | 0.1453 |
+| age |  0.0072 | 0.0035 | 1.0073 | 1.0002 | 1.0144 |  0.0051 | 0.0024 |
+| female |  0.0188 | 0.0987 | 1.0190 | 0.8367 | 1.2410 |  0.0559 | 0.0826 |
+| ba_plus |  0.1548 | 0.1024 | 1.1674 | 0.9514 | 1.4323 |  0.1419 | 0.0849 |
+| raceblack | -0.1304 | 0.1313 | 0.8778 | 0.6753 | 1.1409 | -0.2581 | 0.1108 |
+| raceother |  0.0542 | 0.1668 | 1.0557 | 0.7565 | 1.4733 | -0.0873 | 0.1169 |
+
+- Design df: 64; n used: 3746
+- Weighted P(very happy): 0.2300 (SE 0.0113); unweighted: 0.2016
+
+## Mode-assignment experiment (modesequence)
+- Baseline respondents with modesequence: 3309
+
+| modesequence | n |
+|---|---|
+| in-person first | 1,511 |
+| web-first | 1,798 |
+
+Completion mode by initial assignment (unweighted counts):
+
+| modesequence | by phone | in-person | multimode | web |
+|---|---|---|---|---|
+| in-person first | 139 | 738 | 47 |   587 |
+| web-first | 115 | 436 | 72 | 1,175 |
+
+Balance of respondent composition by initial mode (weights = WTSSNRPS, codebook p. 40 fn. 15; p-values are design-based t-tests / Rao-Scott chi-square):
+
+| covariate | unw_in_person | unw_web | w_in_person | w_web | design_p |
+|---|---|---|---|---|---|
+| age | 50.7149 | 50.0795 | 48.3959 | 47.7130 | 0.4042 |
+| female |  0.5496 |  0.5579 |  0.4984 |  0.5137 | 0.4794 |
+| ba_plus |  0.3609 |  0.3619 |  0.3377 |  0.3357 | 0.9218 |
+| race = white |  0.6928 |  0.7113 |  0.6765 |  0.7249 | 0.0562 |
+| race = black |  0.1816 |  0.1719 |  0.1414 |  0.1343 | 0.0562 |
+| race = other |  0.1256 |  0.1168 |  0.1821 |  0.1408 | 0.0562 |
+
+- Weighted P(very happy): in-person first = 0.2144, web-first = 0.2450; design-based p = 0.1301
+
