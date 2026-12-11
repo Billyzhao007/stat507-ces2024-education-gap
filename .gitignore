@@ -4,6 +4,7 @@ data/raw/*/*
 .RData
 .Rproj.user/
 .DS_Store
+~$*
 paper/*.aux
 paper/*.bbl
 paper/*.blg
